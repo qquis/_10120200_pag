@@ -33,7 +33,9 @@ class serviceFaturamentoContratoProcessarApurar {
                     const contratos = yield this.apurarListaContratosDaCompetencia(parametro);
                     /*Processando os contratos do tipo 1 e 3 da competência */
                     for (const contrato of contratos) {
+                        yield this._log(`Processando contrato ${contrato.contrato_seq}`);
                         yield this.processarContrato({
+                            faturamento_controle_seq: 0,
                             competencia_cd: parametro.competencia_cd,
                             contrato_seq: Number(contrato.contrato_seq),
                             data_val_ini: contrato.contrato_data_val_ini,

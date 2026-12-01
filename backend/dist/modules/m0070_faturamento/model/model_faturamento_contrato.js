@@ -200,7 +200,7 @@ class model_faturamentoContrato {
         return __awaiter(this, void 0, void 0, function* () {
             try {
                 let sqlUpdate = `UPDATE tbfaturamentocontrato
-                                    set constrato_status = 0 
+                                    set contrato_status = 0 
                                     ,   contrato_data_val_ini = '1900-01-01'
                                     ,   contrato_data_val_fim = '1900-01-01'
                                     where contrato_seq = ${dados.contrato_seq}`;

@@ -60,7 +60,7 @@ submodelFaturamentoRouterContrato.get('/', (req, res) => __awaiter(void 0, void 
 submodelFaturamentoRouterContrato.post('/inativar', (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     let responseDefaut = {};
     try {
-        let result = yield model_1.default.contrato.contratoInativar(req.query);
+        let result = yield model_1.default.contrato.contratoInativar(req.body);
         responseDefaut = modelbase_1.clsTools.responseDefault.get(200, "Success", result);
     }
     catch (e) {

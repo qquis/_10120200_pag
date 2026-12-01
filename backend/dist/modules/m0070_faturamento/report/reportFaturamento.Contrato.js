@@ -45,17 +45,11 @@ class reportFaturamentoContrato {
         if (parametro.contrato_seq) {
             sql += ` and f.contrato_seq = ${parametro.contrato_seq}`;
         }
-        if (parametro.contrato_data_val_ini) {
-            sql += ` and f.contrato_data_val_ini >= '${parametro.contrato_data_val_ini}'
-                     and f.contrato_data_val_ini <= '${parametro.contrato_data_val_fim}'
-            
-            `;
+        if (parametro.contrato_data_val_ini && parametro.contrato_status && parseInt(parametro.contrato_status) !== 0) {
+            sql += ` and f.contrato_data_val_ini >= '${parametro.contrato_data_val_ini}'`;
         }
-        if (parametro.contrato_data_val_fim) {
-            sql += ` and f.contrato_data_val_fim >= '${parametro.contrato_data_val_ini}'
-                     and f.contrato_data_val_fim <= '${parametro.contrato_data_val_fim}'
-            
-            `;
+        if (parametro.contrato_data_val_fim && parametro.contrato_status && parseInt(parametro.contrato_status) !== 0) {
+            sql += ` and f.contrato_data_val_fim <= '${parametro.contrato_data_val_fim}'`;
         }
         if (parametro.contrato_tipo_cd && parseInt(parametro.contrato_tipo_cd) !== 0) {
             sql += ` and f.contrato_tipo_cd = ${parametro.contrato_tipo_cd}`;

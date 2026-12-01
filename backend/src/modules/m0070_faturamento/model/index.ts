@@ -76,7 +76,7 @@ submodelFaturamentoRouterContrato.post('/inativar', async (req, res) => {
     let responseDefaut : any = {}
     try {
         
-        let result = await modelFaturamento.contrato.contratoInativar(req.query); 
+        let result = await modelFaturamento.contrato.contratoInativar(req.body); 
         
         responseDefaut = clsTools.responseDefault.get(200, "Success", result)
         

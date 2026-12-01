@@ -191,11 +191,11 @@ export default class model_faturamentoContrato {
     static async contratoInativar(dados: any) { 
         try { 
                 let sqlUpdate = `UPDATE tbfaturamentocontrato
-                                    set constrato_status = 0 
+                                    set contrato_status = 0 
                                     ,   contrato_data_val_ini = '1900-01-01'
                                     ,   contrato_data_val_fim = '1900-01-01'
                                     where contrato_seq = ${dados.contrato_seq}`;
-                
+
                 await this.__databaseExecute(sqlUpdate)
         } catch (e) {
             await this.__log(`Erro ao inativar contrato ${e}`)
