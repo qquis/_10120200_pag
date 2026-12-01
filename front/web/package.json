@@ -1,6 +1,6 @@
 {
   "name": "xweb",
-  "version": "2020.06",
+  "version": "2020.08",
   "private": true,
   "scripts": {
     "d": "next dev",
