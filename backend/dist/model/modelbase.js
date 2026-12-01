@@ -58,7 +58,7 @@ class clsTools {
         let info_return = {};
         info_return.SISTEMA_NUCLEO_PRC_CD = (_a = info.SISTEMA_NUCLEO_PRC_CD) !== null && _a !== void 0 ? _a : 0;
         info_return.FLG_DEBUG_CONSOLE_LOG = (_b = info.FLG_DEBUG_CONSOLE_LOG) !== null && _b !== void 0 ? _b : true;
-        info_return.FLG_MODULO = (_c = info.FLG_MODULO) !== null && _c !== void 0 ? _c : "M0071 - Interface ( Johnson Dial Venda )";
+        info_return.FLG_MODULO = (_c = info.FLG_MODULO) !== null && _c !== void 0 ? _c : "MÓDULO NÃO DEFINIDO";
         info_return.FLG_DEBUG_FILE_CONSOLE_LOG = (_d = info.FLG_DEBUG_FILE_CONSOLE_LOG) !== null && _d !== void 0 ? _d : ``;
         info_return.FLG_NOPRINT_TIME = (_e = info.FLG_NOPRINT_TIME) !== null && _e !== void 0 ? _e : false;
         return info_return;

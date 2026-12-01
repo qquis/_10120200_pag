@@ -138,4 +138,15 @@ export default class blueSoftApiProduto {
             await clsTools.PagErrorException(`Modules APIS _ BluesoftAPI`, ` bluesoftApiProduto - getProduto`, e, false, ``, moduleLog)
         }
     }
+
+    async postAtualizarProdutoBluesoft(url: string, produtoData: any) : Promise<any> {
+        try {
+            
+            const result =  await bluesoftApi.api_put(url, produtoData)
+            return result; 
+        }
+        catch (e) {
+            await clsTools.PagErrorException(`Modules APIS _ BluesoftAPI`, ` bluesoftApiProduto - postProduto`, e, false, ``, moduleLog)
+        }
+    }
 }

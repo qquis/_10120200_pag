@@ -31,13 +31,28 @@ class moduleProdutoBluesoft extends moduleDefault {
   
     }
 
-     async postImportList(parametros: any) : Promise<any> {
+
+
+
+    async postImportList(parametros: any) : Promise<any> {
         try {
             const result = await this._postAPI(`/service/importarprodutolist`, parametros)
             return result
         } catch (e) {
              console.log(`moduleProdutoBluesoft.importarList Error ${e}`)
              throw new Error(`moduleProdutoBluesoft.importarList Error ${e}`)
+        }
+    }
+    async postInativarNaBaseBlueSoft(parametros: any) : Promise<any> {
+        try {
+
+            let url = `/service/processar-inativacao-produto-base-bluesoft?prb_cdprodutobluesoft=${parametros.prb_cdprodutobluesoft}`
+
+            const result = await this._postAPI(url, {})
+            return result
+        } catch (e) {
+             console.log(`moduleProdutoBluesoft.postInativarNaBaseBlueSoft Error ${e}`)
+             throw new Error(`moduleProdutoBluesoft.postInativarNaBaseBlueSoft Error ${e}`)
         }
     }
 

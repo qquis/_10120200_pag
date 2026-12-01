@@ -36,4 +36,17 @@ serviceProdutoBluesoftRouter.post('/processar-integracao-bluepag', async (req, r
     }
 })
 
+serviceProdutoBluesoftRouter.post('/processar-inativacao-produto-base-bluesoft', async (req, res) => {
+    try {
+
+        const result = await serviceProdutoBluesoft.InativarNaBaseBlueSoft.start(req.query);
+        res.status(200).send(result);
+
+    } catch (error) {
+        res.status(500).json({ error: `Internal Server Error ${error}` });
+    }
+})
+
+
+
 export default serviceProdutoBluesoftRouter;

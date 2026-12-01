@@ -144,5 +144,16 @@ class blueSoftApiProduto {
             }
         });
     }
+    postAtualizarProdutoBluesoft(url, produtoData) {
+        return __awaiter(this, void 0, void 0, function* () {
+            try {
+                const result = yield bluesoftApiUrl_1.default.api_put(url, produtoData);
+                return result;
+            }
+            catch (e) {
+                yield modelbase_1.clsTools.PagErrorException(`Modules APIS _ BluesoftAPI`, ` bluesoftApiProduto - postProduto`, e, false, ``, moduleLog);
+            }
+        });
+    }
 }
 exports.default = blueSoftApiProduto;

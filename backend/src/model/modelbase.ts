@@ -70,7 +70,7 @@ class clsTools {
         let info_return : any = {}
             info_return.SISTEMA_NUCLEO_PRC_CD = info.SISTEMA_NUCLEO_PRC_CD ?? 0
             info_return.FLG_DEBUG_CONSOLE_LOG = info.FLG_DEBUG_CONSOLE_LOG ?? true
-            info_return.FLG_MODULO = info.FLG_MODULO ?? "M0071 - Interface ( Johnson Dial Venda )"
+            info_return.FLG_MODULO = info.FLG_MODULO ?? "MÓDULO NÃO DEFINIDO"
             info_return.FLG_DEBUG_FILE_CONSOLE_LOG = info.FLG_DEBUG_FILE_CONSOLE_LOG ?? ``
             info_return.FLG_NOPRINT_TIME = info.FLG_NOPRINT_TIME ?? false
 

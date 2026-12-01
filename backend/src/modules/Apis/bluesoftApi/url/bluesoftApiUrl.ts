@@ -51,14 +51,17 @@ async function api_post (url: string, obj: object, ErrorPagConsole: boolean = tr
 
 
 async function api_put (url: string, obj: object, ErrorPagConsole: boolean = true) {
+
     try {
         const response = await bluesoftApiurl.put(url, obj, config)
         return response;    }
     catch (e) {
         if (ErrorPagConsole) {
             clsTools.pagConsole(`modules | bluesofAPI_bluesoftApiurl.api_put | Error \n ${e}`, false, false, 'bluesoftApiurl')
+            
         }
         throw new Error(`modules | bluesofAPI_bluesoftApiurl.api_put | URL [${url}] Error ${e}`);
+        
     }
 
 }
