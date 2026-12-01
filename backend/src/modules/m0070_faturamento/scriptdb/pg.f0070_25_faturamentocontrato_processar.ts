@@ -1,7 +1,7 @@
 import model_faturamento_controle from '../model/model_faturamento_controle';
 import { clsTools } from '../../../model/modelbase';
-export default class f0070_25_faturamentocontrato_processar {
-    static version () : string { return `f0070_25_1012019_faturamentocontrato_processamento`}
+export default class f0070_25_faturamentocontrato_processamento {
+    static version () : string { return `f0070_25_1012020_faturamentocontrato_processamento`}
     static get(parametro : any) : string { 
         const sql =  `
             SELECT * FROM ${this.version()} 

@@ -47,11 +47,11 @@ namespace Pag_Net.Models
         public static string VERSAO { get { return "07"; } }
 
         /*VERSAO PAG DESKTOP*/
-        public static string VERSAO_COMMIT { get { return "16"; } }
+        public static string HOTFIX_DATABASE { get { return "17"; } }
 
-        public static string VERSAO_DESENVOL { get { return "35"; } }
+        public static string COMMIT { get { return "40"; } }
 
-        public static string Version_description { get { return "Version " + VERSAO_ECOSYSTEM + "." + VERSAO + "." + VERSAO_COMMIT + " - " + VERSAO_DESENVOL; } }
+        public static string Version_description { get { return "Version " + VERSAO_ECOSYSTEM + "." + VERSAO + "." + HOTFIX_DATABASE + " - " + COMMIT; } }
         
 
         public static string GetPathConfig { get { return @System.Reflection.Assembly.GetExecutingAssembly().Location.ToString().Replace("Pag_Net_Mod.dll", "") + @"Configs"; } }

@@ -1,8 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const modelbase_1 = require("../../../model/modelbase");
-class f0070_25_faturamentocontrato_processar {
-    static version() { return `f0070_25_1012019_faturamentocontrato_processamento`; }
+class f0070_25_faturamentocontrato_processamento {
+    static version() { return `f0070_25_1012020_faturamentocontrato_processamento`; }
     static get(parametro) {
         const sql = `
             SELECT * FROM ${this.version()} 
@@ -17,4 +17,4 @@ class f0070_25_faturamentocontrato_processar {
         return sql;
     }
 }
-exports.default = f0070_25_faturamentocontrato_processar;
+exports.default = f0070_25_faturamentocontrato_processamento;

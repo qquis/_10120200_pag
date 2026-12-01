@@ -201,8 +201,6 @@ class model_faturamentoContrato {
             try {
                 let sqlUpdate = `UPDATE tbfaturamentocontrato
                                     set contrato_status = 0 
-                                    ,   contrato_data_val_ini = '1900-01-01'
-                                    ,   contrato_data_val_fim = '1900-01-01'
                                     where contrato_seq = ${dados.contrato_seq}`;
                 yield this.__databaseExecute(sqlUpdate);
             }

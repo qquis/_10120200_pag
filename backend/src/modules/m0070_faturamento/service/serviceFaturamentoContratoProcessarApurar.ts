@@ -1,5 +1,5 @@
 import { clsTools, clsBase } from '../../../model/modelbase';
-import f0070_25_faturamentocontrato_processar from '../scriptdb/pg.f0070_25_faturamentocontrato_processar';
+import f0070_25_faturamentocontrato_processamento from '../scriptdb/pg.f0070_25_faturamentocontrato_processar';
 import f0070_30_faturamentocontrato_apuracao from '../scriptdb/pg.f0070_25_faturamentocontrato_apuracao';
 
 /*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
@@ -49,7 +49,7 @@ export default class serviceFaturamentoContratoProcessarApurar {
                 }
 
                 /*fazendo a apuração geral dos contratos */
-
+                await this._log(`Apurando contratos da competência ${parametro.competencia_cd}`)
                 await this.apurarContratoOUCompetencia(parametro);
                 
             } 
@@ -81,7 +81,7 @@ export default class serviceFaturamentoContratoProcessarApurar {
     static async processarContrato(parametro: any) { 
         try { 
 
-                let sql = f0070_25_faturamentocontrato_processar.get(parametro)
+                let sql = f0070_25_faturamentocontrato_processamento.get(parametro)
                 await this._dbExecute(sql)
 
         } catch (e) {

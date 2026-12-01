@@ -43,6 +43,7 @@ class serviceFaturamentoContratoProcessarApurar {
                         });
                     }
                     /*fazendo a apuração geral dos contratos */
+                    yield this._log(`Apurando contratos da competência ${parametro.competencia_cd}`);
                     yield this.apurarContratoOUCompetencia(parametro);
                 }
             }
