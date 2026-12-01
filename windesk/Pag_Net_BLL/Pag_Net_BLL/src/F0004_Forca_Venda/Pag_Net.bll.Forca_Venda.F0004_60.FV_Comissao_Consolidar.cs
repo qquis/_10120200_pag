@@ -8,7 +8,7 @@ namespace Pag_Net.Bll.F0004_Forca_Venda
 {
     public class F0004_60_FV_Comissao_Consolidar
     {
-        private static string _VERSION() { return "f0004_60_1012002_fv_comissao_consolidar"; }
+        private static string _VERSION() { return "f0004_60_1012020_fv_comissao_consolidar"; }
         public static string Post(       int competencia
                                     ,   int cdParticipanteVendedor
                                     ,   DateTime DataFechamentoInicial

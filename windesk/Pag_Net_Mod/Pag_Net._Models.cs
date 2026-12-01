@@ -44,12 +44,12 @@ namespace Pag_Net.Models
         public static string VERSAO_ECOSYSTEM { get { return "2020";  } }
 
         /*VERSAO AGREGATIVA*/
-        public static string VERSAO { get { return "07"; } }
+        public static string VERSAO { get { return "08"; } }
 
         /*VERSAO PAG DESKTOP*/
-        public static string HOTFIX_DATABASE { get { return "17"; } }
+        public static string HOTFIX_DATABASE { get { return "18"; } }
 
-        public static string COMMIT { get { return "40"; } }
+        public static string COMMIT { get { return "41"; } }
 
         public static string Version_description { get { return "Version " + VERSAO_ECOSYSTEM + "." + VERSAO + "." + HOTFIX_DATABASE + " - " + COMMIT; } }
         
