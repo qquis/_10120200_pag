@@ -169,6 +169,7 @@ export default function FiguraFiscalList() {
                 <tr>
                   <th className="px-4 py-2 text-left text-xs font-medium text-purple-700 uppercase tracking-wider">Código</th>
                   <th className="px-4 py-2 text-left text-xs font-medium text-purple-700 uppercase tracking-wider">Descrição</th>
+                  <th className="px-4 py-2 text-left text-xs font-medium text-purple-700 uppercase tracking-wider">Produtos</th>
                   <th className="px-4 py-2 text-left text-xs font-medium text-purple-700 uppercase tracking-wider">Regras de Entrada</th>
                   <th className="px-4 py-2 text-left text-xs font-medium text-purple-700 uppercase tracking-wider">Regras de Saída</th>                  
                   <th className="px-4 py-2 text-left text-xs font-medium text-purple-700 uppercase tracking-wider">Operações de Saídas Vinculadas</th>
@@ -186,6 +187,7 @@ export default function FiguraFiscalList() {
                     <tr key={figura.fc_figurafiscal_cd} className="hover:bg-gray-50">
                       <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-700 text-right">{figura.fc_figurafiscal_cd}</td>
                       <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-700">{figura.fc_figurafiscal_descricao}</td>
+                      <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-700 text-right">{figura.produto_qtde}</td>
                       <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-700 text-right">{figura.entrada_qtde}</td>
                       <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-700 text-right">{figura.saida_qtde}</td>
                       <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-700 text-right">{figura.saida_operacao_qtde}</td>                      

@@ -25,7 +25,13 @@ class reportFiguraFiscal {
                         ,	coalesce(e.qtde_regra,0) as entrada_qtde
                         ,	coalesce(rx.qtde_regra,0) as saida_qtde
                         ,	coalesce(op.operacao_qtde,0) as saida_operacao_qtde
+                        ,   coalesce(p.produto_qtde,0) as produto_qtde
                     from 	tbfc_figurafiscal f
+                    left  join ( SELECT     fc_figurafiscal_cd
+                                        ,   count(prb_cdprodutobluesoft) produto_qtde 
+                                        FROM TBFC_FIGURAFISCAL_PRODUTO
+                                        group by fc_figurafiscal_cd
+				            ) p on p.fc_figurafiscal_Cd = f.fc_figurafiscal_cd 
                     left  join  (    select 	fc_figurafiscal_cd 
                                     ,	count(*) as qtde_regra 
                                     from 	 tbfc_regrafiscal 
