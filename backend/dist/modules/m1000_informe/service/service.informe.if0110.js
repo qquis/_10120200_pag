@@ -158,7 +158,7 @@ class serviceinforme_if0110 {
                             ,	nf.df_valor_total as df_valor_total
                             ,	nf.df_entrada_saida as df_entrada_saida
                             ,	coalesce(i.numeropedido ,0) as numeropedido
-                            ,	coalesce(pd.fv_tabelapreco_cd ,0) as fv_tabelapreco_cd
+                            ,	coalesce(pd.tabelapreco_cd ,0) as fv_tabelapreco_cd
                             ,	coalesce(tb.fv_tabelapreco_descricao , 'DEV. CLIENTE') as fv_tabelapreco_descricao
                             ,	i.statusfaturamento as statusfaturamento
                             ,	i.fvc_valor_base as fvc_valor_base
@@ -167,8 +167,8 @@ class serviceinforme_if0110 {
                     from		tbforca_venda_comis_item	        i
                     inner join  tbparticipante			            c on  c.cdparticipante = i.cdparticipantecliente 
                     inner join  tbdocumentofiscal			    nf on  nf.df_nf_seq_blue = i.df_nf_seq_blue
-                    left join   tbfaturamento_forca_venda       pd on pd.numeropedido = i.numeropedido 
-                    left join   tbforca_venda_tabpreco 	        tb on tb.fv_tabelapreco_cd = pd.fv_tabelapreco_cd 
+                    left join   tbfaturamento_bluesoft          pd on pd.numeropedido = i.numeropedido 
+                    left join   tbforca_venda_tabpreco 	        tb on tb.fv_tabelapreco_cd = pd.tabelapreco_cd 
                     WHERE		1 = 1
                     and         i.fvc_competencia = ${parametros.competencia_cd}
                     
