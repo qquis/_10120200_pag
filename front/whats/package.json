@@ -1,6 +1,6 @@
 {
   "name": "front_pagwhats",
-  "version": "2020.08",
+  "version": "2020.10",
   "scripts": {
     "start": "nodemon pagWhats.js"
   },

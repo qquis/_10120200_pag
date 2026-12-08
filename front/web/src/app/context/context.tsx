@@ -14,10 +14,10 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // ==================== CONFIGURAÇÕES DE TEMPO ====================
-const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 horas (controle da aplicação)
-const CHECK_INTERVAL = 3 * 60 * 60 * 1000; // Verifica a cada 3 horas
-const RENEWAL_THRESHOLD = 1 * 60 * 60 * 1000; // Renova quando restam 1 hora
-const TIME_TOLERANCE = 5 * 60 * 1000; // 5 minutos de tolerância
+const SESSION_DURATION = 3 * 60 * 60 * 1000; // 3 horas
+const CHECK_INTERVAL = 1 * 60 * 60 * 1000; // verifica a cada hora
+const RENEWAL_THRESHOLD = 1 * 60 * 60 * 1000; // renova quando resta 1 hora
+const TIME_TOLERANCE = 0; // sem tolerância
 const SESSION_STORAGE_KEY = "pag.auth.session";
 
 interface StoredSession {
