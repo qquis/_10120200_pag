@@ -49,7 +49,7 @@ namespace Pag_Net.Models
         /*VERSAO PAG DESKTOP*/
         public static string HOTFIX_DATABASE { get { return "18"; } }
 
-        public static string COMMIT { get { return "41"; } }
+        public static string COMMIT { get { return "46"; } }
 
         public static string Version_description { get { return "Version " + VERSAO_ECOSYSTEM + "." + VERSAO + "." + HOTFIX_DATABASE + " - " + COMMIT; } }
         

@@ -2,7 +2,7 @@
 
 -- DROP FUNCTION IF EXISTS public.f0021_90_1012020_produtobluesoft_processamento();
 
-
+SELECT f0021_90_1012020_produtobluesoft_processamento()
 
 CREATE OR REPLACE FUNCTION public.f0021_90_1012020_produtobluesoft_processamento(
 	)
@@ -13,6 +13,7 @@ CREATE OR REPLACE FUNCTION public.f0021_90_1012020_produtobluesoft_processamento
 AS $BODY$
    declare vuuid_start varchar(30);
    declare vsis_log_tag varchar(60);
+   declare VDELETE_MAX_ATENCAO integer:= 15;
 begin
 
 
@@ -20,7 +21,7 @@ begin
 	vuuid_start:= 'f0021_90_1012020_R18' || replace(cast(random() * 100 as varchar(10)),'.','')
 	;
 
-	vsis_log_tag:= 'f0021_90_1012020.11'
+	vsis_log_tag:= 'f0021_90_1012020.10'
 	;
 
 
@@ -172,23 +173,32 @@ Objetivos
 			)
 	
 			;
-	
-			DELETE FROM TBPRODUTO 
-		    WHERE pr_cdproduto in (
-				SELECT PR.PR_CDPRODUTO
-				FROM   TBPRODUTO PR
+
+			if (select count(*) from TBPRODUTO PR
 				WHERE  PRB_CDPRODUTOBLUESOFT NOT IN (SELECT prb_cdprodutobluesoft_pk FROM  tbprodutobluesoft PB WHERE  pb.prb_cdprodutobluesoft_pk = pb.prb_cdprodutobluesoftunitario)
-			)
-			;
-	
-			delete from tbprodutoembalagem  where pr_cdproduto NOT IN ( select pr_cdproduto from tbproduto )
-			;
-			
-			delete from tbprodutoembalagem_gtins where pr_cdproduto NOT IN ( select pr_cdproduto from tbproduto )
-			; 
-
-
+			) <= VDELETE_MAX_ATENCAO
+			then 
+				DELETE FROM TBPRODUTO 
+				WHERE pr_cdproduto in (
+					SELECT PR.PR_CDPRODUTO
+					FROM   TBPRODUTO PR
+					WHERE  PRB_CDPRODUTOBLUESOFT NOT IN (SELECT prb_cdprodutobluesoft_pk FROM  tbprodutobluesoft PB WHERE  pb.prb_cdprodutobluesoft_pk = pb.prb_cdprodutobluesoftunitario)
+				)
+				;
 		
+				delete from tbprodutoembalagem  where pr_cdproduto NOT IN ( select pr_cdproduto from tbproduto )
+				;
+				
+				delete from tbprodutoembalagem_gtins where pr_cdproduto NOT IN ( select pr_cdproduto from tbproduto )
+				; 
+			else 
+					insert into tbsistema_log(proc_log_seq, sis_nucleo_prc_cd, sis_log_tag, sis_log_info, uuid, uuid_start)
+					values (0, 21, vsis_log_tag, 'F0021_90_PRODUTO PAI (ERRO EXCLUSAO PAG - PAI MAIS DO QUE PERM)', vuuid_start, vuuid_start)
+					;
+
+				RAISE NOTICE 'Mais de % produtos não possuem unidade bluesoft unitária.', VDELETE_MAX_ATENCAO;
+
+			end if;
 	
 
 
@@ -328,7 +338,7 @@ Objetivos
 		------------------------------------------------------------------------
 		------------------------------------------------------------------------
 		------------------------------------------------------------------------
-		PRODUTO PAI
+		PRODUTO EMBALAGEM
 	*/
 
 	
@@ -419,44 +429,87 @@ Objetivos
 			  and    c.pr_cdproduto = c.prb_cdprodutobluesoft --> Apenas produto originados da api
 			  and 	 c.pr_cdproduto > 100000;
 
-			/* RELACIONAMENTO COM AS EMBALAGENS */
-			
-			DELETE FROM tbpreco pr
-			WHERE EXISTS (
-			    SELECT 1
-			    FROM tbprodutoembalagem em
-			    WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
-			      AND em.pr_cdproduto <> pr.pr_cdproduto
-				  and pr.pr_cdproduto <> 0 
-			);
+			/* RELACIONAMENTO COM AS EMBALAGENS - EXCLUSÃO DE REGISTROS INCONSISTENS*/
 
-			/* AJUSTE TAB PRECO */
-			DELETE FROM tbpreco_aplicacao pr
-			WHERE EXISTS (
-			    SELECT 1
-			    FROM tbprodutoembalagem em
-			    WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
-			      AND em.pr_cdproduto <> pr.pr_cdproduto
-				  and pr.pr_cdproduto <> 0 
-			);
 
-			DELETE FROM tbpreco_agendamento pr
-			WHERE EXISTS (
-			    SELECT 1
-			    FROM tbprodutoembalagem em
-			    WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
-			      AND em.pr_cdproduto <> pr.pr_cdproduto
-				  and pr.pr_cdproduto <> 0 
-			);
+
+			if (select count(*) from tbpreco where pr_cdproduto not in (select pr_cdproduto from tbproduto)
+			   ) <= VDELETE_MAX_ATENCAO 
+			then
+
+				DELETE from tbpreco where pr_cdproduto not in (select pr_cdproduto from tbproduto);
+				DELETE from tbpreco_aplicacao where pr_cdproduto not in (select pr_cdproduto from tbproduto);
+				DELETE from tbpreco_agendamento where pr_cdproduto not in (select pr_cdproduto from tbproduto);
+			else 
+					insert into tbsistema_log(proc_log_seq, sis_nucleo_prc_cd, sis_log_tag, sis_log_info, uuid, uuid_start)
+					values (0, 21, vsis_log_tag, 'F0021_90_PRODUTO PAI (ERRO EXC. EMB EXCEDE LIMIT)', vuuid_start, vuuid_start)
+					;
+				RAISE NOTICE 'Quantidade de registros a serem excluídos das tabelas preços excede o limite %', VDELETE_MAX_ATENCAO;
+
 			
-			DELETE FROM tbintegracao_produto pr
-			WHERE EXISTS (
-			    SELECT 1
-			    FROM tbprodutoembalagem em
-			    WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
-			      AND em.pr_cdproduto <> pr.pr_cdproduto
-				  and pr.pr_cdproduto <> 0 
-			);
+			end if;
+
+
+			if (	select count(*)
+					from tbpreco pr
+						WHERE EXISTS (
+							SELECT 1
+							FROM tbprodutoembalagem em
+							WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
+							AND em.pr_cdproduto <> pr.pr_cdproduto
+							and pr.pr_cdproduto <> 0 
+						)
+			
+			) <= VDELETE_MAX_ATENCAO
+			then
+				DELETE FROM tbpreco pr
+				WHERE EXISTS (
+					SELECT 1
+					FROM tbprodutoembalagem em
+					WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
+					AND em.pr_cdproduto <> pr.pr_cdproduto
+					and pr.pr_cdproduto <> 0 
+				);
+
+				/* AJUSTE TAB PRECO */
+				DELETE FROM tbpreco_aplicacao pr
+				WHERE EXISTS (
+					SELECT 1
+					FROM tbprodutoembalagem em
+					WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
+					AND em.pr_cdproduto <> pr.pr_cdproduto
+					and pr.pr_cdproduto <> 0 
+				);
+
+				DELETE FROM tbpreco_agendamento pr
+				WHERE EXISTS (
+					SELECT 1
+					FROM tbprodutoembalagem em
+					WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
+					AND em.pr_cdproduto <> pr.pr_cdproduto
+					and pr.pr_cdproduto <> 0 
+				);
+				
+				DELETE FROM tbintegracao_produto pr
+				WHERE EXISTS (
+					SELECT 1
+					FROM tbprodutoembalagem em
+					WHERE em.prb_cdprodutobluesoft = pr.prb_cdprodutobluesoft
+					AND em.pr_cdproduto <> pr.pr_cdproduto
+					and pr.pr_cdproduto <> 0 
+				);
+			else 
+				insert into tbsistema_log(proc_log_seq, sis_nucleo_prc_cd, sis_log_tag, sis_log_info, uuid, uuid_start)
+				values (0, 21, vsis_log_tag, 'F0021_90_PRODUTO EMB PRECO EMB RELACIONAL', vuuid_start, vuuid_start)
+				;
+				RAISE NOTICE 'Quantidade de registros a serem excluídos das tabelas preços por embalagem RELACIONAL excede o limite %', VDELETE_MAX_ATENCAO;
+
+
+			end if;
+
+
+
+
 			/* CONTROLE PARA INTEGRAÇÕES */
 			--- 20004501 - ATUALIZAÇÃO GERAO DE PREÇOS TABELA PADRAO - UNITARIOS 
 			Insert into tbintegracao_produto 
