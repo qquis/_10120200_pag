@@ -41,6 +41,16 @@ export default function ModalMetaFabricanteVendedor({
     }
   }, [isOpen, fv_fab_meta_cd, seqinterface]);
 
+
+  const mixKeys = ['mix02', 'mix07', 'mix17', 'mix28'] as const;
+
+const totais = mixKeys.reduce((acc, key) => {
+  acc[key] = listResultadoVendedor.reduce(
+    (sum, item) => sum + Number(item[key] || 0), 0
+  );
+  return acc;
+}, {} as Record<typeof mixKeys[number], number>);
+
   const carregarMetaDescricao = async () => {
     if (!fv_fab_meta_cd) return;
     
@@ -142,54 +152,66 @@ export default function ModalMetaFabricanteVendedor({
             </div>
           )}
 
-          {/* Tabela de Resultados */}
+          {/* Totais */}
           {!loading && (
-            <div className="overflow-hidden rounded-lg border border-gray-200">
-              <table className="min-w-full divide-y divide-gray-200 text-xs">
-                <thead className="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-600">
-                  <tr>
-                    <th className="px-3 py-2">Código Meta</th>
-                    <th className="px-3 py-2">Fonte</th>
-                    <th className="px-3 py-2">Vendedor</th>
-                    <th className="px-3 py-2 text-right">MIX 02</th>
-                    <th className="px-3 py-2 text-right">MIX 07</th>
-                    <th className="px-3 py-2 text-right">MIX 17</th>
-                    <th className="px-3 py-2 text-right">MIX 28</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100 text-gray-800">
-                  {listResultadoVendedor.length > 0 ? (
-                    listResultadoVendedor.map((item, index) => (
-                      <tr key={index} className="hover:bg-gray-50">
-                        <td className="px-3 py-1 font-medium">{item.fv_fab_meta_cd}</td>
-                        <td className="px-3 py-1">
-                          {item.seqinterface === 0 ? 'DADOS OXAN' : 'DADOS JOHNSON'}
-                        </td>
-                        <td className="px-3 py-1">{item.nome_razao} | Cod. ({item.cdparticipantevendedor})</td>
-                        <td className="px-3 py-1 text-right">
-                          {user.formatNumber(item.mix02 || 0, 2)}
-                        </td>
-                        <td className="px-3 py-1 text-right">
-                          {user.formatNumber(item.mix07 || 0, 2)}
-                        </td>
-                        <td className="px-3 py-1 text-right">
-                          {user.formatNumber(item.mix17 || 0, 2)}
-                        </td>
-                        <td className="px-3 py-1 text-right">
-                          {user.formatNumber(item.mix28 || 0, 2)}
+            <>
+<div className="mb-3 inline-block rounded-lg border border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-800">
+  <div className="grid grid-cols-[auto_auto] gap-x-4 gap-y-1">
+    <span>Total MIX 02:</span><strong className="text-right">{user.formatNumber(totais.mix02, 2)}</strong>
+    <span>Total MIX 07:</span><strong className="text-right">{user.formatNumber(totais.mix07, 2)}</strong>
+    <span>Total MIX 17:</span><strong className="text-right">{user.formatNumber(totais.mix17, 2)}</strong>
+    <span>Total MIX 28:</span><strong className="text-right">{user.formatNumber(totais.mix28, 2)}</strong>
+  </div>
+</div>
+
+              {/* Tabela de Resultados */}
+              <div className="overflow-hidden rounded-lg border border-gray-200">
+                <table className="min-w-full divide-y divide-gray-200 text-xs">
+                  <thead className="bg-gray-50 text-left text-xs font-semibold uppercase text-gray-600">
+                    <tr>
+                      <th className="px-3 py-2">Código Meta</th>
+                      <th className="px-3 py-2">Fonte</th>
+                      <th className="px-3 py-2">Vendedor</th>
+                      <th className="px-3 py-2 text-right">MIX 02</th>
+                      <th className="px-3 py-2 text-right">MIX 07</th>
+                      <th className="px-3 py-2 text-right">MIX 17</th>
+                      <th className="px-3 py-2 text-right">MIX 28</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100 text-gray-800">
+                    {listResultadoVendedor.length > 0 ? (
+                      listResultadoVendedor.map((item, index) => (
+                        <tr key={index} className="hover:bg-gray-50">
+                          <td className="px-3 py-1 font-medium">{item.fv_fab_meta_cd}</td>
+                          <td className="px-3 py-1">
+                            {item.seqinterface === 0 ? 'DADOS OXAN' : 'DADOS JOHNSON'}
+                          </td>
+                          <td className="px-3 py-1">{item.nome_razao} | Cod. ({item.cdparticipantevendedor})</td>
+                          <td className="px-3 py-1 text-right">
+                            {user.formatNumber(item.mix02 || 0, 2)}
+                          </td>
+                          <td className="px-3 py-1 text-right">
+                            {user.formatNumber(item.mix07 || 0, 2)}
+                          </td>
+                          <td className="px-3 py-1 text-right">
+                            {user.formatNumber(item.mix17 || 0, 2)}
+                          </td>
+                          <td className="px-3 py-1 text-right">
+                            {user.formatNumber(item.mix28 || 0, 2)}
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan={7} className="px-3 py-4 text-center text-gray-500">
+                          Nenhum dado encontrado.
                         </td>
                       </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan={7} className="px-3 py-4 text-center text-gray-500">
-                        Nenhum dado encontrado.
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
 
