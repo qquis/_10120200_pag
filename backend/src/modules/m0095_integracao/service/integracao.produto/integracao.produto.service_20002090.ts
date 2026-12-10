@@ -68,16 +68,16 @@ export default class integracaoProdutoService_20002090_ImporteAPI_Produto extend
             
             switch (this.integracao_tipo.sis_batch_cd) {
                 case 95100: //PRODUTOS GERAIS
-                    sqlX = await mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBINSERT");
+                    sqlX = await mprodutobluesoft.sqlInserirDados_API("DBINSERT");
                     break;
                 case 95101: //PRODUTOS GERAIS
-                    sqlX = await mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBINSERT");
+                    sqlX = await mprodutobluesoft.sqlInserirDados_API("DBINSERT");
                     break;
                 case 95102: //PRODUTOS PENDENTES
-                    sqlX = await mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBUPDATE");
+                    sqlX = await mprodutobluesoft.sqlInserirDados_API("DBUPDATE");
                     break;     
                 default:            
-                    sqlX = await mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi();
+                    sqlX = await mprodutobluesoft.sqlInserirDados_API();
                     break;     
             }
 

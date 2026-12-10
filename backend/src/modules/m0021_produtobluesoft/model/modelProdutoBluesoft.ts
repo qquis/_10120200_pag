@@ -176,7 +176,49 @@ export default class modelProdutoBluesoft extends tbprodutobluesoft {
     }
         }
 
-        async SqlDeAtualizacaoGeralProdutoBluesoftApi(_scriptSqlCommand : string = `DBINSERT_API`, parametro: any = {}) : Promise<string> {
+
+
+        async AtualizarProdutoBluesoftComDadosDaApi(data : any) : Promise<void> { 
+            
+            let prb_cdProdutoBluesoft : number = 0;
+            try {
+
+                if(data.prb_cdProdutoBluesoft && data.prb_cdProdutoBluesoft != 0) {
+                    prb_cdProdutoBluesoft = parseInt(data.prb_cdProdutoBluesoft)
+                } else { 
+                    throw new Error(` Classe modelProdutoBluesoft | Código do Produto Não informado `)
+                }
+
+
+
+                let url = `/comercial/produtos?produtoKey=${prb_cdProdutoBluesoft}`
+                const item =  await bluesoftApi.api_get(url)
+
+
+                let database : clsBase = new clsBase();
+
+                this.LerOsDadosDaAPI(item.data.data[0])
+                
+                let sqlScriptUpdate = await this.sqlInserirDados_API(`DBUPDATE`)
+
+
+
+                await database.myDataBase.pag.Execute(sqlScriptUpdate)
+
+
+             
+            } catch (e) {
+                await clsTools.PagErrorException('M0021', 'modelProdutoBluesoft.getApiBluesoft', e);
+                throw new Error(` Classe modelProdutoBluesoft
+                    Método: getApiBluesoft
+                    -----------------------------------------------------------
+                    Produto Bluesoft: ${prb_cdProdutoBluesoft}
+                    -----------------------------------------------------------
+                    Error ${e} \n 
+                  `)
+            }
+        }
+        async sqlInserirDados_API(_scriptSqlCommand : string = `DBINSERT_API`, parametro: any = {}) : Promise<string> {
             let sqlScript =  ``
             let scriptRegraFiscal = ``
 
@@ -265,44 +307,10 @@ export default class modelProdutoBluesoft extends tbprodutobluesoft {
             }  
         }
 
-        async AtualizarProdutoBluesoftComDadosDaApi(data : any) : Promise<void> { 
-            
-            let prb_cdProdutoBluesoft : number = 0;
-            try {
+        sqlInserirDados_Redfhis(_scriptSqlCommand : string = `DBINSERT_API`, parametro: any = {}) : string { 
 
-                if(data.prb_cdProdutoBluesoft && data.prb_cdProdutoBluesoft != 0) {
-                    prb_cdProdutoBluesoft = parseInt(data.prb_cdProdutoBluesoft)
-                } else { 
-                    throw new Error(` Classe modelProdutoBluesoft | Código do Produto Não informado `)
-                }
-
-
-
-                let url = `/comercial/produtos?produtoKey=${prb_cdProdutoBluesoft}`
-                const item =  await bluesoftApi.api_get(url)
-
-
-                let database : clsBase = new clsBase();
-
-                this.LerOsDadosDaAPI(item.data.data[0])
+                let sqlScript = super._Db_Pg_script(_scriptSqlCommand, parametro, 'false')
+                return sqlScript
                 
-                let sqlScriptUpdate = await this.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`)
-
-
-
-                await database.myDataBase.pag.Execute(sqlScriptUpdate)
-
-
-             
-            } catch (e) {
-                await clsTools.PagErrorException('M0021', 'modelProdutoBluesoft.getApiBluesoft', e);
-                throw new Error(` Classe modelProdutoBluesoft
-                    Método: getApiBluesoft
-                    -----------------------------------------------------------
-                    Produto Bluesoft: ${prb_cdProdutoBluesoft}
-                    -----------------------------------------------------------
-                    Error ${e} \n 
-                  `)
-            }
         }
 }

@@ -62,7 +62,7 @@ class serviceProdutoBluesoftRedShift {
                         const item = _c;
                         let itemProdutoBluesoft = new modelProdutoBluesoft_1.default();
                         yield itemProdutoBluesoft.LerDadosRedShift(item);
-                        //sqlInsert += await itemProdutoBluesoft.ScriptIncluirParticipanteFromRedShift(item)
+                        //sqlInsert += await itemProdutoBluesoft.
                         i++;
                         if (i >= imaxUpdate) {
                             yield myBase.myDataBase.pag.Execute(sqlInsert);

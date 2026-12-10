@@ -197,7 +197,36 @@ class modelProdutoBluesoft extends tbprodutobluesoft_1.default {
             }
         });
     }
-    SqlDeAtualizacaoGeralProdutoBluesoftApi() {
+    AtualizarProdutoBluesoftComDadosDaApi(data) {
+        return __awaiter(this, void 0, void 0, function* () {
+            let prb_cdProdutoBluesoft = 0;
+            try {
+                if (data.prb_cdProdutoBluesoft && data.prb_cdProdutoBluesoft != 0) {
+                    prb_cdProdutoBluesoft = parseInt(data.prb_cdProdutoBluesoft);
+                }
+                else {
+                    throw new Error(` Classe modelProdutoBluesoft | Código do Produto Não informado `);
+                }
+                let url = `/comercial/produtos?produtoKey=${prb_cdProdutoBluesoft}`;
+                const item = yield bluesoftApiUrl_1.default.api_get(url);
+                let database = new modelbase_1.clsBase();
+                this.LerOsDadosDaAPI(item.data.data[0]);
+                let sqlScriptUpdate = yield this.sqlInserirDados_API(`DBUPDATE`);
+                yield database.myDataBase.pag.Execute(sqlScriptUpdate);
+            }
+            catch (e) {
+                yield modelbase_1.clsTools.PagErrorException('M0021', 'modelProdutoBluesoft.getApiBluesoft', e);
+                throw new Error(` Classe modelProdutoBluesoft
+                    Método: getApiBluesoft
+                    -----------------------------------------------------------
+                    Produto Bluesoft: ${prb_cdProdutoBluesoft}
+                    -----------------------------------------------------------
+                    Error ${e} \n 
+                  `);
+            }
+        });
+    }
+    sqlInserirDados_API() {
         const _super = Object.create(null, {
             _Db_Pg_script: { get: () => super._Db_Pg_script }
         });
@@ -256,34 +285,9 @@ class modelProdutoBluesoft extends tbprodutobluesoft_1.default {
             }
         });
     }
-    AtualizarProdutoBluesoftComDadosDaApi(data) {
-        return __awaiter(this, void 0, void 0, function* () {
-            let prb_cdProdutoBluesoft = 0;
-            try {
-                if (data.prb_cdProdutoBluesoft && data.prb_cdProdutoBluesoft != 0) {
-                    prb_cdProdutoBluesoft = parseInt(data.prb_cdProdutoBluesoft);
-                }
-                else {
-                    throw new Error(` Classe modelProdutoBluesoft | Código do Produto Não informado `);
-                }
-                let url = `/comercial/produtos?produtoKey=${prb_cdProdutoBluesoft}`;
-                const item = yield bluesoftApiUrl_1.default.api_get(url);
-                let database = new modelbase_1.clsBase();
-                this.LerOsDadosDaAPI(item.data.data[0]);
-                let sqlScriptUpdate = yield this.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`);
-                yield database.myDataBase.pag.Execute(sqlScriptUpdate);
-            }
-            catch (e) {
-                yield modelbase_1.clsTools.PagErrorException('M0021', 'modelProdutoBluesoft.getApiBluesoft', e);
-                throw new Error(` Classe modelProdutoBluesoft
-                    Método: getApiBluesoft
-                    -----------------------------------------------------------
-                    Produto Bluesoft: ${prb_cdProdutoBluesoft}
-                    -----------------------------------------------------------
-                    Error ${e} \n 
-                  `);
-            }
-        });
+    sqlInserirDados_Redfhis(_scriptSqlCommand = `DBINSERT_API`, parametro = {}) {
+        let sqlScript = super._Db_Pg_script(_scriptSqlCommand, parametro, 'false');
+        return sqlScript;
     }
 }
 exports.default = modelProdutoBluesoft;

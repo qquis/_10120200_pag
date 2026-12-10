@@ -5,7 +5,13 @@ import tbprodutobluesoft from "../tbs/tbprodutobluesoft";
 
 export default class F0021_01_ProdutoBlueSoft_CRUD {
     //public static sqlScript_VERSION(): string {return `f0021_01_1012006_produtobluesoft_crud`}
-    public static sqlScript_VERSION(): string {return `f0021_01_1012019_produtobluesoft_crud`}
+    public static sqlScript_VERSION(): string {return `f0021_01_1012020_produtobluesoft_crud`}
+
+    /*
+        ATENÇÃO: O CRUD ABAIXO NÃO ESTÁ SENDO UTILIZADO.
+
+    */
+
     public static CRUD(item: tbprodutobluesoft) : string {
                 return `SELECT ${this.sqlScript_VERSION}
                 ('DBINSERT_API',

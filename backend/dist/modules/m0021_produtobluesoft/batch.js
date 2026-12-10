@@ -47,7 +47,7 @@ class batch_module_m0021 {
     static AtualizacaoDiaria() {
         return __awaiter(this, void 0, void 0, function* () {
             try {
-                yield service_1.default.Importar.start({ numeroDiasUltimaAlteracao: 1 });
+                yield service_1.default.Importar.start({ numeroDiasUltimaAlteracao: 5 });
                 return true;
             }
             catch (e) {

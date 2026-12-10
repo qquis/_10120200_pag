@@ -51,4 +51,13 @@ serviceProdutoBluesoftRouter.post('/processar-inativacao-produto-base-bluesoft',
         res.status(500).json({ error: `Internal Server Error ${error}` });
     }
 }));
+serviceProdutoBluesoftRouter.post('/atualizacaodiaria-teste', (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const result = yield service_1.default.Importar.start({ numeroDiasUltimaAlteracao: 5 });
+        res.status(200).send(result);
+    }
+    catch (error) {
+        res.status(500).json({ error: `Internal Server Error ${error}` });
+    }
+}));
 exports.default = serviceProdutoBluesoftRouter;

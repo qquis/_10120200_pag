@@ -2,7 +2,11 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 class F0021_01_ProdutoBlueSoft_CRUD {
     //public static sqlScript_VERSION(): string {return `f0021_01_1012006_produtobluesoft_crud`}
-    static sqlScript_VERSION() { return `f0021_01_1012019_produtobluesoft_crud`; }
+    static sqlScript_VERSION() { return `f0021_01_1012020_produtobluesoft_crud`; }
+    /*
+        ATENÇÃO: O CRUD ABAIXO NÃO ESTÁ SENDO UTILIZADO.
+
+    */
     static CRUD(item) {
         return `SELECT ${this.sqlScript_VERSION}
                 ('DBINSERT_API',

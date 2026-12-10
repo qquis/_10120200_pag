@@ -18,25 +18,19 @@ import reportProdutoBluesoftRedshift from '../report/report.ProdutoBluesoft.Reds
 export default class serviceProdutoBluesoftRedShiftImportar  {
 
 
-    public static async start(parametro: any) : Promise<any> {
-        
-    }
-
-}
-
-
-class serviceProdutoBluesoftRedShift {
     static async start(parametros: any): Promise<void> {
         const myBase : clsBase = new clsBase()
         await clsTools.pagConsole(`${FLG_MODULO}.start() - Iniciando importação de participante Redshift`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
         try { 
-                const result = await reportProdutoBluesoftRedshift.get(parametros);
-                const DataList: any[] = Array.isArray(result)
+            
+            const result = await reportProdutoBluesoftRedshift.get(parametros);
+            const DataList: any[] = Array.isArray(result)
                 ? result
                 : (result != null ? [result] : []);
 
 
-
+            console.log(result)
+            return 
 
             let sqlInsert : string = ""
             let imaxUpdate : number = await modelSistema.resources.Sistema.limiteRegBloqUpdateGet(SISTEMA_NUCLEO_PRC_CD)
@@ -53,7 +47,7 @@ class serviceProdutoBluesoftRedShift {
                 let itemProdutoBluesoft: modelProdutoBluesoft = new modelProdutoBluesoft()
                 await itemProdutoBluesoft.LerDadosRedShift(item)
 
-                //sqlInsert += await itemProdutoBluesoft.ScriptIncluirParticipanteFromRedShift(item)
+                //sqlInsert += await itemProdutoBluesoft.
                 i++;
 
                 if (i >= imaxUpdate) {
@@ -82,7 +76,5 @@ class serviceProdutoBluesoftRedShift {
             await clsTools.pagConsole(`${FLG_MODULO}.start() - Importação de participante Redshift finalizada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
         }
     }
-
-   
 
 }

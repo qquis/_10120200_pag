@@ -42,7 +42,7 @@ export default class batch_module_m0021 {
 
     static async AtualizacaoDiaria() : Promise<boolean> {
         try {
-            await serviceProdutoBluesoft.Importar.start({numeroDiasUltimaAlteracao: 1})
+            await serviceProdutoBluesoft.Importar.start({numeroDiasUltimaAlteracao: 5})
             return true;
         } catch (e) {
             return false;

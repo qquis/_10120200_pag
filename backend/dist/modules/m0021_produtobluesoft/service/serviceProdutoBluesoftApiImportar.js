@@ -21,7 +21,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const modelbase_1 = require("../../../model/modelbase");
 const modelProdutoBluesoft_1 = __importDefault(require("../model/modelProdutoBluesoft"));
-const serviceProdutoBluesoftProcessarImportacoes_1 = __importDefault(require("./serviceProdutoBluesoftProcessarImportacoes"));
+const modelfc_figura_produto_1 = __importDefault(require("../../../modules/m0040_fiscal/model/modelfc_figura_produto"));
 const api_1 = __importDefault(require("../../Apis/bluesoftApi/api"));
 /*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
 const SISTEMA_NUCLEO_PRC_CD = 0;
@@ -33,37 +33,23 @@ const moduleLog = 'M0021';
 class serviceProdutoBluesoftApiImportar {
     static start(parametro) {
         return __awaiter(this, void 0, void 0, function* () {
-            let result = { result: false, message: 'Erro desconhecido' };
+            let result = { result: false, message: 'Processo realizado com sucesso' };
+            let listaDeResultsApis = [];
+            let listaDeProdutos = [];
             try {
-                /*PROCESSANDO LISTA / ITEM */
-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Importacao Inicializada (ARQUIVO DE LOG ${FLG_DEBUG_FILE_CONSOLE_LOG})`, FLG_DEBUG_CONSOLE_LOG, false, "");
-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Importacao Inicializada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Buscando informacao da API`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                if (parametro.produtoKey && parametro.produtoKey !== '') {
-                    /*
-                        IMPORTAÇÃO DE UM PRODUTO
-                    */
-                    let myDataBase = new modelbase_1.clsBase();
-                    let sql = yield this.ImportarProduto(null, null, parametro.produtoKey, parametro);
-                    yield myDataBase.myDataBase.pag.Execute(sql);
+                //1) LER PARAMETROS RECIBIDOS 
+                let parametroSet = this.ParametrosSets(parametro);
+                //2) OBTER LISTA DE PRODUTOS A SEREM IMPORTADOS DA API
+                listaDeResultsApis = yield this.ObterDadosDaApi(parametroSet);
+                //3) MONTAR LISTA DE PRODUTOS
+                if (!listaDeResultsApis || listaDeResultsApis.length === 0) {
+                    yield this.__log('Nenhum produto encontrado na API para importação com os dados informados no parâmetro');
+                    return result;
                 }
-                else {
-                    /*
-                    
-                        IMPORTAÇÃO DE LISTA DE PRODUTOS
-                    
-                    */
-                    modelbase_1.clsTools.pagConsole(`ser.Prd.blue.imp _ start | Lista de Produtos`, false, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                    result = yield this.importarProdutosList(parametro);
-                }
-                /*PROCESSANDO A IMPORTAÇÃO */
-                if (parametro.NaoProcessarBasePag && parametro.NaoProcessarBasePag === 1) {
-                    yield modelbase_1.clsTools.pagConsole(`Backend foi acionado para atualizar o produto porém NÃO processar a base PAG. (LOG backend.txt.${FLG_DEBUG_FILE_CONSOLE_LOG})`, false, false);
-                }
-                if (!parametro.NaoProcessarBasePag || parametro.NaoProcessarBasePag === 0) {
-                    yield serviceProdutoBluesoftProcessarImportacoes_1.default.start({});
-                    yield modelbase_1.clsTools.pagConsole(`Backend o Serviço serviceProdutoBluesoftImportar está processando a importação (LOG backend.txt.${FLG_DEBUG_FILE_CONSOLE_LOG})`, false, false);
-                }
+                listaDeProdutos = yield this.MontarListaDeProdutos(listaDeResultsApis, parametroSet);
+                //4) PROCESSAR LISTA DE PRODUTOS
+                yield this.ProcessarListaDeProdutos(listaDeProdutos, parametroSet);
+                return;
             }
             catch (e) {
                 yield modelbase_1.clsTools.PagErrorException('M0021', 'serviceProdutoBluesoftImportar.start', e, false, JSON.stringify(parametro), FLG_DEBUG_FILE_CONSOLE_LOG);
@@ -74,122 +60,147 @@ class serviceProdutoBluesoftApiImportar {
             }
         });
     }
-    static importarProdutosList(parametro) {
+    static ParametrosSets(parametro) {
+        const produtoKey = parametro.produtoKey || 0;
+        return {
+            produtoKey,
+            numeroDiasUltimaAlteracao: parametro.numeroDiasUltimaAlteracao || 0,
+            ProcessarDadosFiscais: produtoKey != 0
+                ? 1
+                : parametro.ProcessarDadosFiscais || 0
+        };
+    }
+    static ObterDadosDaApi(parametro) {
         return __awaiter(this, void 0, void 0, function* () {
-            var _a, e_1, _b, _c;
-            let resultService = { result: false, message: 'Erro desconhecido' };
+            let myBlueSoftApi = new api_1.default();
+            let RESULT = [];
             try {
-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Processando API tipo LIST`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                let myDataBase = new modelbase_1.clsBase();
-                let myBlueSoftApi = new api_1.default();
-                let result = {};
-                if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
-                    yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Processando API tipo LIST -> Importando produtos com última alteração de até ${parametro.numeroDiasUltimaAlteracao} dias`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                    result = yield myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao);
-                }
-                else {
-                    yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} |  Processando API tipo LIST -> Parâmetro de Número de dias NÃO definido - LISTA GERAL`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                    result = yield myBlueSoftApi.produto.listall();
-                }
-                let listProdutos = result;
-                let sqlScript = ``;
-                let iUpdateSqlCount = 0;
-                let icountprocesso = 0;
-                let iUpdateSqlCountMax = 100;
-                let ibloc = 0;
-                let icountBloc = Math.round(listProdutos.length / iUpdateSqlCountMax);
-                let linhaCodigoProduto = "";
-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Processando produtos obtidos da API - NUMERO DE PRODUTOS: ${listProdutos.length} / N DE BLOCOS: ${icountBloc}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                try {
-                    for (var _d = true, listProdutos_1 = __asyncValues(listProdutos), listProdutos_1_1; listProdutos_1_1 = yield listProdutos_1.next(), _a = listProdutos_1_1.done, !_a; _d = true) {
-                        _c = listProdutos_1_1.value;
-                        _d = false;
-                        const item = _c;
-                        /*Classe de ProdutoBluesoft */
-                        let myitem = new modelProdutoBluesoft_1.default();
-                        /*Preenche a classe com os dados da API Bluesoft */
-                        yield myitem.LerOsDadosDaAPI(item);
-                        /*Obter o sqlscript da atualização
-                            DBUPDATE - Atualização completa do produto (Fará a chamada a api de regra fiscal)
-                            DBINSERT_API - Apenas produto bluesoft, sem a regra fiscal
-                        
-                        */
-                        sqlScript += yield myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro);
-                        linhaCodigoProduto += myitem.prb_cdprodutobluesoft_pk + ", ";
-                        icountprocesso++;
-                        if (iUpdateSqlCount >= iUpdateSqlCountMax) {
-                            yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Inserindo produtos importados Bloco ${ibloc}/${icountBloc} de 100 itens cada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                            yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Produtos do bloco ${ibloc}/${icountBloc} ${linhaCodigoProduto}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                            linhaCodigoProduto = "";
-                            yield myDataBase.myDataBase.pag.Execute(sqlScript);
-                            iUpdateSqlCount = 0;
-                            sqlScript = "";
-                            ibloc++;
-                        }
-                        iUpdateSqlCount++;
+                if (parametro.produtoKey && parametro.produtoKey > 0) {
+                    let myBlueSoftApi = new api_1.default();
+                    let item = yield myBlueSoftApi.produto.getProduto(parametro.produtoKey);
+                    if (item && item.data && item.data.data && item.data.data.length > 0) {
+                        RESULT.push(item.data.data[0]);
                     }
                 }
-                catch (e_1_1) { e_1 = { error: e_1_1 }; }
-                finally {
-                    try {
-                        if (!_d && !_a && (_b = listProdutos_1.return)) yield _b.call(listProdutos_1);
+                if (!parametro.produtoKey || parametro.produtoKey === 0) {
+                    let resultListApi = {};
+                    if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
+                        yield this.__log(`Código do Produto não informado, buscando produtos alterados nos últimos ${parametro.numeroDiasUltimaAlteracao} dias`);
+                        resultListApi = yield myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao);
                     }
-                    finally { if (e_1) throw e_1.error; }
+                    else {
+                        yield this.__log(`Código do Produto não informado, buscando todos os produtos (parâmetro de número de dias não definido)`);
+                        resultListApi = yield myBlueSoftApi.produto.listall();
+                    }
+                    if (resultListApi) {
+                        RESULT.push(...resultListApi);
+                    }
                 }
-                if (sqlScript.trim() != "") {
-                    yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Processamento fina ULTIMO BLOCO ${ibloc}/${icountBloc} de 100 itens cada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                    yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Produtos do bloco ${ibloc}/${icountBloc} ${linhaCodigoProduto}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
-                    yield myDataBase.myDataBase.pag.Execute(sqlScript);
-                    iUpdateSqlCount = 0;
-                    sqlScript = "";
-                    linhaCodigoProduto = "";
-                }
-                resultService.result = true;
-                resultService.message = `${result.length} produtos importados com sucesso`;
             }
             catch (e) {
-                yield modelbase_1.clsTools.PagErrorException('M0021', FLG_MODULO, e, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+                yield this.__Error('(ObterDadosDaApi)', e);
             }
             finally {
-                return resultService;
+                return RESULT;
             }
         });
     }
-    static ImportarProduto(myModelProdutoBluesoft_1, itemApi_1) {
-        return __awaiter(this, arguments, void 0, function* (myModelProdutoBluesoft, itemApi, produtoKey = 0, parametro = {}) {
-            let sql = ``;
+    static MontarListaDeProdutos(listProdutos, parametro) {
+        return __awaiter(this, void 0, void 0, function* () {
+            var _a, listProdutos_1, listProdutos_1_1;
+            var _b, e_1, _c, _d;
+            let result = [];
             try {
-                if (myModelProdutoBluesoft && myModelProdutoBluesoft.prb_cdprodutobluesoft_pk !== 0) {
-                    /*model ja preenchido devolver apenas o script sql*/
-                    sql = yield myModelProdutoBluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro);
-                }
-                if (myModelProdutoBluesoft && myModelProdutoBluesoft.prb_cdprodutobluesoft_pk === 0 && itemApi) {
-                    /*model vazio, preencher com dados da api e devolver o script sql*/
+                for (_a = true, listProdutos_1 = __asyncValues(listProdutos); listProdutos_1_1 = yield listProdutos_1.next(), _b = listProdutos_1_1.done, !_b; _a = true) {
+                    _d = listProdutos_1_1.value;
+                    _a = false;
+                    const item = _d;
                     let myitem = new modelProdutoBluesoft_1.default();
-                    yield myitem.LerOsDadosDaAPI(itemApi);
-                    sql = yield myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro);
+                    yield myitem.LerOsDadosDaAPI(item);
+                    result.push(myitem);
                 }
-                if ((myModelProdutoBluesoft === null || myModelProdutoBluesoft.prb_cdprodutobluesoft_pk === 0) && !itemApi && produtoKey !== 0) {
-                    /*model vazio, preencher com dados da api usando o produtoKey e devolver o script sql*/
-                    let myBlueSoftApi = new api_1.default();
-                    let result = yield myBlueSoftApi.produto.getProduto(produtoKey);
-                    let itemAProcessar = result.data.data[0];
-                    if (itemAProcessar) {
-                        let myitem = new modelProdutoBluesoft_1.default();
-                        yield myitem.LerOsDadosDaAPI(itemAProcessar);
-                        sql = yield myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro);
+            }
+            catch (e_1_1) { e_1 = { error: e_1_1 }; }
+            finally {
+                try {
+                    if (!_a && !_b && (_c = listProdutos_1.return)) yield _c.call(listProdutos_1);
+                }
+                finally { if (e_1) throw e_1.error; }
+            }
+            return result;
+        });
+    }
+    static ProcessarListaDeProdutos(listaDeProdutos, parametro) {
+        return __awaiter(this, void 0, void 0, function* () {
+            var _a, listaDeProdutos_1, listaDeProdutos_1_1;
+            var _b, e_2, _c, _d;
+            try {
+                if (!listaDeProdutos || listaDeProdutos.length === 0) {
+                    yield this.__log('Nenhum produto encontrado na API para importação com os dados informados no parâmetro');
+                    return;
+                }
+                let myDataBase = new modelbase_1.clsBase();
+                let iNumeroDeRegistroPorBloco = 100;
+                let i = 0;
+                let iBloco = 1;
+                let iBlocoTotal = Math.round(listaDeProdutos.length / iNumeroDeRegistroPorBloco);
+                if (listaDeProdutos.length < iNumeroDeRegistroPorBloco) {
+                    iNumeroDeRegistroPorBloco = listaDeProdutos.length - 1;
+                }
+                this.__log(`Iniciando processamento de ${listaDeProdutos.length} produtos importados da API, em blocos de ${iNumeroDeRegistroPorBloco} produtos por vez`);
+                let sql = ``;
+                let listaProdutosProcessados = ``;
+                try {
+                    for (_a = true, listaDeProdutos_1 = __asyncValues(listaDeProdutos); listaDeProdutos_1_1 = yield listaDeProdutos_1.next(), _b = listaDeProdutos_1_1.done, !_b; _a = true) {
+                        _d = listaDeProdutos_1_1.value;
+                        _a = false;
+                        const myitem = _d;
+                        sql += yield myitem.sqlInserirDados_API(`DBINSERT_API`, parametro);
+                        listaProdutosProcessados += myitem.prb_cdprodutobluesoft_pk + ", ";
+                        if (parametro.ProcessarDadosFiscais && parametro.ProcessarDadosFiscais === 1) {
+                            let mfiguraFiscal = new modelfc_figura_produto_1.default();
+                            mfiguraFiscal.prb_cdprodutobluesoft = myitem.prb_cdprodutobluesoft_pk;
+                            sql += yield mfiguraFiscal.getInsertScriptByProdutoBluesoft(myitem.prb_cdprodutobluesoft_pk);
+                        }
+                        if (i >= iNumeroDeRegistroPorBloco) {
+                            yield this.__log(`Atualizando produtos importados Bloco de ${iBloco}/${iBlocoTotal} | (parâmetro ProcessarDadosFiscais: ${parametro.ProcessarDadosFiscais === 1 ? 'SIM' : 'NÃO'}) PRODUTOS: [${listaProdutosProcessados}]`);
+                            yield myDataBase.myDataBase.pag.Execute(sql);
+                            iBloco++;
+                            i = 0;
+                            sql = "";
+                        }
+                        i++;
                     }
-                    else {
-                        throw new Error(`Produto não encontrado na API Bluesoft para o produtoKey ${produtoKey}`);
+                }
+                catch (e_2_1) { e_2 = { error: e_2_1 }; }
+                finally {
+                    try {
+                        if (!_a && !_b && (_c = listaDeProdutos_1.return)) yield _c.call(listaDeProdutos_1);
                     }
+                    finally { if (e_2) throw e_2.error; }
+                }
+                if (sql.trim() != "") {
+                    yield this.__log(`Atualizando produtos importados Bloco de ${iBloco}/${iBlocoTotal} | (parâmetro ProcessarDadosFiscais: ${parametro.ProcessarDadosFiscais === 1 ? 'SIM' : 'NÃO'}) PRODUTOS [${listaProdutosProcessados}]`);
+                    yield myDataBase.myDataBase.pag.Execute(sql);
                 }
             }
             catch (e) {
-                modelbase_1.clsTools.PagErrorException('M0021', 'serviceProdutoBluesoftImportar.getScriptImportacaoProduto', e, false, `ProdutoKey: ${produtoKey}`, FLG_DEBUG_FILE_CONSOLE_LOG);
+                yield this.__Error('(ProcessarListaDeProdutos)', e);
             }
             finally {
-                return sql;
+                this.__log(`Processamento finalizado, ${listaDeProdutos.length} produtos importados com sucesso`);
+                return;
             }
+        });
+    }
+    static __log(message) {
+        return __awaiter(this, void 0, void 0, function* () {
+            modelbase_1.clsTools.pagConsole(message, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG, FLG_MODULO);
+        });
+    }
+    static __Error(message, e) {
+        return __awaiter(this, void 0, void 0, function* () {
+            yield modelbase_1.clsTools.PagErrorException(FLG_MODULO, message, e, false, "ERROR importação de Produtos Bluesoft VIA API", FLG_DEBUG_FILE_CONSOLE_LOG);
         });
     }
 }

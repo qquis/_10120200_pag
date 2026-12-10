@@ -46,6 +46,27 @@ serviceProdutoBluesoftRouter.post('/processar-inativacao-produto-base-bluesoft',
         res.status(500).json({ error: `Internal Server Error ${error}` });
     }
 })
+serviceProdutoBluesoftRouter.post('/atualizacaodiaria-teste', async (req, res) => {
+    try {
+
+        const result = await serviceProdutoBluesoft.Importar.start({numeroDiasUltimaAlteracao: 5})
+        res.status(200).send(result);
+
+    } catch (error) {
+        res.status(500).json({ error: `Internal Server Error ${error}` });
+    }
+})
+
+serviceProdutoBluesoftRouter.post('/importarprodutoredshift', async (req, res) => {
+    try {
+
+        const result = await serviceProdutoBluesoft.ImportarRedShift.start(req.body);
+        res.status(200).send(result);
+
+    } catch (error) {
+        res.status(500).json({ error: `Internal Server Error ${error}` });
+    }
+})
 
 
 

@@ -1,174 +1,1119 @@
-
------------------------------------------------------------------------------------------------
-B18.15 Commit - 03
-    - Ajuste no zanthus ctrl, que apura as diferenças entre o Pag Faturamento e a zanthus.
-    - web version valid 
-    
-B18.15 Commit - 04
-    - Importar na API os dados de PESO / COMPRIMENTO : Testar impacto de produtos alterados / log para exportar para o pdv
-    
-B18.15 Commit - 07
-    - Importar na API os dados de PESO -> Entrega da primeira parte API/PESO
-    
-B18.16 Commit [Indicar PESOS na tab mercadoria, tela de conferencia de integração na web, etc]
-    - B18.16.01 start
-    
-    
-B18.16 Commit - 02
-    - Indicar peso bruto e variavel na tabela zanthus
-    
-
-
-
-
-
---------------------------------------------------------------------------------------------------------
-Arquitetura 20.18
-
-1. Model
-1.1 Finalidade: Trata de objetos (tabelas) de forma unitária ou admite a consulta de registros relacionados.
-
-Modelo modelbaseX
-    static _models: Lista de models em modo objeto inicializado
-    static _modelsGets: Dados prontos 
-    static _modelsRelational: Consulta/Atualizações com tabelas relacionadas  
-    static _modelscripts: Script de atualizações relacionadas / funções 
-
-
-
-2 Reports 
-2.1 Finalidade: Objetivo total em listagem (Não pode fazer updates)
-
-3 service 
-3.1 Finalidade: Executa ações em blocos: EXemplos (integrações)
-
-
-
-Conects DESENVOL
-192.168.15.4 _ LOCAL_DES | 1432
-192.168.1.6  _ DESENVOL  | 5432 
-
------------------------------------------------------------------------------------------------
-
-
-
-
-
-
-
-
-
-
-----------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-----------------------------------------------------------------------------------------------------------
-Arquitetura 20.07
-
-Backend \backend 
-    - Toda a estrutura de backend do sistema 
-
-Service OLD \service
-    - Executa apenas o serviço de atualização de estoque 
-
-front
-    front\web 
-        - nova plataforma web 
-
-    front\service   
-        - execução de serviços
-
-    front\whats
-        - whats de atendimento loja 
-
-    front\whats_adm 
-        - envio de e-mail 
-        - envio de mensagens whats para o grupo adm 
-
-    front\whats_portaria
-        - envio de informações para os motoristas que fazem entrega na portaria
-
-
-windkes
-    sistema desktop     
-
-
-PREMISSA 
-1 service : processamentos de varios registros
-    arquivo Base (faz conexão com o banco)
-    arquivos secundarios (nao faz conexão com o banco)
-
-
-2 model: entidade (propriedades e metodos)
-    arquivo Base (faz conexão com o banco)
-    arquivos secundarios (nao faz conexão com o banco)
-        -->> implementando ainda
-    2.1 Sempre deve herdar um objeto (entidade principal: ex. modelcliente : cliente)
-    2.2 pode possuir modelos que herdam objetos secundarios (modelenderecos : tbenderecos)
-
-
-3 report: listagem 
-    arquivo Base (faz conexão com o banco)
-    arquivos secundarios (nao faz conexão com o banco)
-
-
-
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
-
-
-VERSAO 1.01.20.18 __ B01
-    
-    
-    
-    
-    /wk/projects/pag/__VERSAO/backend/src/modules/m0021_produtobluesoft/batch.ts
-        - Alterar para que a leitera seja sem a atualização da regra para que a regra seja atualizada 
-        de maneira separada. 
-
-
-
-
-
-¹ BEM-AVENTURADO o varão que não anda segundo o conselho dos ímpios, nem se detém no caminho dos pecadores, 
-nem se assenta na roda dos escarnecedores.
-² Antes tem o seu prazer na lei do Senhor, e na sua lei medita de dia e de noite.
-³ Pois será como a árvore plantada junto a ribeiros de águas, a qual dá o seu fruto na estação própria, 
-e cujas folhas não caem, e tudo quanto fizer prosperará.
-⁴ Não são assim os ímpios; mas são como a moinha que o vento espalha.
-⁵ Pelo que os ímpios não subsistirão no juízo, nem os pecadores na congregação dos justos.
-⁶ Porque o Senhor conhece o caminho dos justos; mas o caminho dos ímpios perecerá.
-
-Salmos 1:1-6 | RC69
-Bíblia Online
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-SELECT f0021_01_1012018_produtobluesoft_crud ( sqlcommand: ='DBINSERT'  , vprb_cdprodutobluesoft_pk:= 1  , vprb_cdprodutobluesoftunitario:= 1 , vprb_descricao:= 'LAMP. FLC LED TUBULAR GLASS 18W BIVOLT'  , vprb_embalagemestoque:= 'UN'  , vprb_fatorestoque:= 1.00  , vprb_status_embalagemcaixa:= False  , vprb_embalagemcompra:= 'UN'  , vprb_embalagemcompra_qtdeunitaria:= 1.00  , vprb_cdbarra_principal:= '10100'  , vprb_cdprodutobluesoft_controleestoque:= 0  , vprb_cdprodutobluesoft_controlepreco:=    0  , vprb_cdsubgrupo:= 4  , vprb_dt_cadastro:= '2015-12-07'  , vprb_dt_ultimaalteracao:= '2015-12-07'  , vprb_cdpessoabluesoft_fabricante:= 0  , vprb_vendaexterna:= False  , vprb_descricao_fiscal:= ' - '  , vprb_cdproduto_compra_padrao:= 0  , vprbf_seq:= 0  , vprb_status:= False  , vprb_tipo_composicao_cd:= 1  , vprb_descricao_gondola:= 'LAMP. FLC LED TUBULAR GLASS 18W BIV'  , vprb_descricao_cupom:= 'LAMP. FLC LED TUBULA'  , vprb_descricao_balanca:= 'LAMP. FLC LED TUBULA'  , vprb_cdpessoabluesoft_fornecedor:= 24999  , vprb_cdpessoabluesoft_fornecedor_troca:= 24999  , vprb_pesobruto:= 1.0000  , vprb_pesoliquido:= 1.0000  , vprb_largura:= 0  , vprb_altura:= 0  , vprb_pesoaproximado:= 0  , vprb_comprimento:= 0  , vprb_blue_fc_cbenef_cd:= ''  , vcommand_api:= false  ) 
+diff --git a/backend/dist/modules/m0021_produtobluesoft/model/modelProdutoBluesoft.js b/backend/dist/modules/m0021_produtobluesoft/model/modelProdutoBluesoft.js
+index 80a2939..d864fe5 100644
+--- a/backend/dist/modules/m0021_produtobluesoft/model/modelProdutoBluesoft.js
++++ b/backend/dist/modules/m0021_produtobluesoft/model/modelProdutoBluesoft.js
+@@ -197,7 +197,36 @@ class modelProdutoBluesoft extends tbprodutobluesoft_1.default {
+             }
+         });
+     }
+-    SqlDeAtualizacaoGeralProdutoBluesoftApi() {
++    AtualizarProdutoBluesoftComDadosDaApi(data) {
++        return __awaiter(this, void 0, void 0, function* () {
++            let prb_cdProdutoBluesoft = 0;
++            try {
++                if (data.prb_cdProdutoBluesoft && data.prb_cdProdutoBluesoft != 0) {
++                    prb_cdProdutoBluesoft = parseInt(data.prb_cdProdutoBluesoft);
++                }
++                else {
++                    throw new Error(` Classe modelProdutoBluesoft | Código do Produto Não informado `);
++                }
++                let url = `/comercial/produtos?produtoKey=${prb_cdProdutoBluesoft}`;
++                const item = yield bluesoftApiUrl_1.default.api_get(url);
++                let database = new modelbase_1.clsBase();
++                this.LerOsDadosDaAPI(item.data.data[0]);
++                let sqlScriptUpdate = yield this.sqlInserirDados_API(`DBUPDATE`);
++                yield database.myDataBase.pag.Execute(sqlScriptUpdate);
++            }
++            catch (e) {
++                yield modelbase_1.clsTools.PagErrorException('M0021', 'modelProdutoBluesoft.getApiBluesoft', e);
++                throw new Error(` Classe modelProdutoBluesoft
++                    Método: getApiBluesoft
++                    -----------------------------------------------------------
++                    Produto Bluesoft: ${prb_cdProdutoBluesoft}
++                    -----------------------------------------------------------
++                    Error ${e} \n 
++                  `);
++            }
++        });
++    }
++    sqlInserirDados_API() {
+         const _super = Object.create(null, {
+             _Db_Pg_script: { get: () => super._Db_Pg_script }
+         });
+@@ -256,34 +285,9 @@ class modelProdutoBluesoft extends tbprodutobluesoft_1.default {
+             }
+         });
+     }
+-    AtualizarProdutoBluesoftComDadosDaApi(data) {
+-        return __awaiter(this, void 0, void 0, function* () {
+-            let prb_cdProdutoBluesoft = 0;
+-            try {
+-                if (data.prb_cdProdutoBluesoft && data.prb_cdProdutoBluesoft != 0) {
+-                    prb_cdProdutoBluesoft = parseInt(data.prb_cdProdutoBluesoft);
+-                }
+-                else {
+-                    throw new Error(` Classe modelProdutoBluesoft | Código do Produto Não informado `);
+-                }
+-                let url = `/comercial/produtos?produtoKey=${prb_cdProdutoBluesoft}`;
+-                const item = yield bluesoftApiUrl_1.default.api_get(url);
+-                let database = new modelbase_1.clsBase();
+-                this.LerOsDadosDaAPI(item.data.data[0]);
+-                let sqlScriptUpdate = yield this.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`);
+-                yield database.myDataBase.pag.Execute(sqlScriptUpdate);
+-            }
+-            catch (e) {
+-                yield modelbase_1.clsTools.PagErrorException('M0021', 'modelProdutoBluesoft.getApiBluesoft', e);
+-                throw new Error(` Classe modelProdutoBluesoft
+-                    Método: getApiBluesoft
+-                    -----------------------------------------------------------
+-                    Produto Bluesoft: ${prb_cdProdutoBluesoft}
+-                    -----------------------------------------------------------
+-                    Error ${e} \n 
+-                  `);
+-            }
+-        });
++    sqlInserirDados_Redfhis(_scriptSqlCommand = `DBINSERT_API`, parametro = {}) {
++        let sqlScript = super._Db_Pg_script(_scriptSqlCommand, parametro, 'false');
++        return sqlScript;
+     }
+ }
+ exports.default = modelProdutoBluesoft;
+diff --git a/backend/dist/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftApiImportar.js b/backend/dist/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftApiImportar.js
+index b4474ce..a0fe810 100644
+--- a/backend/dist/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftApiImportar.js
++++ b/backend/dist/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftApiImportar.js
+@@ -21,7 +21,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
+ Object.defineProperty(exports, "__esModule", { value: true });
+ const modelbase_1 = require("../../../model/modelbase");
+ const modelProdutoBluesoft_1 = __importDefault(require("../model/modelProdutoBluesoft"));
+-const serviceProdutoBluesoftProcessarImportacoes_1 = __importDefault(require("./serviceProdutoBluesoftProcessarImportacoes"));
++const modelfc_figura_produto_1 = __importDefault(require("../../../modules/m0040_fiscal/model/modelfc_figura_produto"));
+ const api_1 = __importDefault(require("../../Apis/bluesoftApi/api"));
+ /*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
+ const SISTEMA_NUCLEO_PRC_CD = 0;
+@@ -33,37 +33,23 @@ const moduleLog = 'M0021';
+ class serviceProdutoBluesoftApiImportar {
+     static start(parametro) {
+         return __awaiter(this, void 0, void 0, function* () {
+-            let result = { result: false, message: 'Erro desconhecido' };
++            let result = { result: false, message: 'Processo realizado com sucesso' };
++            let listaDeResultsApis = [];
++            let listaDeProdutos = [];
+             try {
+-                /*PROCESSANDO LISTA / ITEM */
+-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Importacao Inicializada (ARQUIVO DE LOG ${FLG_DEBUG_FILE_CONSOLE_LOG})`, FLG_DEBUG_CONSOLE_LOG, false, "");
+-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Importacao Inicializada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Buscando informacao da API`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                if (parametro.produtoKey && parametro.produtoKey !== '') {
+-                    /*
+-                        IMPORTAÇÃO DE UM PRODUTO
+-                    */
+-                    let myDataBase = new modelbase_1.clsBase();
+-                    let sql = yield this.ImportarProduto(null, null, parametro.produtoKey, parametro);
+-                    yield myDataBase.myDataBase.pag.Execute(sql);
+-                }
+-                else {
+-                    /*
+-                    
+-                        IMPORTAÇÃO DE LISTA DE PRODUTOS
+-                    
+-                    */
+-                    modelbase_1.clsTools.pagConsole(`ser.Prd.blue.imp _ start | Lista de Produtos`, false, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                    result = yield this.importarProdutosList(parametro);
+-                }
+-                /*PROCESSANDO A IMPORTAÇÃO */
+-                if (parametro.NaoProcessarBasePag && parametro.NaoProcessarBasePag === 1) {
+-                    yield modelbase_1.clsTools.pagConsole(`Backend foi acionado para atualizar o produto porém NÃO processar a base PAG. (LOG backend.txt.${FLG_DEBUG_FILE_CONSOLE_LOG})`, false, false);
+-                }
+-                if (!parametro.NaoProcessarBasePag || parametro.NaoProcessarBasePag === 0) {
+-                    yield serviceProdutoBluesoftProcessarImportacoes_1.default.start({});
+-                    yield modelbase_1.clsTools.pagConsole(`Backend o Serviço serviceProdutoBluesoftImportar está processando a importação (LOG backend.txt.${FLG_DEBUG_FILE_CONSOLE_LOG})`, false, false);
++                //1) LER PARAMETROS RECIBIDOS 
++                let parametroSet = this.ParametrosSets(parametro);
++                //2) OBTER LISTA DE PRODUTOS A SEREM IMPORTADOS DA API
++                listaDeResultsApis = yield this.ObterDadosDaApi(parametroSet);
++                //3) MONTAR LISTA DE PRODUTOS
++                if (!listaDeResultsApis || listaDeResultsApis.length === 0) {
++                    yield this.__log('Nenhum produto encontrado na API para importação com os dados informados no parâmetro');
++                    return result;
+                 }
++                listaDeProdutos = yield this.MontarListaDeProdutos(listaDeResultsApis, parametroSet);
++                //4) PROCESSAR LISTA DE PRODUTOS
++                yield this.ProcessarListaDeProdutos(listaDeProdutos, parametroSet);
++                return;
+             }
+             catch (e) {
+                 yield modelbase_1.clsTools.PagErrorException('M0021', 'serviceProdutoBluesoftImportar.start', e, false, JSON.stringify(parametro), FLG_DEBUG_FILE_CONSOLE_LOG);
+@@ -74,123 +60,146 @@ class serviceProdutoBluesoftApiImportar {
+             }
+         });
+     }
+-    static importarProdutosList(parametro) {
++    static ParametrosSets(parametro) {
++        const produtoKey = parametro.produtoKey || 0;
++        return {
++            produtoKey,
++            numeroDiasUltimaAlteracao: parametro.numeroDiasUltimaAlteracao || 0,
++            ProcessarDadosFiscais: produtoKey != 0
++                ? 1
++                : parametro.ProcessarDadosFiscais || 0
++        };
++    }
++    static ObterDadosDaApi(parametro) {
+         return __awaiter(this, void 0, void 0, function* () {
+-            var _a, e_1, _b, _c;
+-            let resultService = { result: false, message: 'Erro desconhecido' };
++            let myBlueSoftApi = new api_1.default();
++            let RESULT = [];
+             try {
+-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Processando API tipo LIST`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                let myDataBase = new modelbase_1.clsBase();
+-                let myBlueSoftApi = new api_1.default();
+-                let result = {};
+-                if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
+-                    yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Processando API tipo LIST -> Importando produtos com última alteração de até ${parametro.numeroDiasUltimaAlteracao} dias`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                    result = yield myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao);
+-                }
+-                else {
+-                    yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} |  Processando API tipo LIST -> Parâmetro de Número de dias NÃO definido - LISTA GERAL`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                    result = yield myBlueSoftApi.produto.listall();
+-                }
+-                let listProdutos = result;
+-                let sqlScript = ``;
+-                let iUpdateSqlCount = 0;
+-                let icountprocesso = 0;
+-                let iUpdateSqlCountMax = 100;
+-                let ibloc = 0;
+-                let icountBloc = Math.round(listProdutos.length / iUpdateSqlCountMax);
+-                let linhaCodigoProduto = "";
+-                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Processando produtos obtidos da API - NUMERO DE PRODUTOS: ${listProdutos.length} / N DE BLOCOS: ${icountBloc}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                try {
+-                    for (var _d = true, listProdutos_1 = __asyncValues(listProdutos), listProdutos_1_1; listProdutos_1_1 = yield listProdutos_1.next(), _a = listProdutos_1_1.done, !_a; _d = true) {
+-                        _c = listProdutos_1_1.value;
+-                        _d = false;
+-                        const item = _c;
+-                        /*Classe de ProdutoBluesoft */
+-                        let myitem = new modelProdutoBluesoft_1.default();
+-                        /*Preenche a classe com os dados da API Bluesoft */
+-                        yield myitem.LerOsDadosDaAPI(item);
+-                        /*Obter o sqlscript da atualização
+-                            DBUPDATE - Atualização completa do produto (Fará a chamada a api de regra fiscal)
+-                            DBINSERT_API - Apenas produto bluesoft, sem a regra fiscal
+-                        
+-                        */
+-                        sqlScript += yield myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro);
+-                        linhaCodigoProduto += myitem.prb_cdprodutobluesoft_pk + ", ";
+-                        icountprocesso++;
+-                        if (iUpdateSqlCount >= iUpdateSqlCountMax) {
+-                            yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Inserindo produtos importados Bloco ${ibloc}/${icountBloc} de 100 itens cada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                            yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Produtos do bloco ${ibloc}/${icountBloc} ${linhaCodigoProduto}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                            linhaCodigoProduto = "";
+-                            yield myDataBase.myDataBase.pag.Execute(sqlScript);
+-                            iUpdateSqlCount = 0;
+-                            sqlScript = "";
+-                            ibloc++;
+-                        }
+-                        iUpdateSqlCount++;
++                if (parametro.produtoKey && parametro.produtoKey > 0) {
++                    let myBlueSoftApi = new api_1.default();
++                    let item = yield myBlueSoftApi.produto.getProduto(parametro.produtoKey);
++                    if (item && item.data && item.data.data && item.data.data.length > 0) {
++                        RESULT.push(item.data.data[0]);
+                     }
+                 }
+-                catch (e_1_1) { e_1 = { error: e_1_1 }; }
+-                finally {
+-                    try {
+-                        if (!_d && !_a && (_b = listProdutos_1.return)) yield _b.call(listProdutos_1);
++                if (!parametro.produtoKey || parametro.produtoKey === 0) {
++                    let resultListApi = {};
++                    if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
++                        yield this.__log(`Código do Produto não informado, buscando produtos alterados nos últimos ${parametro.numeroDiasUltimaAlteracao} dias`);
++                        resultListApi = yield myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao);
++                    }
++                    else {
++                        yield this.__log(`Código do Produto não informado, buscando todos os produtos (parâmetro de número de dias não definido)`);
++                        resultListApi = yield myBlueSoftApi.produto.listall();
++                    }
++                    if (resultListApi) {
++                        RESULT.push(...resultListApi);
+                     }
+-                    finally { if (e_1) throw e_1.error; }
+-                }
+-                if (sqlScript.trim() != "") {
+-                    yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Processamento fina ULTIMO BLOCO ${ibloc}/${icountBloc} de 100 itens cada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                    yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Produtos do bloco ${ibloc}/${icountBloc} ${linhaCodigoProduto}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+-                    yield myDataBase.myDataBase.pag.Execute(sqlScript);
+-                    iUpdateSqlCount = 0;
+-                    sqlScript = "";
+-                    linhaCodigoProduto = "";
+                 }
+-                resultService.result = true;
+-                resultService.message = `${result.length} produtos importados com sucesso`;
+             }
+             catch (e) {
+-                yield modelbase_1.clsTools.PagErrorException('M0021', FLG_MODULO, e, false, FLG_DEBUG_FILE_CONSOLE_LOG);
++                yield this.__Error('(ObterDadosDaApi)', e);
+             }
+             finally {
+-                return resultService;
++                return RESULT;
+             }
+         });
+     }
+-    static ImportarProduto(myModelProdutoBluesoft_1, itemApi_1) {
+-        return __awaiter(this, arguments, void 0, function* (myModelProdutoBluesoft, itemApi, produtoKey = 0, parametro = {}) {
+-            let sql = ``;
++    static MontarListaDeProdutos(listProdutos, parametro) {
++        return __awaiter(this, void 0, void 0, function* () {
++            var _a, listProdutos_1, listProdutos_1_1;
++            var _b, e_1, _c, _d;
++            let result = [];
+             try {
+-                if (myModelProdutoBluesoft && myModelProdutoBluesoft.prb_cdprodutobluesoft_pk !== 0) {
+-                    /*model ja preenchido devolver apenas o script sql*/
+-                    sql = yield myModelProdutoBluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro);
+-                }
+-                if (myModelProdutoBluesoft && myModelProdutoBluesoft.prb_cdprodutobluesoft_pk === 0 && itemApi) {
+-                    /*model vazio, preencher com dados da api e devolver o script sql*/
++                for (_a = true, listProdutos_1 = __asyncValues(listProdutos); listProdutos_1_1 = yield listProdutos_1.next(), _b = listProdutos_1_1.done, !_b; _a = true) {
++                    _d = listProdutos_1_1.value;
++                    _a = false;
++                    const item = _d;
+                     let myitem = new modelProdutoBluesoft_1.default();
+-                    yield myitem.LerOsDadosDaAPI(itemApi);
+-                    sql = yield myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro);
++                    yield myitem.LerOsDadosDaAPI(item);
++                    result.push(myitem);
+                 }
+-                if ((myModelProdutoBluesoft === null || myModelProdutoBluesoft.prb_cdprodutobluesoft_pk === 0) && !itemApi && produtoKey !== 0) {
+-                    /*model vazio, preencher com dados da api usando o produtoKey e devolver o script sql*/
+-                    let myBlueSoftApi = new api_1.default();
+-                    let result = yield myBlueSoftApi.produto.getProduto(produtoKey);
+-                    let itemAProcessar = result.data.data[0];
+-                    if (itemAProcessar) {
+-                        let myitem = new modelProdutoBluesoft_1.default();
+-                        yield myitem.LerOsDadosDaAPI(itemAProcessar);
+-                        sql = yield myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro);
++            }
++            catch (e_1_1) { e_1 = { error: e_1_1 }; }
++            finally {
++                try {
++                    if (!_a && !_b && (_c = listProdutos_1.return)) yield _c.call(listProdutos_1);
++                }
++                finally { if (e_1) throw e_1.error; }
++            }
++            return result;
++        });
++    }
++    static ProcessarListaDeProdutos(listaDeProdutos, parametro) {
++        return __awaiter(this, void 0, void 0, function* () {
++            var _a, listaDeProdutos_1, listaDeProdutos_1_1;
++            var _b, e_2, _c, _d;
++            try {
++                if (!listaDeProdutos || listaDeProdutos.length === 0) {
++                    yield this.__log('Nenhum produto encontrado na API para importação com os dados informados no parâmetro');
++                    return;
++                }
++                let myDataBase = new modelbase_1.clsBase();
++                let iNumeroDeRegistroPorBloco = 100;
++                let i = 0;
++                let iBloco = 1;
++                let iBlocoTotal = Math.round(listaDeProdutos.length / iNumeroDeRegistroPorBloco);
++                if (listaDeProdutos.length < iNumeroDeRegistroPorBloco) {
++                    iNumeroDeRegistroPorBloco = listaDeProdutos.length - 1;
++                }
++                let sql = ``;
++                let listaProdutosProcessados = ``;
++                try {
++                    for (_a = true, listaDeProdutos_1 = __asyncValues(listaDeProdutos); listaDeProdutos_1_1 = yield listaDeProdutos_1.next(), _b = listaDeProdutos_1_1.done, !_b; _a = true) {
++                        _d = listaDeProdutos_1_1.value;
++                        _a = false;
++                        const myitem = _d;
++                        sql += yield myitem.sqlInserirDados_API(`DBINSERT_API`, parametro);
++                        listaProdutosProcessados += myitem.prb_cdprodutobluesoft_pk + ", ";
++                        if (parametro.ProcessarDadosFiscais && parametro.ProcessarDadosFiscais === 1) {
++                            let mfiguraFiscal = new modelfc_figura_produto_1.default();
++                            mfiguraFiscal.prb_cdprodutobluesoft = myitem.prb_cdprodutobluesoft_pk;
++                            sql += yield mfiguraFiscal.getInsertScriptByProdutoBluesoft(myitem.prb_cdprodutobluesoft_pk);
++                        }
++                        if (i >= iNumeroDeRegistroPorBloco) {
++                            yield this.__log(`Atualizando produtos importados Bloco de ${iBloco}/${iBlocoTotal} | (parâmetro ProcessarDadosFiscais: ${parametro.ProcessarDadosFiscais === 1 ? 'SIM' : 'NÃO'}) PRODUTOS: [${listaProdutosProcessados}]`);
++                            yield myDataBase.myDataBase.pag.Execute(sql);
++                            iBloco++;
++                            i = 0;
++                            sql = "";
++                        }
+                     }
+-                    else {
+-                        throw new Error(`Produto não encontrado na API Bluesoft para o produtoKey ${produtoKey}`);
++                }
++                catch (e_2_1) { e_2 = { error: e_2_1 }; }
++                finally {
++                    try {
++                        if (!_a && !_b && (_c = listaDeProdutos_1.return)) yield _c.call(listaDeProdutos_1);
+                     }
++                    finally { if (e_2) throw e_2.error; }
++                }
++                if (sql.trim() != "") {
++                    yield this.__log(`Atualizando produtos importados Bloco de ${iBloco}/${iBlocoTotal} | (parâmetro ProcessarDadosFiscais: ${parametro.ProcessarDadosFiscais === 1 ? 'SIM' : 'NÃO'}) PRODUTOS [${listaProdutosProcessados}]`);
++                    yield myDataBase.myDataBase.pag.Execute(sql);
+                 }
+             }
+             catch (e) {
+-                modelbase_1.clsTools.PagErrorException('M0021', 'serviceProdutoBluesoftImportar.getScriptImportacaoProduto', e, false, `ProdutoKey: ${produtoKey}`, FLG_DEBUG_FILE_CONSOLE_LOG);
++                yield this.__Error('(ProcessarListaDeProdutos)', e);
+             }
+             finally {
+-                return sql;
++                this.__log(`Processamento finalizado, ${listaDeProdutos.length} produtos importados com sucesso`);
++                return;
+             }
+         });
+     }
++    static __log(message) {
++        return __awaiter(this, void 0, void 0, function* () {
++            modelbase_1.clsTools.pagConsole(message, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG, FLG_MODULO);
++        });
++    }
++    static __Error(message, e) {
++        return __awaiter(this, void 0, void 0, function* () {
++            yield modelbase_1.clsTools.PagErrorException(FLG_MODULO, message, e, false, "ERROR importação de Produtos Bluesoft VIA API", FLG_DEBUG_FILE_CONSOLE_LOG);
++        });
++    }
+ }
+ exports.default = serviceProdutoBluesoftApiImportar;
+diff --git a/backend/dist/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftRedShiftImportar.js b/backend/dist/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftRedShiftImportar.js
+index 6b3382d..5b8f1b3 100644
+--- a/backend/dist/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftRedShiftImportar.js
++++ b/backend/dist/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftRedShiftImportar.js
+@@ -62,7 +62,7 @@ class serviceProdutoBluesoftRedShift {
+                         const item = _c;
+                         let itemProdutoBluesoft = new modelProdutoBluesoft_1.default();
+                         yield itemProdutoBluesoft.LerDadosRedShift(item);
+-                        //sqlInsert += await itemProdutoBluesoft.ScriptIncluirParticipanteFromRedShift(item)
++                        //sqlInsert += await itemProdutoBluesoft.
+                         i++;
+                         if (i >= imaxUpdate) {
+                             yield myBase.myDataBase.pag.Execute(sqlInsert);
+diff --git a/backend/dist/modules/m0095_integracao/service/integracao.produto/integracao.produto.service_20002090.js b/backend/dist/modules/m0095_integracao/service/integracao.produto/integracao.produto.service_20002090.js
+index 591f6fb..f7d0271 100644
+--- a/backend/dist/modules/m0095_integracao/service/integracao.produto/integracao.produto.service_20002090.js
++++ b/backend/dist/modules/m0095_integracao/service/integracao.produto/integracao.produto.service_20002090.js
+@@ -88,16 +88,16 @@ class integracaoProdutoService_20002090_ImporteAPI_Produto extends integracao_pr
+             try {
+                 switch (this.integracao_tipo.sis_batch_cd) {
+                     case 95100: //PRODUTOS GERAIS
+-                        sqlX = yield mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBINSERT");
++                        sqlX = yield mprodutobluesoft.sqlInserirDados_API("DBINSERT");
+                         break;
+                     case 95101: //PRODUTOS GERAIS
+-                        sqlX = yield mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBINSERT");
++                        sqlX = yield mprodutobluesoft.sqlInserirDados_API("DBINSERT");
+                         break;
+                     case 95102: //PRODUTOS PENDENTES
+-                        sqlX = yield mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBUPDATE");
++                        sqlX = yield mprodutobluesoft.sqlInserirDados_API("DBUPDATE");
+                         break;
+                     default:
+-                        sqlX = yield mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi();
++                        sqlX = yield mprodutobluesoft.sqlInserirDados_API();
+                         break;
+                 }
+             }
+diff --git a/backend/src/modules/m0021_produtobluesoft/batch.ts b/backend/src/modules/m0021_produtobluesoft/batch.ts
+index 10f8d1a..9f12b33 100644
+--- a/backend/src/modules/m0021_produtobluesoft/batch.ts
++++ b/backend/src/modules/m0021_produtobluesoft/batch.ts
+@@ -42,7 +42,7 @@ export default class batch_module_m0021 {
+ 
+     static async AtualizacaoDiaria() : Promise<boolean> {
+         try {
+-            await serviceProdutoBluesoft.Importar.start({numeroDiasUltimaAlteracao: 1})
++            await serviceProdutoBluesoft.Importar.start({numeroDiasUltimaAlteracao: 5})
+             return true;
+         } catch (e) {
+             return false;
+diff --git a/backend/src/modules/m0021_produtobluesoft/model/modelProdutoBluesoft.ts b/backend/src/modules/m0021_produtobluesoft/model/modelProdutoBluesoft.ts
+index ef4b3b3..1ae11de 100644
+--- a/backend/src/modules/m0021_produtobluesoft/model/modelProdutoBluesoft.ts
++++ b/backend/src/modules/m0021_produtobluesoft/model/modelProdutoBluesoft.ts
+@@ -176,7 +176,49 @@ export default class modelProdutoBluesoft extends tbprodutobluesoft {
+     }
+         }
+ 
+-        async SqlDeAtualizacaoGeralProdutoBluesoftApi(_scriptSqlCommand : string = `DBINSERT_API`, parametro: any = {}) : Promise<string> {
++
++
++        async AtualizarProdutoBluesoftComDadosDaApi(data : any) : Promise<void> { 
++            
++            let prb_cdProdutoBluesoft : number = 0;
++            try {
++
++                if(data.prb_cdProdutoBluesoft && data.prb_cdProdutoBluesoft != 0) {
++                    prb_cdProdutoBluesoft = parseInt(data.prb_cdProdutoBluesoft)
++                } else { 
++                    throw new Error(` Classe modelProdutoBluesoft | Código do Produto Não informado `)
++                }
++
++
++
++                let url = `/comercial/produtos?produtoKey=${prb_cdProdutoBluesoft}`
++                const item =  await bluesoftApi.api_get(url)
++
++
++                let database : clsBase = new clsBase();
++
++                this.LerOsDadosDaAPI(item.data.data[0])
++                
++                let sqlScriptUpdate = await this.sqlInserirDados_API(`DBUPDATE`)
++
++
++
++                await database.myDataBase.pag.Execute(sqlScriptUpdate)
++
++
++             
++            } catch (e) {
++                await clsTools.PagErrorException('M0021', 'modelProdutoBluesoft.getApiBluesoft', e);
++                throw new Error(` Classe modelProdutoBluesoft
++                    Método: getApiBluesoft
++                    -----------------------------------------------------------
++                    Produto Bluesoft: ${prb_cdProdutoBluesoft}
++                    -----------------------------------------------------------
++                    Error ${e} \n 
++                  `)
++            }
++        }
++        async sqlInserirDados_API(_scriptSqlCommand : string = `DBINSERT_API`, parametro: any = {}) : Promise<string> {
+             let sqlScript =  ``
+             let scriptRegraFiscal = ``
+ 
+@@ -265,44 +307,10 @@ export default class modelProdutoBluesoft extends tbprodutobluesoft {
+             }  
+         }
+ 
+-        async AtualizarProdutoBluesoftComDadosDaApi(data : any) : Promise<void> { 
+-            
+-            let prb_cdProdutoBluesoft : number = 0;
+-            try {
+-
+-                if(data.prb_cdProdutoBluesoft && data.prb_cdProdutoBluesoft != 0) {
+-                    prb_cdProdutoBluesoft = parseInt(data.prb_cdProdutoBluesoft)
+-                } else { 
+-                    throw new Error(` Classe modelProdutoBluesoft | Código do Produto Não informado `)
+-                }
+-
+-
+-
+-                let url = `/comercial/produtos?produtoKey=${prb_cdProdutoBluesoft}`
+-                const item =  await bluesoftApi.api_get(url)
+-
+-
+-                let database : clsBase = new clsBase();
++        sqlInserirDados_Redfhis(_scriptSqlCommand : string = `DBINSERT_API`, parametro: any = {}) : string { 
+ 
+-                this.LerOsDadosDaAPI(item.data.data[0])
++                let sqlScript = super._Db_Pg_script(_scriptSqlCommand, parametro, 'false')
++                return sqlScript
+                 
+-                let sqlScriptUpdate = await this.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`)
+-
+-
+-
+-                await database.myDataBase.pag.Execute(sqlScriptUpdate)
+-
+-
+-             
+-            } catch (e) {
+-                await clsTools.PagErrorException('M0021', 'modelProdutoBluesoft.getApiBluesoft', e);
+-                throw new Error(` Classe modelProdutoBluesoft
+-                    Método: getApiBluesoft
+-                    -----------------------------------------------------------
+-                    Produto Bluesoft: ${prb_cdProdutoBluesoft}
+-                    -----------------------------------------------------------
+-                    Error ${e} \n 
+-                  `)
+-            }
+         }
+ }
+\ No newline at end of file
+diff --git a/backend/src/modules/m0021_produtobluesoft/service/index.ts b/backend/src/modules/m0021_produtobluesoft/service/index.ts
+index 22c43d6..05118df 100644
+--- a/backend/src/modules/m0021_produtobluesoft/service/index.ts
++++ b/backend/src/modules/m0021_produtobluesoft/service/index.ts
+@@ -46,6 +46,17 @@ serviceProdutoBluesoftRouter.post('/processar-inativacao-produto-base-bluesoft',
+         res.status(500).json({ error: `Internal Server Error ${error}` });
+     }
+ })
++serviceProdutoBluesoftRouter.post('/atualizacaodiaria-teste', async (req, res) => {
++    try {
++
++        const result = await serviceProdutoBluesoft.Importar.start({numeroDiasUltimaAlteracao: 5})
++        res.status(200).send(result);
++
++    } catch (error) {
++        res.status(500).json({ error: `Internal Server Error ${error}` });
++    }
++})
++
+ 
+ 
+ 
+diff --git a/backend/src/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftApiImportar.ts b/backend/src/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftApiImportar.ts
+index 0f9a5de..659f88f 100644
+--- a/backend/src/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftApiImportar.ts
++++ b/backend/src/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftApiImportar.ts
+@@ -1,8 +1,11 @@
+ import { clsBase, clsTools } from '../../../model/modelbase';
++
+ import modelProdutoBluesoft from '../model/modelProdutoBluesoft';
++import modelfc_figurafiscal_produto from '../../../modules/m0040_fiscal/model/modelfc_figura_produto';
++
+ import serviceProdutoBluesoftProcessarImportacoes from './serviceProdutoBluesoftProcessarImportacoes';
+ import bluesoftapi from "../../Apis/bluesoftApi/api";
+-import model0040_fiscal from '../../m0040_fiscal/model/model';
++
+ 
+ 
+ /*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
+@@ -20,52 +23,37 @@ export default class serviceProdutoBluesoftApiImportar  {
+ 
+     public static async start(parametro: any) : Promise<any> {
+         
+-        let result : any = { result: false, message: 'Erro desconhecido' }
++        let result : any = { result: false, message: 'Processo realizado com sucesso' }
++        let listaDeResultsApis: any[] = []
++        let listaDeProdutos: modelProdutoBluesoft[] = []
+         try { 
+                 
+ 
+-            
+-                /*PROCESSANDO LISTA / ITEM */
+-            
+-                await clsTools.pagConsole(`${FLG_MODULO} | Importacao Inicializada (ARQUIVO DE LOG ${FLG_DEBUG_FILE_CONSOLE_LOG})`, FLG_DEBUG_CONSOLE_LOG, false, "")
+-                await clsTools.pagConsole(`${FLG_MODULO} | Importacao Inicializada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                
+ 
++                //1) LER PARAMETROS RECIBIDOS 
++                let parametroSet = this.ParametrosSets(parametro)
++                
++                //2) OBTER LISTA DE PRODUTOS A SEREM IMPORTADOS DA API
++                listaDeResultsApis = await this.ObterDadosDaApi(parametroSet)
+ 
+-                await clsTools.pagConsole(`${FLG_MODULO} | Buscando informacao da API`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                if (parametro.produtoKey && parametro.produtoKey !== '') {
+-                    /*
+-                        IMPORTAÇÃO DE UM PRODUTO
+-                    */
+-                    let myDataBase : clsBase = new clsBase();
++                
+ 
+-                    let sql = await this.ImportarProduto(null, null, parametro.produtoKey, parametro)
+-                    await myDataBase.myDataBase.pag.Execute(sql)
++                //3) MONTAR LISTA DE PRODUTOS
++                if (!listaDeResultsApis || listaDeResultsApis.length === 0) {
++                    await this.__log('Nenhum produto encontrado na API para importação com os dados informados no parâmetro')
++                    return result
+                 }
+-                else { 
++                listaDeProdutos = await this.MontarListaDeProdutos(listaDeResultsApis, parametroSet)
+ 
+-                    /*
+-                    
+-                        IMPORTAÇÃO DE LISTA DE PRODUTOS
+-                    
+-                    */
+-                    clsTools.pagConsole(`ser.Prd.blue.imp _ start | Lista de Produtos`, false, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                    result = await this.importarProdutosList(parametro)
+-                }
++
++                //4) PROCESSAR LISTA DE PRODUTOS
++                await this.ProcessarListaDeProdutos(listaDeProdutos, parametroSet)
+ 
+                 
+-                
+-                /*PROCESSANDO A IMPORTAÇÃO */
+-                
+-                if (parametro.NaoProcessarBasePag && parametro.NaoProcessarBasePag === 1) {
+-                    await clsTools.pagConsole(`Backend foi acionado para atualizar o produto porém NÃO processar a base PAG. (LOG backend.txt.${FLG_DEBUG_FILE_CONSOLE_LOG})`, false, false)
+-                }
+-                
+-                
+-                if (!parametro.NaoProcessarBasePag || parametro.NaoProcessarBasePag === 0) {
+-                    await serviceProdutoBluesoftProcessarImportacoes.start({})
+-                    await clsTools.pagConsole(`Backend o Serviço serviceProdutoBluesoftImportar está processando a importação (LOG backend.txt.${FLG_DEBUG_FILE_CONSOLE_LOG})`, false, false)
+-                }
++                return
++
++
++
+ 
+         } catch (e) {
+                 await clsTools.PagErrorException('M0021', 'serviceProdutoBluesoftImportar.start', e, false, JSON.stringify(parametro), FLG_DEBUG_FILE_CONSOLE_LOG)
+@@ -79,150 +67,141 @@ export default class serviceProdutoBluesoftApiImportar  {
+     }
+ 
+ 
+-    static async importarProdutosList(parametro: any) : Promise<any> { 
+-
+-        let resultService : any = { result: false, message: 'Erro desconhecido' }
+-        try { 
+-        
+-                await clsTools.pagConsole(`${FLG_MODULO} | Processando API tipo LIST`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
++    public static ParametrosSets(parametro: any): any {
++        const produtoKey = parametro.produtoKey || 0;
+ 
++        return {
++            produtoKey,
++            numeroDiasUltimaAlteracao: parametro.numeroDiasUltimaAlteracao || 0,
++            ProcessarDadosFiscais: produtoKey != 0
++                ? 1
++                : parametro.ProcessarDadosFiscais || 0
++        };
++    }
+ 
+-                let myDataBase : clsBase = new clsBase();
+-
++    private static async ObterDadosDaApi(parametro: any) : Promise<any[]> {
++        let myBlueSoftApi: bluesoftapi = new bluesoftapi()
++        let RESULT: any[] = []
++        try { 
++            if (parametro.produtoKey && parametro.produtoKey > 0) {
+                 let myBlueSoftApi: bluesoftapi = new bluesoftapi()
+-
+-
+-                let result : any = {}
+-
+-
++                let item = await myBlueSoftApi.produto.getProduto(parametro.produtoKey)
++                if (item && item.data && item.data.data && item.data.data.length > 0) {
++                    RESULT.push(item.data.data[0])
++                }
++            }
++            if (!parametro.produtoKey || parametro.produtoKey === 0) {
++                let resultListApi : any = {}
+                 if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
+-                    await clsTools.pagConsole(`${FLG_MODULO} | Processando API tipo LIST -> Importando produtos com última alteração de até ${parametro.numeroDiasUltimaAlteracao} dias`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                    result = await myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao)
++                    await this.__log(`Código do Produto não informado, buscando produtos alterados nos últimos ${parametro.numeroDiasUltimaAlteracao} dias`)
++                    resultListApi = await myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao)
+                 }
+                 else { 
+-                    await clsTools.pagConsole(`${FLG_MODULO} |  Processando API tipo LIST -> Parâmetro de Número de dias NÃO definido - LISTA GERAL`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                    result = await myBlueSoftApi.produto.listall()
++                    await this.__log(`Código do Produto não informado, buscando todos os produtos (parâmetro de número de dias não definido)`)
++                    resultListApi = await myBlueSoftApi.produto.listall()
++                }
++                if (resultListApi) {
++                    
++                    RESULT.push(...resultListApi)
++                    
+                 }
+ 
+-                
++            }
++        }
++        catch (e) {
++            await this.__Error('(ObterDadosDaApi)', e)
++        }
++        finally {
++            return RESULT;
++        }
+ 
++    }
+ 
+-                let listProdutos = result as any[];
+ 
+-                let sqlScript = ``;
+-                let iUpdateSqlCount : number = 0;
+-                let icountprocesso : number = 0;
+-                let iUpdateSqlCountMax: number = 100;
++    private static async MontarListaDeProdutos(listProdutos: any[], parametro: any): Promise<modelProdutoBluesoft[]> {
++        let result: modelProdutoBluesoft[] = [];
++        for await (const item of listProdutos) {
++            let myitem: modelProdutoBluesoft = new modelProdutoBluesoft();
++            await myitem.LerOsDadosDaAPI(item);
++            result.push(myitem);
++        }
++        return result;
++    }
+ 
+-                let ibloc : number = 0;
+-                let icountBloc = Math.round(listProdutos.length / iUpdateSqlCountMax);
+-                let linhaCodigoProduto: string = ""
++    private static async ProcessarListaDeProdutos(listaDeProdutos: modelProdutoBluesoft[], parametro: any): Promise<void> {
++        try { 
+ 
+-                await clsTools.pagConsole(`${FLG_MODULO} | Processando produtos obtidos da API - NUMERO DE PRODUTOS: ${listProdutos.length} / N DE BLOCOS: ${icountBloc}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                
+-                for await (const item of listProdutos) {
+ 
+ 
+-                        /*Classe de ProdutoBluesoft */
+-                        let myitem : modelProdutoBluesoft = new modelProdutoBluesoft()
+-                        
+-                        
+-                        /*Preenche a classe com os dados da API Bluesoft */
+-                        await myitem.LerOsDadosDaAPI(item)
++            if (!listaDeProdutos || listaDeProdutos.length === 0) {
++                await this.__log('Nenhum produto encontrado na API para importação com os dados informados no parâmetro')
++                return
++            }
+ 
+ 
+-                        /*Obter o sqlscript da atualização
+-                            DBUPDATE - Atualização completa do produto (Fará a chamada a api de regra fiscal)
+-                            DBINSERT_API - Apenas produto bluesoft, sem a regra fiscal
+-                        
+-                        */
+-                        sqlScript += await myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro)
++            let myDataBase : clsBase = new clsBase();
+ 
+-                        linhaCodigoProduto += myitem.prb_cdprodutobluesoft_pk + ", "
++            let iNumeroDeRegistroPorBloco : number = 100
++            let i: number = 0
++            let iBloco: number = 1
++            let iBlocoTotal: number = Math.round(listaDeProdutos.length / iNumeroDeRegistroPorBloco)
++            if (listaDeProdutos.length < iNumeroDeRegistroPorBloco) {
++                iNumeroDeRegistroPorBloco = listaDeProdutos.length - 1
++            }
+ 
+-                        icountprocesso++
+-    
+-                    if (iUpdateSqlCount >= iUpdateSqlCountMax) {
+-                        await clsTools.pagConsole(`${FLG_MODULO} | Inserindo produtos importados Bloco ${ibloc}/${icountBloc} de 100 itens cada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                        await clsTools.pagConsole(`${FLG_MODULO} | Produtos do bloco ${ibloc}/${icountBloc} ${linhaCodigoProduto}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                        linhaCodigoProduto = ""
+-                        await myDataBase.myDataBase.pag.Execute(sqlScript)
+-                        iUpdateSqlCount = 0;
+-                        sqlScript = ""
+-                        ibloc++;
+-                    }
+-                    iUpdateSqlCount++;
+ 
++            this.__log(`Iniciando processamento de ${listaDeProdutos.length} produtos importados da API, em blocos de ${iNumeroDeRegistroPorBloco} produtos por vez`)
++
++            let sql = ``
++            let listaProdutosProcessados = ``
++            for await (const myitem of listaDeProdutos) {
++             
++                sql += await myitem.sqlInserirDados_API(`DBINSERT_API`, parametro)
++                
++                listaProdutosProcessados += myitem.prb_cdprodutobluesoft_pk + ", "
+ 
++
++                if (parametro.ProcessarDadosFiscais && parametro.ProcessarDadosFiscais === 1) {
++                    let mfiguraFiscal : modelfc_figurafiscal_produto = new modelfc_figurafiscal_produto();
++                        mfiguraFiscal.prb_cdprodutobluesoft = myitem.prb_cdprodutobluesoft_pk;
++                        sql += await mfiguraFiscal.getInsertScriptByProdutoBluesoft(myitem.prb_cdprodutobluesoft_pk);
+                 }
+ 
+-                if (sqlScript.trim() != "") {
+-                    await clsTools.pagConsole(`${FLG_MODULO} | Processamento fina ULTIMO BLOCO ${ibloc}/${icountBloc} de 100 itens cada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                    await clsTools.pagConsole(`${FLG_MODULO} | Produtos do bloco ${ibloc}/${icountBloc} ${linhaCodigoProduto}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+-                    await myDataBase.myDataBase.pag.Execute(sqlScript)
+-                    iUpdateSqlCount = 0;
+-                    sqlScript = ""
+-                    linhaCodigoProduto = ""
++                if (i >= iNumeroDeRegistroPorBloco) {
++                    await this.__log(`Atualizando produtos importados Bloco de ${iBloco}/${iBlocoTotal} | (parâmetro ProcessarDadosFiscais: ${parametro.ProcessarDadosFiscais === 1 ? 'SIM' : 'NÃO'}) PRODUTOS: [${listaProdutosProcessados}]`)
++                    await myDataBase.myDataBase.pag.Execute(sql)
++                    iBloco++
++                    i = 0
++                    sql = ""
+                 }
++                i++
+ 
+-                resultService.result = true;
+-                resultService.message = `${(result as any[]).length} produtos importados com sucesso`
++            }
+ 
+-               
++            if (sql.trim() != "") {
++                await this.__log(`Atualizando produtos importados Bloco de ${iBloco}/${iBlocoTotal} | (parâmetro ProcessarDadosFiscais: ${parametro.ProcessarDadosFiscais === 1 ? 'SIM' : 'NÃO'}) PRODUTOS [${listaProdutosProcessados}]`)
++                await myDataBase.myDataBase.pag.Execute(sql)
++            }   
+ 
+         } catch (e) {
+-            await clsTools.PagErrorException('M0021', FLG_MODULO, e, false, FLG_DEBUG_FILE_CONSOLE_LOG)
++            await this.__Error('(ProcessarListaDeProdutos)', e)
+         }
+         finally {
+-            return resultService
++            this.__log(`Processamento finalizado, ${listaDeProdutos.length} produtos importados com sucesso`)
++            return
+         }
+-
+-    
+-    
+     
+     }
+ 
+ 
+-    static async ImportarProduto(myModelProdutoBluesoft : modelProdutoBluesoft | null, itemApi: any, produtoKey: number = 0, parametro: any = {}) : Promise<string> {
+-        let sql = ``
+-        try {
+-
+-            if (myModelProdutoBluesoft && myModelProdutoBluesoft.prb_cdprodutobluesoft_pk !== 0) {
+-                /*model ja preenchido devolver apenas o script sql*/
+-                sql = await myModelProdutoBluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro)
+-            }
+-
+-            if (myModelProdutoBluesoft && myModelProdutoBluesoft.prb_cdprodutobluesoft_pk === 0 && itemApi) {
+-                /*model vazio, preencher com dados da api e devolver o script sql*/
+-                let myitem : modelProdutoBluesoft = new modelProdutoBluesoft()
+-                await myitem.LerOsDadosDaAPI(itemApi)
+-                sql = await myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro)
+-
+-            }
+-
+-            if ((myModelProdutoBluesoft === null || myModelProdutoBluesoft.prb_cdprodutobluesoft_pk === 0) && !itemApi && produtoKey !== 0) {
+-                /*model vazio, preencher com dados da api usando o produtoKey e devolver o script sql*/
+-                let myBlueSoftApi: bluesoftapi = new bluesoftapi()
+-                let result = await myBlueSoftApi.produto.getProduto(produtoKey)
+-                let itemAProcessar = result.data.data[0]
+-                if (itemAProcessar) {
+-                    let myitem : modelProdutoBluesoft = new modelProdutoBluesoft()
+-                    await myitem.LerOsDadosDaAPI(itemAProcessar)
+-                    sql = await myitem.SqlDeAtualizacaoGeralProdutoBluesoftApi(`DBUPDATE`, parametro)
+-                } else {
+-                    throw new Error(`Produto não encontrado na API Bluesoft para o produtoKey ${produtoKey}`)
+-                }
+-            }
+-
++    
+ 
+-        } catch (e) {
+-            
+-            clsTools.PagErrorException('M0021', 'serviceProdutoBluesoftImportar.getScriptImportacaoProduto', e, false, `ProdutoKey: ${produtoKey}`, FLG_DEBUG_FILE_CONSOLE_LOG);
+-        }
+-        finally {
+-            return sql
+-        }
+ 
++    private static async __log(message: string) {
++        clsTools.pagConsole(message, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG, FLG_MODULO)
++    }
++    private static async __Error(message: string, e: any) {
++        await clsTools.PagErrorException(FLG_MODULO, message, e, false, "ERROR importação de Produtos Bluesoft VIA API", FLG_DEBUG_FILE_CONSOLE_LOG)
+     }
+ 
+ }
+diff --git a/backend/src/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftRedShiftImportar.ts b/backend/src/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftRedShiftImportar.ts
+index 3bef905..a26e153 100644
+--- a/backend/src/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftRedShiftImportar.ts
++++ b/backend/src/modules/m0021_produtobluesoft/service/serviceProdutoBluesoftRedShiftImportar.ts
+@@ -53,7 +53,7 @@ class serviceProdutoBluesoftRedShift {
+                 let itemProdutoBluesoft: modelProdutoBluesoft = new modelProdutoBluesoft()
+                 await itemProdutoBluesoft.LerDadosRedShift(item)
+ 
+-                //sqlInsert += await itemProdutoBluesoft.ScriptIncluirParticipanteFromRedShift(item)
++                //sqlInsert += await itemProdutoBluesoft.
+                 i++;
+ 
+                 if (i >= imaxUpdate) {
+diff --git a/backend/src/modules/m0095_integracao/service/integracao.produto/integracao.produto.service_20002090.ts b/backend/src/modules/m0095_integracao/service/integracao.produto/integracao.produto.service_20002090.ts
+index 25eab65..a29aff5 100644
+--- a/backend/src/modules/m0095_integracao/service/integracao.produto/integracao.produto.service_20002090.ts
++++ b/backend/src/modules/m0095_integracao/service/integracao.produto/integracao.produto.service_20002090.ts
+@@ -68,16 +68,16 @@ export default class integracaoProdutoService_20002090_ImporteAPI_Produto extend
+             
+             switch (this.integracao_tipo.sis_batch_cd) {
+                 case 95100: //PRODUTOS GERAIS
+-                    sqlX = await mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBINSERT");
++                    sqlX = await mprodutobluesoft.sqlInserirDados_API("DBINSERT");
+                     break;
+                 case 95101: //PRODUTOS GERAIS
+-                    sqlX = await mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBINSERT");
++                    sqlX = await mprodutobluesoft.sqlInserirDados_API("DBINSERT");
+                     break;
+                 case 95102: //PRODUTOS PENDENTES
+-                    sqlX = await mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi("DBUPDATE");
++                    sqlX = await mprodutobluesoft.sqlInserirDados_API("DBUPDATE");
+                     break;     
+                 default:            
+-                    sqlX = await mprodutobluesoft.SqlDeAtualizacaoGeralProdutoBluesoftApi();
++                    sqlX = await mprodutobluesoft.sqlInserirDados_API();
+                     break;     
+             }
+ 
+diff --git a/v.2020.10.R18.D49.pag b/v.2020.10.R18.D49.pag
+index b17738e..c5ece8b 100644
+--- a/v.2020.10.R18.D49.pag
++++ b/v.2020.10.R18.D49.pag
+@@ -1,174 +0,0 @@
+-
+------------------------------------------------------------------------------------------------
+-B18.15 Commit - 03
+-    - Ajuste no zanthus ctrl, que apura as diferenças entre o Pag Faturamento e a zanthus.
+-    - web version valid 
+-    
+-B18.15 Commit - 04
+-    - Importar na API os dados de PESO / COMPRIMENTO : Testar impacto de produtos alterados / log para exportar para o pdv
+-    
+-B18.15 Commit - 07
+-    - Importar na API os dados de PESO -> Entrega da primeira parte API/PESO
+-    
+-B18.16 Commit [Indicar PESOS na tab mercadoria, tela de conferencia de integração na web, etc]
+-    - B18.16.01 start
+-    
+-    
+-B18.16 Commit - 02
+-    - Indicar peso bruto e variavel na tabela zanthus
+-    
+-
+-
+-
+-
+-
+---------------------------------------------------------------------------------------------------------
+-Arquitetura 20.18
+-
+-1. Model
+-1.1 Finalidade: Trata de objetos (tabelas) de forma unitária ou admite a consulta de registros relacionados.
+-
+-Modelo modelbaseX
+-    static _models: Lista de models em modo objeto inicializado
+-    static _modelsGets: Dados prontos 
+-    static _modelsRelational: Consulta/Atualizações com tabelas relacionadas  
+-    static _modelscripts: Script de atualizações relacionadas / funções 
+-
+-
+-
+-2 Reports 
+-2.1 Finalidade: Objetivo total em listagem (Não pode fazer updates)
+-
+-3 service 
+-3.1 Finalidade: Executa ações em blocos: EXemplos (integrações)
+-
+-
+-
+-Conects DESENVOL
+-192.168.15.4 _ LOCAL_DES | 1432
+-192.168.1.6  _ DESENVOL  | 5432 
+-
+------------------------------------------------------------------------------------------------
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------
+-Arquitetura 20.07
+-
+-Backend \backend 
+-    - Toda a estrutura de backend do sistema 
+-
+-Service OLD \service
+-    - Executa apenas o serviço de atualização de estoque 
+-
+-front
+-    front\web 
+-        - nova plataforma web 
+-
+-    front\service   
+-        - execução de serviços
+-
+-    front\whats
+-        - whats de atendimento loja 
+-
+-    front\whats_adm 
+-        - envio de e-mail 
+-        - envio de mensagens whats para o grupo adm 
+-
+-    front\whats_portaria
+-        - envio de informações para os motoristas que fazem entrega na portaria
+-
+-
+-windkes
+-    sistema desktop     
+-
+-
+-PREMISSA 
+-1 service : processamentos de varios registros
+-    arquivo Base (faz conexão com o banco)
+-    arquivos secundarios (nao faz conexão com o banco)
+-
+-
+-2 model: entidade (propriedades e metodos)
+-    arquivo Base (faz conexão com o banco)
+-    arquivos secundarios (nao faz conexão com o banco)
+-        -->> implementando ainda
+-    2.1 Sempre deve herdar um objeto (entidade principal: ex. modelcliente : cliente)
+-    2.2 pode possuir modelos que herdam objetos secundarios (modelenderecos : tbenderecos)
+-
+-
+-3 report: listagem 
+-    arquivo Base (faz conexão com o banco)
+-    arquivos secundarios (nao faz conexão com o banco)
+-
+-
+-
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------
+-
+-
+-VERSAO 1.01.20.18 __ B01
+-    
+-    
+-    
+-    
+-    /wk/projects/pag/__VERSAO/backend/src/modules/m0021_produtobluesoft/batch.ts
+-        - Alterar para que a leitera seja sem a atualização da regra para que a regra seja atualizada 
+-        de maneira separada. 
+-
+-
+-
+-
+-
+-¹ BEM-AVENTURADO o varão que não anda segundo o conselho dos ímpios, nem se detém no caminho dos pecadores, 
+-nem se assenta na roda dos escarnecedores.
+-² Antes tem o seu prazer na lei do Senhor, e na sua lei medita de dia e de noite.
+-³ Pois será como a árvore plantada junto a ribeiros de águas, a qual dá o seu fruto na estação própria, 
+-e cujas folhas não caem, e tudo quanto fizer prosperará.
+-⁴ Não são assim os ímpios; mas são como a moinha que o vento espalha.
+-⁵ Pelo que os ímpios não subsistirão no juízo, nem os pecadores na congregação dos justos.
+-⁶ Porque o Senhor conhece o caminho dos justos; mas o caminho dos ímpios perecerá.
+-
+-Salmos 1:1-6 | RC69
+-Bíblia Online
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-SELECT f0021_01_1012018_produtobluesoft_crud ( sqlcommand: ='DBINSERT'  , vprb_cdprodutobluesoft_pk:= 1  , vprb_cdprodutobluesoftunitario:= 1 , vprb_descricao:= 'LAMP. FLC LED TUBULAR GLASS 18W BIVOLT'  , vprb_embalagemestoque:= 'UN'  , vprb_fatorestoque:= 1.00  , vprb_status_embalagemcaixa:= False  , vprb_embalagemcompra:= 'UN'  , vprb_embalagemcompra_qtdeunitaria:= 1.00  , vprb_cdbarra_principal:= '10100'  , vprb_cdprodutobluesoft_controleestoque:= 0  , vprb_cdprodutobluesoft_controlepreco:=    0  , vprb_cdsubgrupo:= 4  , vprb_dt_cadastro:= '2015-12-07'  , vprb_dt_ultimaalteracao:= '2015-12-07'  , vprb_cdpessoabluesoft_fabricante:= 0  , vprb_vendaexterna:= False  , vprb_descricao_fiscal:= ' - '  , vprb_cdproduto_compra_padrao:= 0  , vprbf_seq:= 0  , vprb_status:= False  , vprb_tipo_composicao_cd:= 1  , vprb_descricao_gondola:= 'LAMP. FLC LED TUBULAR GLASS 18W BIV'  , vprb_descricao_cupom:= 'LAMP. FLC LED TUBULA'  , vprb_descricao_balanca:= 'LAMP. FLC LED TUBULA'  , vprb_cdpessoabluesoft_fornecedor:= 24999  , vprb_cdpessoabluesoft_fornecedor_troca:= 24999  , vprb_pesobruto:= 1.0000  , vprb_pesoliquido:= 1.0000  , vprb_largura:= 0  , vprb_altura:= 0  , vprb_pesoaproximado:= 0  , vprb_comprimento:= 0  , vprb_blue_fc_cbenef_cd:= ''  , vcommand_api:= false  ) 
