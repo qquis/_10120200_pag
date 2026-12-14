@@ -293,7 +293,7 @@ class serviceAtualizacaoDadosDecomposicaoInsum {
                         ,	a.usuario 
                         ,	a.data_cadastro 
                         ,	coalesce(a.data_ultima_alteracao, current_timestamp) as data_ultima_alteracao
-                from 		TbZanthustab_produto_decomposicao_insum  
+                from 		TbZanthustab_produto_decomposicao_insum a 
                 
                 `
         
