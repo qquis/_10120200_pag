@@ -60,4 +60,13 @@ serviceProdutoBluesoftRouter.post('/atualizacaodiaria-teste', (req, res) => __aw
         res.status(500).json({ error: `Internal Server Error ${error}` });
     }
 }));
+serviceProdutoBluesoftRouter.post('/importarprodutoredshift', (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    try {
+        const result = yield service_1.default.ImportarRedShift.start(req.body);
+        res.status(200).send(result);
+    }
+    catch (error) {
+        res.status(500).json({ error: `Internal Server Error ${error}` });
+    }
+}));
 exports.default = serviceProdutoBluesoftRouter;

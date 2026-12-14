@@ -1,17 +1,21 @@
-
-
-
-import { clsBase, clsTools } from '../../../model/modelbase';
-
-
-export default class reportProdutoBluesoftRedshift {
-    
-    static sql(parametro: any) : string {
-        let sql = ``
-     
-        sql = 
-                `select       coalesce(x.produto_key,0)                      as  prb_cdprodutobluesoft_pk
-                           ,  coalesce(x.produto_unitario_key,0)             as  prb_cdprodutobluesoft_unitario 
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const modelbase_1 = require("../../../model/modelbase");
+class reportProdutoBluesoftRedshift_Produto {
+    static sql(parametro) {
+        let sql = ``;
+        sql =
+            `select       coalesce(x.produto_key,0)                      as  prb_cdprodutobluesoft_pk
+                           ,  coalesce(x.produto_unitario_key,0)             as  prb_cdprodutobluesoftunitario 
                            ,  x.descricao                                    as  prb_descricao 
                            ,  x.embalagem_key                                as  prb_embalagemestoque 
                            ,  coalesce(x.fator_estoque,1)                    as  prb_fatorestoque 
@@ -46,33 +50,27 @@ export default class reportProdutoBluesoftRedshift {
                                   group by produto_key  
                               ) vx on vx.cdprodutobluesoft = isnull(x.produto_key,0)  
                  where        x.produto_key > 0  
-                 order by     x.produto_key asc ;
-                `     
+                 order by     x.produto_key asc 
 
-        return sql 
+                 ;
+                `;
+        return sql;
     }
-
-
-
-   
-
-    static async get(parametro : any) : Promise<any> {
-        let result : any = { }
-
-
-
-        try {
-            let myBase : clsBase = new clsBase();
-            result = await myBase.myDataBase.redshift.DataGet( this.sql(parametro));
-
-            
-        } catch (e) {
-            clsTools.PagErrorException("ReportParticipanteBluesoftRedshift", "get", e);
-            throw new Error(`modules | ProdutoBluesoft | Error ${e}`)
-        } finally {
-            
-            return result
-
-        }
-    }   
-}   
+    static get(parametro) {
+        return __awaiter(this, void 0, void 0, function* () {
+            let result = {};
+            try {
+                let myBase = new modelbase_1.clsBase();
+                result = yield myBase.myDataBase.redshift.DataGet(this.sql(parametro));
+            }
+            catch (e) {
+                modelbase_1.clsTools.PagErrorException("ReportParticipanteBluesoftRedshift", "get", e);
+                throw new Error(`modules | ProdutoBluesoft | Error ${e}`);
+            }
+            finally {
+                return result;
+            }
+        });
+    }
+}
+exports.default = reportProdutoBluesoftRedshift_Produto;

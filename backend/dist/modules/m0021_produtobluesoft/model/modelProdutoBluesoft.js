@@ -164,12 +164,12 @@ class modelProdutoBluesoft extends tbprodutobluesoft_1.default {
                 const toBoolean = (value) => value === true || value === 1 || value === "1";
                 this.prb_cdprodutobluesoft_pk = item === null || item === void 0 ? void 0 : item.prb_cdprodutobluesoft_pk;
                 this.prb_cdprodutobluesoftunitario = item === null || item === void 0 ? void 0 : item.prb_cdprodutobluesoftunitario;
-                this.prb_descricao = item === null || item === void 0 ? void 0 : item.prb_descricao;
+                this.prb_descricao = item === null || item === void 0 ? void 0 : item.prb_descricao.replace("'", "");
                 this.prb_embalagemestoque = item === null || item === void 0 ? void 0 : item.prb_embalagemestoque;
                 this.prb_fatorestoque = item === null || item === void 0 ? void 0 : item.prb_fatorestoque;
                 this.prb_status_embalagemcaixa = item === null || item === void 0 ? void 0 : item.prb_status_embalagemcaixa;
                 this.prb_embalagemcompra = item === null || item === void 0 ? void 0 : item.prb_embalagemcompra;
-                this.prb_embalagemcompra_qtdeunitaria = item === null || item === void 0 ? void 0 : item.prb_embalagemcompra_qtdeunitaria;
+                this.prb_embalagemcompra_qtdeunitaria = item === null || item === void 0 ? void 0 : item.prb_embalagemcompraqtdeunitaria;
                 this.prb_cdbarra_principal = item === null || item === void 0 ? void 0 : item.prb_cdbarra_principal;
                 this.prb_cdprodutobluesoft_controleestoque = item === null || item === void 0 ? void 0 : item.prb_cdprodutobluesoft_controleestoque;
                 this.prb_cdprodutobluesoft_controlepreco = item === null || item === void 0 ? void 0 : item.prb_cdprodutobluesoft_controlepreco;
@@ -183,9 +183,12 @@ class modelProdutoBluesoft extends tbprodutobluesoft_1.default {
                 this.prbf_seq = item === null || item === void 0 ? void 0 : item.prbf_seq;
                 this.prb_status = item === null || item === void 0 ? void 0 : item.prb_status;
                 this.prb_tipo_composicao_cd = item === null || item === void 0 ? void 0 : item.prb_tipo_composicao_cd;
-                this.prb_descricao_gondola = item === null || item === void 0 ? void 0 : item.prb_descricao_gondola;
-                this.prb_descricao_cupom = item === null || item === void 0 ? void 0 : item.prb_descricao_cupom;
-                this.prb_descricao_balanca = item === null || item === void 0 ? void 0 : item.prb_descricao_balanca;
+                this.prb_descricao_gondola = item === null || item === void 0 ? void 0 : item.prb_descricao_gondola.replace("'", "");
+                ;
+                this.prb_descricao_cupom = item === null || item === void 0 ? void 0 : item.prb_descricao_cupom.replace("'", "");
+                ;
+                this.prb_descricao_balanca = item === null || item === void 0 ? void 0 : item.prb_descricao_balanca.replace("'", "");
+                ;
                 this.prb_cdpessoabluesoft_fornecedor = item === null || item === void 0 ? void 0 : item.prb_cdpessoabluesoft_fornecedor;
                 this.prb_cdpessoabluesoft_troca = item === null || item === void 0 ? void 0 : item.prb_cdpessoabluesoft_fornecedor_troca;
                 this.prb_pesobruto = item === null || item === void 0 ? void 0 : item.prb_pesobruto;
@@ -286,7 +289,7 @@ class modelProdutoBluesoft extends tbprodutobluesoft_1.default {
         });
     }
     sqlInserirDados_Redfhis(_scriptSqlCommand = `DBINSERT_API`, parametro = {}) {
-        let sqlScript = super._Db_Pg_script(_scriptSqlCommand, parametro, 'false');
+        let sqlScript = super._Db_Pg_script(`DBINSERT`, parametro, 'false');
         return sqlScript;
     }
 }

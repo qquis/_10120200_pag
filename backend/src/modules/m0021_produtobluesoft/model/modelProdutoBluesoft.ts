@@ -7,7 +7,7 @@ import modelfc_figurafiscal_produto from '../../../modules/m0040_fiscal/model/mo
 import bluesoftApi from "../../Apis/bluesoftApi/url/bluesoftApiUrl";
 import model0040_fiscal from '../../m0040_fiscal/model/model';
 import { clsBase, clsTools } from "../../../model/modelbase";
-import sql from 'msnodesqlv8';
+
 
 
 
@@ -144,12 +144,12 @@ export default class modelProdutoBluesoft extends tbprodutobluesoft {
 
             this.prb_cdprodutobluesoft_pk = item?.prb_cdprodutobluesoft_pk;
             this.prb_cdprodutobluesoftunitario = item?.prb_cdprodutobluesoftunitario;
-            this.prb_descricao = item?.prb_descricao;
+            this.prb_descricao = item?.prb_descricao.replace("'","");
             this.prb_embalagemestoque = item?.prb_embalagemestoque;
             this.prb_fatorestoque = item?.prb_fatorestoque;
             this.prb_status_embalagemcaixa = item?.prb_status_embalagemcaixa;
             this.prb_embalagemcompra = item?.prb_embalagemcompra;
-            this.prb_embalagemcompra_qtdeunitaria = item?.prb_embalagemcompra_qtdeunitaria;
+            this.prb_embalagemcompra_qtdeunitaria = item?.prb_embalagemcompraqtdeunitaria;
             this.prb_cdbarra_principal = item?.prb_cdbarra_principal;
             this.prb_cdprodutobluesoft_controleestoque = item?.prb_cdprodutobluesoft_controleestoque;
             this.prb_cdprodutobluesoft_controlepreco = item?.prb_cdprodutobluesoft_controlepreco;
@@ -163,9 +163,9 @@ export default class modelProdutoBluesoft extends tbprodutobluesoft {
             this.prbf_seq = item?.prbf_seq;
             this.prb_status = item?.prb_status;
             this.prb_tipo_composicao_cd = item?.prb_tipo_composicao_cd;
-            this.prb_descricao_gondola = item?.prb_descricao_gondola;
-            this.prb_descricao_cupom = item?.prb_descricao_cupom;
-            this.prb_descricao_balanca = item?.prb_descricao_balanca;
+            this.prb_descricao_gondola = item?.prb_descricao_gondola.replace("'","");;
+            this.prb_descricao_cupom = item?.prb_descricao_cupom.replace("'","");;
+            this.prb_descricao_balanca = item?.prb_descricao_balanca.replace("'","");;
             this.prb_cdpessoabluesoft_fornecedor = item?.prb_cdpessoabluesoft_fornecedor;
             this.prb_cdpessoabluesoft_troca = item?.prb_cdpessoabluesoft_fornecedor_troca;
             this.prb_pesobruto = item?.prb_pesobruto;
@@ -309,7 +309,7 @@ export default class modelProdutoBluesoft extends tbprodutobluesoft {
 
         sqlInserirDados_Redfhis(_scriptSqlCommand : string = `DBINSERT_API`, parametro: any = {}) : string { 
 
-                let sqlScript = super._Db_Pg_script(_scriptSqlCommand, parametro, 'false')
+                let sqlScript = super._Db_Pg_script(`DBINSERT`, parametro, 'false')
                 return sqlScript
                 
         }

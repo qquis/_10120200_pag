@@ -11,7 +11,7 @@ import bluesoftapi from "../../Apis/bluesoftApi/api";
 /*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
     const SISTEMA_NUCLEO_PRC_CD = 0
     const FLG_DEBUG_CONSOLE_LOG : boolean = true
-    const FLG_MODULO : string = "M0021-ProdutoBluesoft | IMPORT PRODUTO BLUESOFT"
+    const FLG_MODULO : string = "M0021-ProdutoBluesoft | IMPORT PRODUTO BLUESOFT API"
     const FLG_DEBUG_FILE_CONSOLE_LOG : string = `IMPORTACAO_PRODUTO_BLUESOFT`
 /*  ------------------------------------------------------------------------------------------- */    
 
@@ -187,7 +187,7 @@ export default class serviceProdutoBluesoftApiImportar  {
             await this.__Error('(ProcessarListaDeProdutos)', e)
         }
         finally {
-            this.__log(`Processamento finalizado, ${listaDeProdutos.length} produtos importados com sucesso`)
+            await this.__log(`Processamento finalizado, ${listaDeProdutos.length} produtos importados com sucesso`)
             return
         }
     
@@ -197,7 +197,7 @@ export default class serviceProdutoBluesoftApiImportar  {
 
 
     private static async __log(message: string) {
-        clsTools.pagConsole(message, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG, FLG_MODULO)
+        await clsTools.pagConsole(message, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG, FLG_MODULO)
     }
     private static async __Error(message: string, e: any) {
         await clsTools.PagErrorException(FLG_MODULO, message, e, false, "ERROR importação de Produtos Bluesoft VIA API", FLG_DEBUG_FILE_CONSOLE_LOG)

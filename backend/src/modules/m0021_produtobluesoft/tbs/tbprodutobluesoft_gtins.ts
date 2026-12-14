@@ -1,4 +1,4 @@
-import F0021_04_ProdutoBlueSoft_gtins_CRUD from '../scriptpg/F0021_02_ProdutoBlueSoft_gTins_CRUD'
+import F0021_02_ProdutoBlueSoft_gtins_CRUD from '../scriptpg/F0021_02_ProdutoBlueSoft_gTins_CRUD'
 import { modelTb } from "../../../model/model";
 
 export default class tbprodutobluesoft_gtins   {
@@ -15,29 +15,21 @@ export default class tbprodutobluesoft_gtins   {
     }
 
 
-    async _Db_Pg_script(_stringCommand: string): Promise<string> {
+    async _Db_Pg_script(_stringCommand: string, vcommand_api: boolean = true): Promise<string> {
         let sql : string = `` 
         try {
-            sql =  `SELECT ${F0021_04_ProdutoBlueSoft_gtins_CRUD.sqlScript_VERSION()}
+            sql =  `SELECT ${F0021_02_ProdutoBlueSoft_gtins_CRUD.sqlScript_VERSION()}
                 (  sqlcommand:= '${_stringCommand}',
                    vprbg_cdbarra_pk:= '${this.prbg_cdbarra_pk}',
                    vprb_cdprodutobluesoft:= ${this.prb_cdprodutobluesoft},
                    vprbg_embalagem:= '${this.prbg_embalagem}',
                    vprbg_embalagemdescricao:= '${this.prbg_embalagemdescricao}', 
-                   vcommand_api:= 'true'
+                   vcommand_api:= ${vcommand_api? 'true' : 'false'}
                     ); `              
                return sql;                                
             }
         catch(e) {
-            throw new Error(` Classe modelProdutoBluesoft
-                Método: getApiBluesoftSqlCRUD
-                -----------------------------------------------------------
-                Script SQL 
-                -----------------------------------------------------------
-                ${sql}
-                -----------------------------------------------------------
-                Error ${e} \n 
-              `)
+            throw new Error(` Classe tbprodutobluesoft_gtins  ${sql} Error ${e} \n `)
         }
 
     }

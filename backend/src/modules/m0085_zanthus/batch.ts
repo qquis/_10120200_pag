@@ -22,7 +22,7 @@ export default class batch_module_m0085 {
     static async AtualizacaoDiaria() : Promise<boolean> {
         try {
             
-            //await serviceAtualizacaoGeralFiscal.start({});
+            await serviceAtualizacaoGeralFiscal.start({});
             await serviceAtualizacaoGeralCliente.start({})
             await serviceAtualizacaoDeskTop.start({})
             

@@ -12,7 +12,7 @@ import serviceAtualizacaoDeskTop from './serviceAtualizacao.Carga.DeskTop';
 import serviceAtualizacaoDadosVoucherPromocional from './serviceAtualizacao.Carga.Dados.VoucherPromocional';
 
 
-
+import batch_module_m0085 from '../batch';
 
 
 
@@ -77,6 +77,17 @@ serviceZanthusRouter.post('/carga-voucher-promocional', async (req, res) => {
     try {
        
         await serviceAtualizacaoDadosVoucherPromocional.start(req.query)
+        res.status(200).json({ message: 'Processamento concluído com sucesso.' });
+    } catch (e) {
+        res.status(500).json({ error: 'Ocorreu um erro durante o processamento.' });
+    }
+})
+
+
+serviceZanthusRouter.post('/atualizacaodiaria-teste', async (req, res) => {
+    try {
+       
+        await batch_module_m0085.AtualizacaoDiaria();
         res.status(200).json({ message: 'Processamento concluído com sucesso.' });
     } catch (e) {
         res.status(500).json({ error: 'Ocorreu um erro durante o processamento.' });

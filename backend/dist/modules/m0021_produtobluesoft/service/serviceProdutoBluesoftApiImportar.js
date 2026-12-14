@@ -26,7 +26,7 @@ const api_1 = __importDefault(require("../../Apis/bluesoftApi/api"));
 /*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
 const SISTEMA_NUCLEO_PRC_CD = 0;
 const FLG_DEBUG_CONSOLE_LOG = true;
-const FLG_MODULO = "M0021-ProdutoBluesoft | IMPORT PRODUTO BLUESOFT";
+const FLG_MODULO = "M0021-ProdutoBluesoft | IMPORT PRODUTO BLUESOFT API";
 const FLG_DEBUG_FILE_CONSOLE_LOG = `IMPORTACAO_PRODUTO_BLUESOFT`;
 /*  ------------------------------------------------------------------------------------------- */
 const moduleLog = 'M0021';
@@ -188,14 +188,14 @@ class serviceProdutoBluesoftApiImportar {
                 yield this.__Error('(ProcessarListaDeProdutos)', e);
             }
             finally {
-                this.__log(`Processamento finalizado, ${listaDeProdutos.length} produtos importados com sucesso`);
+                yield this.__log(`Processamento finalizado, ${listaDeProdutos.length} produtos importados com sucesso`);
                 return;
             }
         });
     }
     static __log(message) {
         return __awaiter(this, void 0, void 0, function* () {
-            modelbase_1.clsTools.pagConsole(message, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG, FLG_MODULO);
+            yield modelbase_1.clsTools.pagConsole(message, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG, FLG_MODULO);
         });
     }
     static __Error(message, e) {

@@ -110,8 +110,14 @@ export default class serviceZanthusCarga  {
             NovaCarga.carga_uuid = clsTools.uuid(15,true)
             NovaCarga.carga_tipo_cd = parametro?.carga_tipo_cd
 
-            let user_name = parametro.__systemUserConnect.user_name
-            if (!user_name) {
+            let user_name = "sistema" 
+            
+            if (parametro.__systemUserConnect && parametro.__systemUserConnect.user_name && parametro.__systemUserConnect.user_name.trim() !== "") {
+                user_name = parametro.__systemUserConnect.user_name;
+            }
+            
+            
+            if (!user_name || user_name.trim() === "") {
                 user_name = "sistema"
             }
             let usuario_sistema : any= await moduleSistema.Report.Usuario.getByUserName(user_name)

@@ -77,8 +77,11 @@ class serviceZanthusCarga {
                 yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | Gerando Registro de Carga`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
                 NovaCarga.carga_uuid = modelbase_1.clsTools.uuid(15, true);
                 NovaCarga.carga_tipo_cd = parametro === null || parametro === void 0 ? void 0 : parametro.carga_tipo_cd;
-                let user_name = parametro.__systemUserConnect.user_name;
-                if (!user_name) {
+                let user_name = "sistema";
+                if (parametro.__systemUserConnect && parametro.__systemUserConnect.user_name && parametro.__systemUserConnect.user_name.trim() !== "") {
+                    user_name = parametro.__systemUserConnect.user_name;
+                }
+                if (!user_name || user_name.trim() === "") {
                     user_name = "sistema";
                 }
                 let usuario_sistema = yield mdo_1.default.Report.Usuario.getByUserName(user_name);

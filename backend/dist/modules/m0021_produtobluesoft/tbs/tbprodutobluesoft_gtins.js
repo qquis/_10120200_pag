@@ -21,8 +21,8 @@ class tbprodutobluesoft_gtins {
         this.prbg_embalagem = ``;
         this.prbg_embalagemdescricao = ``;
     }
-    _Db_Pg_script(_stringCommand) {
-        return __awaiter(this, void 0, void 0, function* () {
+    _Db_Pg_script(_stringCommand_1) {
+        return __awaiter(this, arguments, void 0, function* (_stringCommand, vcommand_api = true) {
             let sql = ``;
             try {
                 sql = `SELECT ${F0021_02_ProdutoBlueSoft_gTins_CRUD_1.default.sqlScript_VERSION()}
@@ -31,20 +31,12 @@ class tbprodutobluesoft_gtins {
                    vprb_cdprodutobluesoft:= ${this.prb_cdprodutobluesoft},
                    vprbg_embalagem:= '${this.prbg_embalagem}',
                    vprbg_embalagemdescricao:= '${this.prbg_embalagemdescricao}', 
-                   vcommand_api:= 'true'
+                   vcommand_api:= ${vcommand_api ? 'true' : 'false'}
                     ); `;
                 return sql;
             }
             catch (e) {
-                throw new Error(` Classe modelProdutoBluesoft
-                Método: getApiBluesoftSqlCRUD
-                -----------------------------------------------------------
-                Script SQL 
-                -----------------------------------------------------------
-                ${sql}
-                -----------------------------------------------------------
-                Error ${e} \n 
-              `);
+                throw new Error(` Classe tbprodutobluesoft_gtins  ${sql} Error ${e} \n `);
             }
         });
     }

@@ -12,6 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const serviceAtualizacaoGeralFiscal_1 = __importDefault(require("./service/serviceAtualizacaoGeralFiscal"));
 const serviceAtualizacaoClientes_1 = __importDefault(require("./service/serviceAtualizacaoClientes"));
 const serviceAtualizacao_Carga_DeskTop_1 = __importDefault(require("./service/serviceAtualizacao.Carga.DeskTop"));
 class batch_module_m0085 {
@@ -32,7 +33,7 @@ class batch_module_m0085 {
     static AtualizacaoDiaria() {
         return __awaiter(this, void 0, void 0, function* () {
             try {
-                //await serviceAtualizacaoGeralFiscal.start({});
+                yield serviceAtualizacaoGeralFiscal_1.default.start({});
                 yield serviceAtualizacaoClientes_1.default.start({});
                 yield serviceAtualizacao_Carga_DeskTop_1.default.start({});
                 return true;

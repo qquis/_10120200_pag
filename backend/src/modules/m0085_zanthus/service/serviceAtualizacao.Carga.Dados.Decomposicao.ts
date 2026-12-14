@@ -120,7 +120,7 @@ class serviceAtualizacaoDadosDecomposicao {
 
     private static scriptSql_Decomposicao (parametro: any) { 
         let sqlscript : string = `` 
-         sqlscript =   
+         /*sqlscript =   
                 `select 	a.pr_cdproduto				
                         ,	a.prb_cdprodutobluesoft						
                         ,	a.preg_cdbarra								
@@ -137,10 +137,26 @@ class serviceAtualizacaoDadosDecomposicao {
                                                                  and me.prb_cdprodutobluesoft = a.prb_cdprodutobluesoft 
                 inner join  tbproduto 						   pr on pr.pr_cdproduto = me.pr_cdproduto 												
                 where		1 = 1 `
+        */
+
+
+         sqlscript =   
+                `select 	a.pr_cdproduto				
+                        ,	a.prb_cdprodutobluesoft						
+                        ,	a.preg_cdbarra								
+                        ,	a.cod_loja 	
+                        ,   coalesce(a.controle,'000') as controle
+                        ,	a.cod_mercadoria
+                        ,	forma_decomposicao 
+                        ,	tipo_decomposicao 
+                        ,	a.usuario 
+                        ,	a.data_cadastro 
+                        ,	coalesce(a.data_ultima_alteracao, current_timestamp) as data_ultima_alteracao
+                from 		TbZanthustab_produto_decomposicao  a `                
 
 
                 if (parametro.cod_mercadoria && parametro.cod_mercadoria != '') {
-                    sqlscript += ` and me.cod_mercadoria = '${parametro.cod_mercadoria}' `
+                    sqlscript += ` and a.cod_mercadoria = '${parametro.cod_mercadoria}' `
                 }
                 /*
                 if (parametro.carga_uuid && parametro.carga_uuid != '') {
@@ -244,7 +260,7 @@ class serviceAtualizacaoDadosDecomposicaoInsum {
 
     private static scriptSql_DecomposicaoInsum (parametro: any) { 
         let sqlscript : string = `` 
-         sqlscript =   
+         /*sqlscript =   
                 `select 	a.pr_cdproduto				
                         ,	a.prb_cdprodutobluesoft						
                         ,	a.preg_cdbarra_insumo							
@@ -261,11 +277,30 @@ class serviceAtualizacaoDadosDecomposicaoInsum {
                 inner join  tbzanthustab_mercadoria  		         me on me.pr_cdproduto = a.pr_cdproduto 
                                                                        and me.prb_cdprodutobluesoft = a.prb_cdprodutobluesoft 
                 inner join  tbproduto 						         pr on pr.pr_cdproduto = me.pr_cdproduto 												
-                where		1 = 1 `
+                where		1 = 1 ` */
+
+        
+        sqlscript =   
+                `select 	a.pr_cdproduto				
+                        ,	a.prb_cdprodutobluesoft						
+                        ,	a.preg_cdbarra_insumo							
+                        ,	a.cod_loja 	
+                        ,   coalesce(a.controle,'000') as controle
+                        ,	a.cod_mercadoria
+                        ,   a.cod_insumo
+                        ,	coalesce(percentual_insumo,0) as percentual_insumo
+                        ,	coalesce(quantidade_insumo,0) as quantidade_insumo
+                        ,	a.usuario 
+                        ,	a.data_cadastro 
+                        ,	coalesce(a.data_ultima_alteracao, current_timestamp) as data_ultima_alteracao
+                from 		TbZanthustab_produto_decomposicao_insum  
+                
+                `
+        
 
 
                 if (parametro.cod_mercadoria && parametro.cod_mercadoria != '') {
-                    sqlscript += ` and me.cod_mercadoria = '${parametro.cod_mercadoria}' `
+                    sqlscript += ` and a.cod_mercadoria = '${parametro.cod_mercadoria}' `
                 }
 
                 /*
