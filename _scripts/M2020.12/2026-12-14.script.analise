@@ -1,0 +1,75 @@
+--delete from tab_produto_decomposicao_insum where cod_mercadoria != '00000000000102032'
+--delete from tab_produto_decomposicao where cod_mercadoria != '00000000000102032'
+
+select cod_mercadoria, flginativo from tab_mercadoria where cod_mercadoria like '%102032'
+select * from pg_tables where tablename like '%compo%'
+
+select * from tab_produto_decomposicao
+--delete from tab_produto_decomposicao_insum where cod_mercadoria != '00000000000102032'
+
+select * from tab_produto_decomposicao_insum
+
+
+select cod_mercadoria, descricao, flginativo, origem_cadastro  from tab_mercadoria where cod_mercadoria in ('00007891962072531','00007891962073767','00000000000102032','00007891962072524')
+select * from tab_mercadoria_tipo_venda where cod_mercadoria in ('00007891962072531','00007891962073767','00000000000102032','00007891962072524')
+
+
+
+
+select cod_mercadoria, descricao, flginativo, origem_cadastro, cod_sit_tributaria_ibs_cbs
+				,	cod_class_tributaria_ibs_cbs
+				,	per_aliquota_ibs_uf
+				,	per_reducao_aliquota_ibs_uf 
+				,	per_diferimento_ibs_mun 
+				,	per_aliquota_ibs_mun 
+				,	per_reducao_aliquota_ibs_mun 
+				,	per_aliquota_cbs 
+				,	per_diferimento_cbs 
+				,	per_reducao_aliquota_cbs 
+				,	per_cred_presumido_ibs_mono  
+				,	per_cred_presumido_cbs_mono 
+				,	info_complementar 
+
+from tab_mercadoria where cod_mercadoria 
+in (select cod_insumo from tab_produto_decomposicao_insum where cod_mercadoria = '00007891962073767')
+
+
+select cod_insumo from tab_produto_decomposicao_insum where cod_insumo not in (select cod_mercadoria from tab_mercadoria  )
+
+select cod_insumo from tab_produto_decomposicao_insum group by cod_insumo
+
+
+UPDATE	TAB_MERCADORIA A
+				SET 
+			
+					cod_sit_tributaria_ibs_cbs = B.cod_sit_tributaria_ibs_cbs
+				,	cod_class_tributaria_ibs_cbs = B.cod_class_tributaria_ibs_cbs
+				,	per_aliquota_ibs_uf = B.per_aliquota_ibs_uf
+				,	per_reducao_aliquota_ibs_uf = B.per_reducao_aliquota_ibs_uf
+				,	per_diferimento_ibs_mun = B.per_diferimento_ibs_mun
+				,	per_aliquota_ibs_mun = B.per_aliquota_ibs_mun
+				,	per_reducao_aliquota_ibs_mun = B.per_reducao_aliquota_ibs_mun
+				,	per_aliquota_cbs = B.per_aliquota_cbs
+				,	per_diferimento_cbs = B.per_diferimento_cbs
+				,	per_reducao_aliquota_cbs = B.per_reducao_aliquota_cbs
+				,	per_cred_presumido_ibs_mono  = B.per_cred_presumido_ibs_mono
+				,	per_cred_presumido_cbs_mono = B.per_cred_presumido_cbs_mono
+				,	info_complementar = B.info_complementar
+		FROM ( select 		xx.cod_ncm 
+						,	xx.cod_sit_tributaria_ibs_cbs 
+						,	xx.cod_class_tributaria_ibs_cbs 
+						,	xx.per_aliquota_ibs_uf 
+						,	xx.per_reducao_aliquota_ibs_uf 
+						,	xx.per_diferimento_ibs_mun 
+						,	xx.per_aliquota_ibs_mun 
+						,	xx.per_reducao_aliquota_ibs_mun 
+						,	xx.per_aliquota_cbs 
+						,	xx.per_diferimento_cbs 
+						,	xx.per_reducao_aliquota_cbs 
+						,	xx.per_cred_presumido_ibs_mono 
+						,	xx.per_cred_presumido_cbs_mono  
+						,	xx.info_complementar 		
+				from TAB_MERCADORIA xx
+				where xx.cod_mercadoria = '00007896181700579' -->> codigo correto
+			) b 
+		where a.cod_mercadoria = '00000000000080670' -->>> codigo incorreto
