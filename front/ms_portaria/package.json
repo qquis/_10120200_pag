@@ -1,6 +1,6 @@
 {
   "name": "f-ms-portaria",
-  "version": "2020.12",
+  "version": "2020.13",
   "main": "index.js",
   "license": "MIT",
   "dependencies": {

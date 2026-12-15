@@ -58,8 +58,8 @@ export default class serviceFaturamentoBluesoftImportForcaVendaApi {
                 Binding dos dados da api 
                 Atualizando as tabelas tbfaturamento_bluesoft_fv_cliente, tbfaturamento_bluesoft_fv_item, tbfaturamento_bluesoft_fv*
             */            
-            if (ListPedidos.length > 0)
-            await this.FaturamentoBlueSosft_Fv_AtualizarBaseDados();
+            //if (ListPedidos.length > 0)
+            //await this.FaturamentoBlueSosft_Fv_AtualizarBaseDados();
 
 
 
