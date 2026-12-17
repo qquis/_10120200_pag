@@ -23,19 +23,31 @@ class batch_module_m0021 {
             try {
                 let sistema_batch = yield report_1.default.ConsultarRegistroSisBath(sis_batch_run_seq);
                 modelbase_1.clsTools.pagConsole(`Importação de Produto acionada via BATCH SEQ ${sis_batch_run_seq} | Modulo ${sistema_batch.sistema_batch.module_cd} | Batch cd ${sistema_batch.sistema_batch.sis_batch_cd}`, true, false);
+                let UltimaAlteracao = new Date();
+                UltimaAlteracao.setHours(0, 0, 0, 0);
+                let result = {};
                 switch (sistema_batch.sistema_batch.sis_batch_cd) {
                     case 95100:
-                        yield service_1.default.Importar.start({ numeroDiasUltimaAlteracao: 1 });
+                        /* Processamento de produtos gerais executados de forma manual */
+                        result = yield service_1.default.Importar.start({ sis_batch_cd: sistema_batch.sistema_batch.sis_batch_cd, numeroDiasUltimaAlteracao: 30, ProcessarDadosFiscais: 0, UltimaAlteracao: 0 });
                         break;
                     case 95101:
-                        yield service_1.default.Importar.start({ numeroDiasUltimaAlteracao: 2 });
+                        /* Processamento de produtos gerais executados de automática */
+                        result = yield service_1.default.Importar.start({ sis_batch_cd: sistema_batch.sistema_batch.sis_batch_cd, numeroDiasUltimaAlteracao: 5, ProcessarDadosFiscais: 0, UltimaAlteracao: 0 });
                         break;
                     case 95102:
-                        yield service_1.default.Importar.start({ numeroDiasUltimaAlteracao: 1 });
+                        /* Processamento de produtos pendentes executados de forma automática */
+                        result = yield service_1.default.Importar.start({ sis_batch_cd: sistema_batch.sistema_batch.sis_batch_cd, numeroDiasUltimaAlteracao: 1, ProcessarDadosFiscais: 1, UltimaAlteracao: modelbase_1.clsTools._datemomentDateToStr(UltimaAlteracao, "YYYY-MM-DD HH:mm:ss") });
                         break;
                     default:
-                        yield service_1.default.Importar.start({ numeroDiasUltimaAlteracao: 1 });
+                        result = yield service_1.default.Importar.start({ sis_batch_cd: 95102, numeroDiasUltimaAlteracao: 1, ProcessarDadosFiscais: 1, UltimaAlteracao: modelbase_1.clsTools._datemomentDateToStr(UltimaAlteracao, "YYYY-MM-DD HH:mm:ss") });
                         break;
+                }
+                /* EXECUÇÃO DO PROCESSAMENTO DE PRODUTOS */
+                if (result.NumeroItensProcessados && result.NumeroItensProcessados > 0) {
+                    modelbase_1.clsTools.pagConsole(`Importação de Produto | Executando PROCESSAMENTO para os produtos importados | N. de itens ${result.NumeroItensProcessados} itens...`, true, false);
+                    yield service_1.default.ProcessarImportacoes.start({});
+                    modelbase_1.clsTools.pagConsole(`IMPORTAÇÃO DE PRODUTO BLUESOFT API E PROCESSAMENTO FINALIZADA`, true, false);
                 }
                 return true;
             }
@@ -48,6 +60,8 @@ class batch_module_m0021 {
         return __awaiter(this, void 0, void 0, function* () {
             try {
                 yield service_1.default.Importar.start({ numeroDiasUltimaAlteracao: 5 });
+                /* EXECUÇÃO DO PROCESSAMENTO DE PRODUTOS */
+                yield service_1.default.ProcessarImportacoes.start({});
                 return true;
             }
             catch (e) {

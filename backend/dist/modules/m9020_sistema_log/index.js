@@ -15,11 +15,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const wk_1 = __importDefault(require("./wk"));
 const interfaces_1 = require("./interfaces");
+const report_1 = __importDefault(require("./report"));
 const sistema_log = (0, express_1.Router)();
-const routerReports = (0, express_1.Router)();
 const routerModel = (0, express_1.Router)();
 const routerCmd = (0, express_1.Router)();
-sistema_log.use("/reports", routerReports);
+sistema_log.use("/report", report_1.default);
 sistema_log.use("/cmd", routerCmd);
 sistema_log.use("/model", routerModel);
 /*

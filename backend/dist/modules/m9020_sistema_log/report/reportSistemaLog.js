@@ -87,5 +87,33 @@ class reportSistemaLogList {
             }
         });
     }
+    static LogNucleoProcedimentoUltimaExecucao(sis_nucleo_prc_cd) {
+        return __awaiter(this, void 0, void 0, function* () {
+            let ultimaExecucao = {
+                executadoHoje: false,
+                ultimaExecucao: "1900-01-01 00:00:00"
+            };
+            try {
+                let parametro = {
+                    dtlog_insert_inicial: modelbase_1.clsTools._datemomentDateToStr(new Date(), `YYYY-MM-DD 01:01:01`),
+                    dtlog_insert_final: modelbase_1.clsTools._datemomentDateToStr(new Date(), `YYYY-MM-DD 23:59:59`),
+                    sis_nucleo_prc_cd
+                };
+                let result = yield myBase.myDataBase.pag.DataGet(this.sql(parametro));
+                if (result && Array.isArray(result) && result.length > 0) {
+                    ultimaExecucao = {
+                        executadoHoje: true,
+                        ultimaExecucao: modelbase_1.clsTools._datemomentDateToStr(new Date(result[0].dtlog_insert), `YYYY-MM-DD HH:mm:ss`)
+                    };
+                }
+            }
+            catch (e) {
+                modelbase_1.clsTools.pagConsole(`reportSistemaLog | LogNucleoProcedimentoUltimaExecucao Error: ${e}`);
+            }
+            finally {
+                return ultimaExecucao;
+            }
+        });
+    }
 }
 exports.default = reportSistemaLogList;

@@ -32,6 +32,11 @@ class serviceSistemaLogRegistrar {
             return yield reportSistemaLog_1.default.LogNucleoProcedimentoToday(sis_nucleo_prc_cd);
         });
     }
+    static LogNucleoProcedimentoUltimaExecucao(sis_nucleo_prc_cd) {
+        return __awaiter(this, void 0, void 0, function* () {
+            return yield reportSistemaLog_1.default.LogNucleoProcedimentoUltimaExecucao(sis_nucleo_prc_cd);
+        });
+    }
     static registrarLogResumido(sis_nucleo_prc_cd_1, sis_log_tag_1, sis_log_info_1) {
         return __awaiter(this, arguments, void 0, function* (sis_nucleo_prc_cd, sis_log_tag, sis_log_info, sis_batch_run_seq = 0, proc_log_seq = 0) {
             try {

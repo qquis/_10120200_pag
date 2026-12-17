@@ -27,4 +27,15 @@ reportSistemaLogRouter.get("/list", (req, resp) => __awaiter(void 0, void 0, voi
         resp.status(500).json(result);
     }
 }));
+reportSistemaLogRouter.get("/ultima-execucao", (req, resp) => __awaiter(void 0, void 0, void 0, function* () {
+    let result = { message: "Erro no processamento" };
+    try {
+        result = yield report_1.default.list.LogNucleoProcedimentoUltimaExecucao(Number(req.query.sis_nucleo_prc_cd));
+        resp.status(200).json(result);
+    }
+    catch (e) {
+        modelbase_1.clsTools.pagConsole(`reportSistemaLogRouter | ultima-execucao \n Error: ${e}`);
+        resp.status(500).json(result);
+    }
+}));
 exports.default = reportSistemaLogRouter;

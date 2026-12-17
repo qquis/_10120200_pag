@@ -19,6 +19,10 @@ export default class serviceSistemaLogRegistrar {
         return await reportSistemaLogList.LogNucleoProcedimentoToday(sis_nucleo_prc_cd);
     }
 
+    static async LogNucleoProcedimentoUltimaExecucao(sis_nucleo_prc_cd: number) : Promise<any> { 
+        return await reportSistemaLogList.LogNucleoProcedimentoUltimaExecucao(sis_nucleo_prc_cd);
+    }
+
     static async registrarLogResumido(sis_nucleo_prc_cd: number, sis_log_tag: string, sis_log_info: string, sis_batch_run_seq: number = 0, proc_log_seq: number = 0) : Promise<void> {
         try {
             let modelLog = new sistema_log();
