@@ -162,7 +162,7 @@ router.use('/external/zanthus', externalZanthusRouter);
 router.use('/estoquecusto', m0030_estoquecusto);
 router.use('/informativo', m1000_informe);
 router.use('/forca-venda-meta', m0005_forcaVendaMetaRouter);
-router.use('/forcavenda-roteiro', m0006_forcaVendaRoteiroRouter);
+router.use('/forca-venda-roteiro', m0006_forcaVendaRoteiroRouter);
 router.use('/interface', m0071_interface)
 
 
