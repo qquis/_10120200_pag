@@ -100,4 +100,41 @@ export default class reportSistemaLogList {
         }
     }
 
+        public static async LogNucleoProcedimentoUltimaExecucao(sis_nucleo_prc_cd: number) : Promise<Date> {
+        
+        let ultimaExecucao: any = {
+            executadoHoje: false,
+            ultimaExecucao: "1900-01-01 00:00:00"
+
+        }
+
+        try {
+
+            let parametro = { 
+                dtlog_insert_inicial: clsTools._datemomentDateToStr(new Date(), `YYYY-MM-DD 01:01:01`),
+                dtlog_insert_final: clsTools._datemomentDateToStr(new Date(), `YYYY-MM-DD 23:59:59`),
+                sis_nucleo_prc_cd
+            }
+
+            let result = await myBase.myDataBase.pag.DataGet( this.sql(parametro));
+
+
+            
+            if (result && Array.isArray(result) && result.length > 0) {
+                ultimaExecucao = { 
+                    executadoHoje: true,
+                    ultimaExecucao: clsTools._datemomentDateToStr(new Date(result[0].dtlog_insert), `YYYY-MM-DD HH:mm:ss`)
+                }
+            } 
+
+
+        } catch (e) {
+            clsTools.pagConsole(`reportSistemaLog | LogNucleoProcedimentoUltimaExecucao Error: ${e}`);
+        
+        } finally {
+            
+            return ultimaExecucao
+        }
+    }
+
 }

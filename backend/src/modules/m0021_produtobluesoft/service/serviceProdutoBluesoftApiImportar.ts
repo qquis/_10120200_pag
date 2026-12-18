@@ -3,13 +3,17 @@ import { clsBase, clsTools } from '../../../model/modelbase';
 import modelProdutoBluesoft from '../model/modelProdutoBluesoft';
 import modelfc_figurafiscal_produto from '../../../modules/m0040_fiscal/model/modelfc_figura_produto';
 
-import serviceProdutoBluesoftProcessarImportacoes from './serviceProdutoBluesoftProcessarImportacoes';
+
 import bluesoftapi from "../../Apis/bluesoftApi/api";
+import serviceSistemaLog from '../../m9020_sistema_log/service/service.SistemaLog';
+
+//import serviceProdutoBluesoftProcessarImportacoes from './serviceProdutoBluesoftProcessarImportacoes';
+//import sistemaServiceProcedimento from 'src/modules/m9030_sistema_batch/service/serviceSistemaProcedimento';
 
 
 
 /*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
-    const SISTEMA_NUCLEO_PRC_CD = 0
+    const SISTEMA_NUCLEO_PRC_CD = 210010
     const FLG_DEBUG_CONSOLE_LOG : boolean = true
     const FLG_MODULO : string = "M0021-ProdutoBluesoft | IMPORT PRODUTO BLUESOFT API"
     const FLG_DEBUG_FILE_CONSOLE_LOG : string = `IMPORTACAO_PRODUTO_BLUESOFT`
@@ -24,6 +28,9 @@ export default class serviceProdutoBluesoftApiImportar  {
     public static async start(parametro: any) : Promise<any> {
         
         let result : any = { result: false, message: 'Processo realizado com sucesso' }
+
+
+        
         let listaDeResultsApis: any[] = []
         let listaDeProdutos: modelProdutoBluesoft[] = []
         try { 
@@ -31,10 +38,20 @@ export default class serviceProdutoBluesoftApiImportar  {
 
 
                 //1) LER PARAMETROS RECIBIDOS 
-                let parametroSet = this.ParametrosSets(parametro)
+                let parametroSet = await this.ParametrosSets(parametro)
+                result = { ...result, ...parametroSet }
+                result.NumeroItensProcessados = 0
+
+
+                await this.__log(`Parâmetros recebidos para importação: ${JSON.stringify(parametroSet)}`)
+
+
                 
                 //2) OBTER LISTA DE PRODUTOS A SEREM IMPORTADOS DA API
                 listaDeResultsApis = await this.ObterDadosDaApi(parametroSet)
+
+
+
 
                 
 
@@ -46,11 +63,11 @@ export default class serviceProdutoBluesoftApiImportar  {
                 listaDeProdutos = await this.MontarListaDeProdutos(listaDeResultsApis, parametroSet)
 
 
+
                 //4) PROCESSAR LISTA DE PRODUTOS
                 await this.ProcessarListaDeProdutos(listaDeProdutos, parametroSet)
 
-                
-                return
+                result.NumeroItensProcessados = listaDeProdutos.length
 
 
 
@@ -67,38 +84,85 @@ export default class serviceProdutoBluesoftApiImportar  {
     }
 
 
-    public static ParametrosSets(parametro: any): any {
+    public static async ParametrosSets(parametro: any): Promise<any> {
         const produtoKey = parametro.produtoKey || 0;
 
-        return {
+        let ProcessarDadosFiscais = parametro.ProcessarDadosFiscais || 0
+        if (produtoKey != 0) {
+            ProcessarDadosFiscais = 1
+        }
+
+        let dadosParametros: any = { 
+            sis_batch_cd: parametro.sis_batch_cd || 0,
             produtoKey,
             numeroDiasUltimaAlteracao: parametro.numeroDiasUltimaAlteracao || 0,
-            ProcessarDadosFiscais: produtoKey != 0
-                ? 1
-                : parametro.ProcessarDadosFiscais || 0
-        };
+            ProcessarDadosFiscais: ProcessarDadosFiscais
+        }
+
+        let ProcedimentoExecutadoHoje : any = await serviceSistemaLog.Registrar.LogNucleoProcedimentoUltimaExecucao(SISTEMA_NUCLEO_PRC_CD);
+        if (ProcedimentoExecutadoHoje && ProcedimentoExecutadoHoje.ultimaExecucao) {
+            if (ProcedimentoExecutadoHoje.executadoHoje) {
+                dadosParametros.UltimaAlteracao = ProcedimentoExecutadoHoje.ultimaExecucao || clsTools._datemomentDatStrToDate("1900-01-01 01:01:01", "YYYY-MM-DD HH:mm:ss")
+                dadosParametros.executadoHoje = ProcedimentoExecutadoHoje.executadoHoje || false
+            } else { 
+                dadosParametros.UltimaAlteracao = parametro.UltimaAlteracao || clsTools._datemomentDatStrToDate("1900-01-01 01:01:01", "YYYY-MM-DD HH:mm:ss")
+                dadosParametros.executadoHoje = ProcedimentoExecutadoHoje.executadoHoje || false
+            }
+        }
+
+
+        
+
+        
+
+        return dadosParametros;
     }
 
     private static async ObterDadosDaApi(parametro: any) : Promise<any[]> {
         let myBlueSoftApi: bluesoftapi = new bluesoftapi()
         let RESULT: any[] = []
         try { 
+            
+            
+            /*Buscando produtos de acordo com o codigo informado */
             if (parametro.produtoKey && parametro.produtoKey > 0) {
+                
+                await this.__log(`Obtendo dados do produto com produtoKey ${parametro.produtoKey}`)
+
                 let myBlueSoftApi: bluesoftapi = new bluesoftapi()
                 let item = await myBlueSoftApi.produto.getProduto(parametro.produtoKey)
                 if (item && item.data && item.data.data && item.data.data.length > 0) {
                     RESULT.push(item.data.data[0])
                 }
             }
+
+
+
+            /*Buscando Quando o código não é informado */
             if (!parametro.produtoKey || parametro.produtoKey === 0) {
+                        
+                
+                /* Quando não for informado o código do produto, realiza a gravação de log de processamento de lista  */
+                await serviceSistemaLog.Registrar.registrarLogResumido(SISTEMA_NUCLEO_PRC_CD, `F0021_PROD_API`, `Atualização de Produtos via API`)
+
+
                 let resultListApi : any = {}
-                if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
-                    await this.__log(`Código do Produto não informado, buscando produtos alterados nos últimos ${parametro.numeroDiasUltimaAlteracao} dias`)
-                    resultListApi = await myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao)
-                }
-                else { 
-                    await this.__log(`Código do Produto não informado, buscando todos os produtos (parâmetro de número de dias não definido)`)
-                    resultListApi = await myBlueSoftApi.produto.listall()
+                if (parametro.sis_batch_cd === 95102) {
+                    /*BUscando o produto para atualização diária recorrente por hora */
+                    await this.__log(`Obtendo dados do produto com produtoKey - ATUALIZAÇÃO RECORRENTE BATCH CD 95102 _ DATA INFORMADA ${parametro.UltimaAlteracao}`)
+                    resultListApi = await myBlueSoftApi.produto.listPendenteHoje(parametro.UltimaAlteracao)
+
+                } else {
+                    /*BUscando produtos de outros tipos de batchs */
+                    await this.__log(`Obtendo dados do produto com produtoKey - ATUALIZAÇÃO RECORRENTE OUTROS BATCHS ( BATCH ${parametro.sis_batch_cd} )`)
+                    if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
+                        await this.__log(`Código do Produto não informado, buscando produtos alterados nos últimos ${parametro.numeroDiasUltimaAlteracao} dias`)
+                        resultListApi = await myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao)
+                    }
+                    else { 
+                        await this.__log(`Código do Produto não informado, buscando todos os produtos (parâmetro de número de dias não definido)`)
+                        resultListApi = await myBlueSoftApi.produto.listall()
+                    }
                 }
                 if (resultListApi) {
                     

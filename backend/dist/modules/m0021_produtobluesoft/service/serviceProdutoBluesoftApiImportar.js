@@ -23,8 +23,11 @@ const modelbase_1 = require("../../../model/modelbase");
 const modelProdutoBluesoft_1 = __importDefault(require("../model/modelProdutoBluesoft"));
 const modelfc_figura_produto_1 = __importDefault(require("../../../modules/m0040_fiscal/model/modelfc_figura_produto"));
 const api_1 = __importDefault(require("../../Apis/bluesoftApi/api"));
+const service_SistemaLog_1 = __importDefault(require("../../m9020_sistema_log/service/service.SistemaLog"));
+//import serviceProdutoBluesoftProcessarImportacoes from './serviceProdutoBluesoftProcessarImportacoes';
+//import sistemaServiceProcedimento from 'src/modules/m9030_sistema_batch/service/serviceSistemaProcedimento';
 /*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
-const SISTEMA_NUCLEO_PRC_CD = 0;
+const SISTEMA_NUCLEO_PRC_CD = 210010;
 const FLG_DEBUG_CONSOLE_LOG = true;
 const FLG_MODULO = "M0021-ProdutoBluesoft | IMPORT PRODUTO BLUESOFT API";
 const FLG_DEBUG_FILE_CONSOLE_LOG = `IMPORTACAO_PRODUTO_BLUESOFT`;
@@ -38,7 +41,10 @@ class serviceProdutoBluesoftApiImportar {
             let listaDeProdutos = [];
             try {
                 //1) LER PARAMETROS RECIBIDOS 
-                let parametroSet = this.ParametrosSets(parametro);
+                let parametroSet = yield this.ParametrosSets(parametro);
+                result = Object.assign(Object.assign({}, result), parametroSet);
+                result.NumeroItensProcessados = 0;
+                yield this.__log(`Parâmetros recebidos para importação: ${JSON.stringify(parametroSet)}`);
                 //2) OBTER LISTA DE PRODUTOS A SEREM IMPORTADOS DA API
                 listaDeResultsApis = yield this.ObterDadosDaApi(parametroSet);
                 //3) MONTAR LISTA DE PRODUTOS
@@ -49,7 +55,7 @@ class serviceProdutoBluesoftApiImportar {
                 listaDeProdutos = yield this.MontarListaDeProdutos(listaDeResultsApis, parametroSet);
                 //4) PROCESSAR LISTA DE PRODUTOS
                 yield this.ProcessarListaDeProdutos(listaDeProdutos, parametroSet);
-                return;
+                result.NumeroItensProcessados = listaDeProdutos.length;
             }
             catch (e) {
                 yield modelbase_1.clsTools.PagErrorException('M0021', 'serviceProdutoBluesoftImportar.start', e, false, JSON.stringify(parametro), FLG_DEBUG_FILE_CONSOLE_LOG);
@@ -61,36 +67,67 @@ class serviceProdutoBluesoftApiImportar {
         });
     }
     static ParametrosSets(parametro) {
-        const produtoKey = parametro.produtoKey || 0;
-        return {
-            produtoKey,
-            numeroDiasUltimaAlteracao: parametro.numeroDiasUltimaAlteracao || 0,
-            ProcessarDadosFiscais: produtoKey != 0
-                ? 1
-                : parametro.ProcessarDadosFiscais || 0
-        };
+        return __awaiter(this, void 0, void 0, function* () {
+            const produtoKey = parametro.produtoKey || 0;
+            let ProcessarDadosFiscais = parametro.ProcessarDadosFiscais || 0;
+            if (produtoKey != 0) {
+                ProcessarDadosFiscais = 1;
+            }
+            let dadosParametros = {
+                sis_batch_cd: parametro.sis_batch_cd || 0,
+                produtoKey,
+                numeroDiasUltimaAlteracao: parametro.numeroDiasUltimaAlteracao || 0,
+                ProcessarDadosFiscais: ProcessarDadosFiscais
+            };
+            let ProcedimentoExecutadoHoje = yield service_SistemaLog_1.default.Registrar.LogNucleoProcedimentoUltimaExecucao(SISTEMA_NUCLEO_PRC_CD);
+            if (ProcedimentoExecutadoHoje && ProcedimentoExecutadoHoje.ultimaExecucao) {
+                if (ProcedimentoExecutadoHoje.executadoHoje) {
+                    dadosParametros.UltimaAlteracao = ProcedimentoExecutadoHoje.ultimaExecucao || modelbase_1.clsTools._datemomentDatStrToDate("1900-01-01 01:01:01", "YYYY-MM-DD HH:mm:ss");
+                    dadosParametros.executadoHoje = ProcedimentoExecutadoHoje.executadoHoje || false;
+                }
+                else {
+                    dadosParametros.UltimaAlteracao = parametro.UltimaAlteracao || modelbase_1.clsTools._datemomentDatStrToDate("1900-01-01 01:01:01", "YYYY-MM-DD HH:mm:ss");
+                    dadosParametros.executadoHoje = ProcedimentoExecutadoHoje.executadoHoje || false;
+                }
+            }
+            return dadosParametros;
+        });
     }
     static ObterDadosDaApi(parametro) {
         return __awaiter(this, void 0, void 0, function* () {
             let myBlueSoftApi = new api_1.default();
             let RESULT = [];
             try {
+                /*Buscando produtos de acordo com o codigo informado */
                 if (parametro.produtoKey && parametro.produtoKey > 0) {
+                    yield this.__log(`Obtendo dados do produto com produtoKey ${parametro.produtoKey}`);
                     let myBlueSoftApi = new api_1.default();
                     let item = yield myBlueSoftApi.produto.getProduto(parametro.produtoKey);
                     if (item && item.data && item.data.data && item.data.data.length > 0) {
                         RESULT.push(item.data.data[0]);
                     }
                 }
+                /*Buscando Quando o código não é informado */
                 if (!parametro.produtoKey || parametro.produtoKey === 0) {
+                    /* Quando não for informado o código do produto, realiza a gravação de log de processamento de lista  */
+                    yield service_SistemaLog_1.default.Registrar.registrarLogResumido(SISTEMA_NUCLEO_PRC_CD, `F0021_PROD_API`, `Atualização de Produtos via API`);
                     let resultListApi = {};
-                    if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
-                        yield this.__log(`Código do Produto não informado, buscando produtos alterados nos últimos ${parametro.numeroDiasUltimaAlteracao} dias`);
-                        resultListApi = yield myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao);
+                    if (parametro.sis_batch_cd === 95102) {
+                        /*BUscando o produto para atualização diária recorrente por hora */
+                        yield this.__log(`Obtendo dados do produto com produtoKey - ATUALIZAÇÃO RECORRENTE BATCH CD 95102 _ DATA INFORMADA ${parametro.UltimaAlteracao}`);
+                        resultListApi = yield myBlueSoftApi.produto.listPendenteHoje(parametro.UltimaAlteracao);
                     }
                     else {
-                        yield this.__log(`Código do Produto não informado, buscando todos os produtos (parâmetro de número de dias não definido)`);
-                        resultListApi = yield myBlueSoftApi.produto.listall();
+                        /*BUscando produtos de outros tipos de batchs */
+                        yield this.__log(`Obtendo dados do produto com produtoKey - ATUALIZAÇÃO RECORRENTE OUTROS BATCHS ( BATCH ${parametro.sis_batch_cd} )`);
+                        if (parametro.numeroDiasUltimaAlteracao && parametro.numeroDiasUltimaAlteracao > 0) {
+                            yield this.__log(`Código do Produto não informado, buscando produtos alterados nos últimos ${parametro.numeroDiasUltimaAlteracao} dias`);
+                            resultListApi = yield myBlueSoftApi.produto.listalteracaoDX(parametro.numeroDiasUltimaAlteracao);
+                        }
+                        else {
+                            yield this.__log(`Código do Produto não informado, buscando todos os produtos (parâmetro de número de dias não definido)`);
+                            resultListApi = yield myBlueSoftApi.produto.listall();
+                        }
                     }
                     if (resultListApi) {
                         RESULT.push(...resultListApi);

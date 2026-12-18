@@ -1,6 +1,8 @@
 import {Router } from 'express';
 
 import serviceProdutoBluesoft from './service';
+import batch_module_m0021 from '../batch';
+
 const serviceProdutoBluesoftRouter = Router();
 
 
@@ -61,6 +63,25 @@ serviceProdutoBluesoftRouter.post('/importarprodutoredshift', async (req, res) =
     try {
 
         const result = await serviceProdutoBluesoft.ImportarRedShift.start(req.body);
+        res.status(200).send(result);
+
+    } catch (error) {
+        res.status(500).json({ error: `Internal Server Error ${error}` });
+    }
+})
+
+serviceProdutoBluesoftRouter.post('/batch-teste', async (req, res) => {
+    try {
+
+
+        let sis_batch_run_seq : string = req.body.sis_batch_run_seq || req.query.sis_batch_run_seq || '';
+
+        if (!sis_batch_run_seq) {
+            sis_batch_run_seq = `95102`
+        }
+
+
+        const result = await batch_module_m0021.start(Number(sis_batch_run_seq))
         res.status(200).send(result);
 
     } catch (error) {

@@ -67,10 +67,15 @@ class blueSoftApiProduto {
         });
     }
     listPendenteHoje() {
-        return __awaiter(this, void 0, void 0, function* () {
+        return __awaiter(this, arguments, void 0, function* (data_alteracao = "") {
             try {
-                const dataHoje = new Date();
-                return yield this.list(true, modelbase_1.clsTools._datemomentDateToStr(dataHoje, "DD/MM/YYYY"));
+                let data = new Date();
+                if (data_alteracao.trim() !== "") {
+                    data = modelbase_1.clsTools._datemomentDatStrToDate(data_alteracao, "YYYY-MM-DD HH:mm:ss");
+                }
+                let data_alteracao_formatada = modelbase_1.clsTools._datemomentDateToStr(data, "DD/MM/YYYY HH:mm");
+                console.log(`Data de alteração formatada: ${data_alteracao_formatada}`);
+                return yield this.list(true, data_alteracao_formatada);
             }
             catch (e) {
                 yield modelbase_1.clsTools.PagErrorException(`Modules APIS _ BluesoftAPI`, ` bluesoftApiProduto - listPendenteHoje`, e, false, ``, moduleLog);
@@ -102,6 +107,7 @@ class blueSoftApiProduto {
                         url = `/comercial/produtos?pageSize=${pagSize}&currentPage=${numPag}`;
                     }
                     yield modelbase_1.clsTools.pagConsole(`ser.Prd.blue.imp _ list | Buscando produtos ${UltimaAlteracao ? `a partir de ${data_alteracao}` : '(sem filtro de última alteracao) url ' + url} `, false, false, moduleLog);
+                    console.log(url);
                     result = yield bluesoftApiUrl_1.default.api_get(url);
                     if (result.data && result.data.data.length > 0) {
                         try {

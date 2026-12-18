@@ -55,14 +55,28 @@ export default class blueSoftApiProduto {
         }
     }
 
-    async listPendenteHoje() : Promise<any> {
+    async listPendenteHoje(data_alteracao: string = "") : Promise<any> {
         try { 
-            const dataHoje = new Date();
-            return await this.list(true, clsTools._datemomentDateToStr(dataHoje, "DD/MM/YYYY"))
+
+            let data : Date = new Date();
+            if (data_alteracao.trim() !== "") {
+                data = clsTools._datemomentDatStrToDate(data_alteracao, "YYYY-MM-DD HH:mm:ss")
+            }
+
+            
+
+            let data_alteracao_formatada = clsTools._datemomentDateToStr(data, "DD/MM/YYYY HH:mm")
+
+            console.log(`Data de alteração formatada: ${data_alteracao_formatada}`)
+
+            return await this.list(true, data_alteracao_formatada)
+
         } catch (e) {
             await clsTools.PagErrorException(`Modules APIS _ BluesoftAPI`, ` bluesoftApiProduto - listPendenteHoje`, e, false, ``, moduleLog)
         }
     }
+
+    
 
 
     private async list(UltimaAlteracao : boolean = false, data_alteracao : string = "") : Promise<any> {
@@ -100,6 +114,7 @@ export default class blueSoftApiProduto {
                 }
                 
                 await clsTools.pagConsole(`ser.Prd.blue.imp _ list | Buscando produtos ${UltimaAlteracao ? `a partir de ${data_alteracao}` : '(sem filtro de última alteracao) url ' + url} `,false, false, moduleLog)       
+                console.log(url)
 
                 result = await bluesoftApi.api_get(url)
 

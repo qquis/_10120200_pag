@@ -1,14 +1,14 @@
 import { Request, Response, Router, request, response } from "express";
 import wk from './wk'
 import { isistemaLog_Constructor, isistemaLog} from "./interfaces";
+import reportSistemaLogRouter from "./report"
 
 const sistema_log = Router() 
 
-const routerReports = Router() 
 const routerModel = Router()
 const routerCmd = Router() 
 
-sistema_log.use("/reports", routerReports)
+sistema_log.use("/report", reportSistemaLogRouter)
 sistema_log.use("/cmd", routerCmd)
 sistema_log.use("/model", routerModel)
 
