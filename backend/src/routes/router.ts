@@ -41,6 +41,7 @@ import m0030_estoquecusto from "../modules/m0030_EstoqueCusto";
 import m1000_informe from "../modules/m1000_informe";
 import m0005_forcaVendaMetaRouter from "../modules/m0005_forcavenda_meta";
 import m0071_interface from "../modules/m0071_interface";
+import m0006_forcaVendaRoteiroRouter from "../modules/m0006_forcavenda_roteiro";
 
 // BASE EXTERNA /
 import externalZanthusRouter from "../modules.external/zanthus/index";
@@ -161,6 +162,7 @@ router.use('/external/zanthus', externalZanthusRouter);
 router.use('/estoquecusto', m0030_estoquecusto);
 router.use('/informativo', m1000_informe);
 router.use('/forca-venda-meta', m0005_forcaVendaMetaRouter);
+router.use('/forcavenda-roteiro', m0006_forcaVendaRoteiroRouter);
 router.use('/interface', m0071_interface)
 
 

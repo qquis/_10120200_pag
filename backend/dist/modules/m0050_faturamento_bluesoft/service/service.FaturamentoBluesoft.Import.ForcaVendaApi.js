@@ -25,15 +25,19 @@ const tbfaturamento_bluesoft_fv_1 = __importDefault(require("../tbs/tbfaturament
 const tbfaturamento_bluesoft_fv_cliente_1 = __importDefault(require("../tbs/tbfaturamento_bluesoft_fv_cliente"));
 const tbfaturamento_bluesoft_fv_nf_1 = __importDefault(require("../tbs/tbfaturamento_bluesoft_fv_nf"));
 const tbfaturamento_bluesoft_fv_item_1 = __importDefault(require("../tbs/tbfaturamento_bluesoft_fv_item"));
-const myBase = new modelbase_1.clsBase();
-const SIS_NUCLEO_PRC_CD = 10050011;
+/*  VARIAVEIS DEFAULT --------------------------------------------------------------------------*/
+const SISTEMA_NUCLEO_PRC_CD = 10050011;
+const FLG_DEBUG_CONSOLE_LOG = true;
+const FLG_MODULO = "M0050-FaturamentoBluesoft | IMPORT FV BLUESOFT API";
+const FLG_DEBUG_FILE_CONSOLE_LOG = ``;
+/*  ------------------------------------------------------------------------------------------- */
 class serviceFaturamentoBluesoftImportForcaVendaApi {
     static start() {
         return __awaiter(this, arguments, void 0, function* (parametro = {}) {
             let messageLogNucleoProcedimento = `FaturamentoBluesoft - Importação API FV ${modelbase_1.clsTools._datemomentDateToStr(new Date(), "YYYY-MM-DD HH:mm:ss")}`;
             try {
                 let ListPedidos = [];
-                /*Obtendo os dados da API conforme o tipo de processamento*/
+                yield this.__log(`Iniciando importação API FV - Tipo período: ${parametro.tipo_periodo}`);
                 switch (parametro.tipo_periodo) {
                     case "EMISSAO":
                         ListPedidos = yield this.faturamentoBlueSoft_Fv_GetApi(parametro);
@@ -45,8 +49,9 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                         ListPedidos = yield this.faturamentoBlueSoft_Fv_ReprocessamentoPendentes(parametro);
                         break;
                 }
+                yield this.__log(`Total de pedidos obtidos da API: ${ListPedidos.length}`);
                 if (ListPedidos.length == 0) {
-                    yield modelbase_1.clsTools.pagConsole(`Nenhum pedido encontrado para o período informado. Finalizando importação.`, false, false);
+                    yield this.__log(`Nenhum pedido encontrado para o período informado. Finalizando importação.`);
                 }
                 /*  Processamento dos pedidos
                     Binding dos dados da api
@@ -58,16 +63,16 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                     Binding dos dados da api
                     Atualizando as tabelas tbfaturamento_bluesoft_fv_cliente, tbfaturamento_bluesoft_fv_item, tbfaturamento_bluesoft_fv*
                 */
-                if (ListPedidos.length > 0)
-                    yield this.FaturamentoBlueSosft_Fv_AtualizarBaseDados();
+                //if (ListPedidos.length > 0)
+                //await this.FaturamentoBlueSosft_Fv_AtualizarBaseDados();
             }
             catch (e) {
-                yield modelbase_1.clsTools.PagErrorException("serviceFaturamentoBluesoftImportForcaVendaApi", "start", e);
+                yield this.__error(`Erro durante o processamento da importação API FV`, e);
                 messageLogNucleoProcedimento += " - Erro durante o processamento. Verificar logs para mais detalhes.";
             }
             finally {
                 yield service_SistemaLog_1.default.Registrar.submit({
-                    sis_nucleo_prc_cd: SIS_NUCLEO_PRC_CD,
+                    sis_nucleo_prc_cd: SISTEMA_NUCLEO_PRC_CD,
                     sis_log_tag: "FAT_BLUE_IMP_API",
                     sis_log_info: messageLogNucleoProcedimento,
                     sis_batch_run_seq: 0,
@@ -99,11 +104,18 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                         url = `forca-de-vendas/pedidos?dataUltimaAlteracao=${modelbase_1.clsTools._datemomentDateToStr(dataInicial, "DD/MM/YYYY")} 00:01`;
                         url += `&currentPage=${pagei}`;
                     }
+                    url += `&pageSize=100`;
                     console.log(`Importação API FV - Lendo página ${pagei} - url: ${url}`);
-                    let result = yield myBase.blueSoftApi.api_get(url);
-                    ListPedidos = (_a = result === null || result === void 0 ? void 0 : result.data) === null || _a === void 0 ? void 0 : _a.data;
-                    if (ListPedidos.length == 0) {
-                        modelbase_1.clsTools.pagConsole(`Nenhum pedido encontrado na página ${pagei}. Finalizando importação.`, false, false);
+                    let result = yield this.__GetApi(url);
+                    let listItemApi = (_a = result === null || result === void 0 ? void 0 : result.data) === null || _a === void 0 ? void 0 : _a.data;
+                    yield this.__log(`Página ${pagei} lida com ${(listItemApi === null || listItemApi === void 0 ? void 0 : listItemApi.length) || 0} pedidos. Gravando no Array...`);
+                    if (listItemApi && listItemApi.length > 0) {
+                        for (let item of listItemApi) {
+                            ListPedidos.push(item);
+                        }
+                    }
+                    else {
+                        yield this.__log(`Nenhum pedido encontrado na página ${pagei}. URL: ${url} - Processo de leitura da API finalizado!`);
                         break;
                     }
                 }
@@ -168,7 +180,7 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                                     
 
                                 `;
-                let ListPedidos = yield myBase.myDataBase.pag.DataGet(sqlSelectPendentes);
+                let ListPedidos = yield this.__dataGet(sqlSelectPendentes);
                 let sql = ``;
                 let icount = ListPedidos.length;
                 let icountMax = 100;
@@ -184,7 +196,7 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                     delete from tbfaturamento_bluesoft_fv_nf where numeropedido_fv = ${itemReprocessar.numeropedido_fv};
                 `;
                         if (i >= icountMax) {
-                            yield myBase.myDataBase.pag.Execute(sql);
+                            yield this.__dataExecute(sql);
                             i = 0;
                             sql = ``;
                         }
@@ -200,7 +212,7 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                 }
                 if (sql) {
                     console.log(`Executando SQL de limpeza dos pedidos pendentes na tabela de integração com a API FV`);
-                    yield myBase.myDataBase.pag.Execute(sql);
+                    yield this.__dataExecute(sql);
                 }
                 try {
                     for (var _k = true, _l = __asyncValues(ListPedidos), _m; _m = yield _l.next(), _d = _m.done, !_d; _k = true) {
@@ -209,7 +221,7 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                         const itemReprocessar = _f;
                         let url = `forca-de-vendas/pedidos/${itemReprocessar.numeropedido_fv}`;
                         console.log(`Processando ${i}/${icount} - Numero do pedido a processar ${itemReprocessar.numeropedido_fv} | url ${url}`);
-                        let pedidoForcaVenda = yield myBase.blueSoftApi.api_get(url);
+                        let pedidoForcaVenda = yield this.__GetApi(url);
                         console.log(pedidoForcaVenda.data);
                         console.log(`Processando o pedido ${itemReprocessar.numeropedido_fv}`);
                         sql += yield this.faturamentoBlueSoft_Fv_ProcessarPedido(pedidoForcaVenda.data);
@@ -224,7 +236,7 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                     finally { if (e_2) throw e_2.error; }
                 }
                 yield modelbase_1.clsTools.pagConsole(sql, false, true, "TESTE_SQL");
-                yield myBase.myDataBase.pag.Execute(sql);
+                yield this.__dataExecute(sql);
                 console.log(`Processamento dos pedidos da API FV - FINALIZADO`);
             }
             catch (e) {
@@ -243,6 +255,8 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                 let i = 0;
                 let imax = 100;
                 let sql = ``;
+                let ibloq = 0;
+                let ibloqTotal = ListPedidos.length > 0 ? Math.ceil(ListPedidos.length / imax) : 0;
                 try {
                     /* LENDO OS PEDIDOS DA PAGE ----------------------------------------------------------------------------------------- */
                     /* ------------------------------------------------------------------------------------------------------------------ */
@@ -252,12 +266,14 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                         _a = false;
                         const pedidoForcaVenda = _d;
                         sql += yield this.faturamentoBlueSoft_Fv_ProcessarPedido(pedidoForcaVenda);
-                        i++;
                         if (i >= imax) {
-                            yield myBase.myDataBase.pag.Execute(sql);
+                            yield this.__dataExecute(sql);
+                            yield this.__log(`Executando Bloco ${ibloq} de ${ibloqTotal} processado.`);
+                            ibloq++;
                             i = 0;
                             sql = ``;
                         }
+                        i++;
                     }
                 }
                 catch (e_3_1) { e_3 = { error: e_3_1 }; }
@@ -268,14 +284,15 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                     finally { if (e_3) throw e_3.error; }
                 }
                 if (sql) {
-                    yield myBase.myDataBase.pag.Execute(sql);
+                    yield this.__log(`Executando Bloco final`);
+                    yield this.__dataExecute(sql);
                 }
                 /* ------------------------------------------------------------------------------------------------------------------ */
                 /* ------------------------------------------------------------------------------------------------------------------ */
-                console.log(`Processamento dos pedidos da API FV - FINALIZADO`);
+                yield this.__log(`Processamento dos pedidos da API FV - FINALIZADO`);
             }
             catch (e) {
-                modelbase_1.clsTools.PagErrorException("serviceFaturamentoBluesoftImport", "fromApi", e);
+                yield this.__error(`faturamentoBlueSoft_Fv_ProcessarListFromApi`, e);
             }
         });
     }
@@ -347,7 +364,7 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
                 }
             }
             catch (e) {
-                yield modelbase_1.clsTools.PagErrorException("serviceFaturamentoBluesoftImport", "faturamentoBlueSoft_Fv_ProcessarPedido", e);
+                yield this.__error(`faturamentoBlueSoft_Fv_ProcessarPedido`, e);
             }
             finally {
                 return sql;
@@ -358,17 +375,17 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
         return __awaiter(this, arguments, void 0, function* (parametro = {}) {
             try {
                 modelbase_1.clsTools.pagConsole("Processamento do faturamento bluesoft dos dados IMPORTADOS DA API FORÇA DE VENDA - INSERINDO NOVOS REGISTROS", false, false);
-                yield myBase.myDataBase.pag.Execute(this.script_processar_faturamento_bluesoft_insert(parametro));
+                yield this.__dataExecute(this.script_processar_faturamento_bluesoft_insert(parametro));
                 modelbase_1.clsTools.pagConsole("Processamento do faturamento bluesoft dos dados IMPORTADOS DA API FORÇA DE VENDA - ATUALIZANDO REGISTROS EXISTENTES", false, false);
-                yield myBase.myDataBase.pag.Execute(this.script_processar_faturamento_bluesoft_update(parametro));
+                yield this.__dataExecute(this.script_processar_faturamento_bluesoft_update(parametro));
                 modelbase_1.clsTools.pagConsole("Processamento do faturamento bluesoft dos dados IMPORTADOS DA API FORÇA DE VENDA - INSERINDO ITENS", false, false);
-                yield myBase.myDataBase.pag.Execute(this.script_processar_faturamento_bluesoft_item_insert(parametro));
+                yield this.__dataExecute(this.script_processar_faturamento_bluesoft_item_insert(parametro));
                 modelbase_1.clsTools.pagConsole("Processamento do faturamento bluesoft dos dados IMPORTADOS DA API FORÇA DE VENDA - ATUALIZANDO ITENS", false, false);
-                yield myBase.myDataBase.pag.Execute(this.script_processar_faturamento_bluesoft_item_update(parametro));
+                yield this.__dataExecute(this.script_processar_faturamento_bluesoft_item_update(parametro));
                 modelbase_1.clsTools.pagConsole("Processamento do faturamento bluesoft dados PROCESSADOS COM SUCESSO", false, false);
             }
             catch (e) {
-                modelbase_1.clsTools.PagErrorException("serviceFaturamentoBluesoftImport", "FaturamentoBlueSosft_Processar", e);
+                yield this.__error(`FaturamentoBlueSosft_Fv_AtualizarBaseDados`, e);
             }
         });
     }
@@ -678,6 +695,52 @@ class serviceFaturamentoBluesoftImportForcaVendaApi {
             sql += ` and B.numeropedido_fv = ${parametro.numeropedido_fv} `;
         }
         return sql;
+    }
+    static __dataExecute(sql) {
+        return __awaiter(this, void 0, void 0, function* () {
+            try {
+                const myBase = new modelbase_1.clsBase();
+                yield myBase.myDataBase.pag.Execute(sql);
+            }
+            catch (error) {
+                yield this.__error(`Erro ao executar SQL: ${sql}`, error);
+            }
+        });
+    }
+    static __dataGet(sql) {
+        return __awaiter(this, void 0, void 0, function* () {
+            try {
+                const myBase = new modelbase_1.clsBase();
+                return yield myBase.myDataBase.pag.DataGet(sql);
+            }
+            catch (error) {
+                yield this.__error(`Erro ao executar SQL: ${sql}`, error);
+                return null;
+            }
+        });
+    }
+    static __GetApi(url) {
+        return __awaiter(this, void 0, void 0, function* () {
+            const myBase = new modelbase_1.clsBase();
+            try {
+                const response = yield myBase.blueSoftApi.api_get(url);
+                return response;
+            }
+            catch (error) {
+                yield this.__error(`Erro ao chamar API: ${url}`, error);
+                return null;
+            }
+        });
+    }
+    static __log(message) {
+        return __awaiter(this, void 0, void 0, function* () {
+            yield modelbase_1.clsTools.pagConsole(`[${FLG_MODULO}] ${message}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG, FLG_MODULO);
+        });
+    }
+    static __error(message, error) {
+        return __awaiter(this, void 0, void 0, function* () {
+            yield modelbase_1.clsTools.PagErrorException(FLG_MODULO, message, error, false, "", FLG_DEBUG_FILE_CONSOLE_LOG);
+        });
     }
 }
 exports.default = serviceFaturamentoBluesoftImportForcaVendaApi;

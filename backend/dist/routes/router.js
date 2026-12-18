@@ -46,6 +46,7 @@ const m0030_EstoqueCusto_1 = __importDefault(require("../modules/m0030_EstoqueCu
 const m1000_informe_1 = __importDefault(require("../modules/m1000_informe"));
 const m0005_forcavenda_meta_1 = __importDefault(require("../modules/m0005_forcavenda_meta"));
 const m0071_interface_1 = __importDefault(require("../modules/m0071_interface"));
+const m0006_forcavenda_roteiro_1 = __importDefault(require("../modules/m0006_forcavenda_roteiro"));
 // BASE EXTERNA /
 const index_1 = __importDefault(require("../modules.external/zanthus/index"));
 const router = (0, express_1.Router)();
@@ -135,5 +136,6 @@ router.use('/external/zanthus', index_1.default);
 router.use('/estoquecusto', m0030_EstoqueCusto_1.default);
 router.use('/informativo', m1000_informe_1.default);
 router.use('/forca-venda-meta', m0005_forcavenda_meta_1.default);
+router.use('/forcavenda-roteiro', m0006_forcavenda_roteiro_1.default);
 router.use('/interface', m0071_interface_1.default);
 exports.default = router;
