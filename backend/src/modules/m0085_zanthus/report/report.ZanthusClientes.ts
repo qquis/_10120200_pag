@@ -36,7 +36,10 @@ export default class reportZanthusClientes {
             ,       e.endereco_municipio       		as des_cidade
             ,       e.endereco_cep             		as num_cep
             ,       e.endereco_uf              		as des_sigla 
-            ,       p.inscricaoestadual        		as num_insc_est
+            ,       case when TRIM(UPPER(p.inscricaoestadual)) = 'ISENTA'
+                         THEN 'ISENTO'
+                         ELSE p.inscricaoestadual
+                         end                        as num_insc_est
 
             ,       9                          		as flg_tipo_cobranca
             ,       0                          		as des_tratamento	
