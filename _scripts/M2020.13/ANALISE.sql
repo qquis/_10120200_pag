@@ -1,0 +1,1 @@
+select * from tbforca_venda_roteiro_item limit 10

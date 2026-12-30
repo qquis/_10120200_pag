@@ -82,7 +82,11 @@ class zanthusSQL {
 
 class redshift {
     public async DataGet (query_string: string) : Promise<QueryResultRow> {
-        return await redshift_pool.DataGet(query_string)
+        try { 
+            return await redshift_pool.DataGet(query_string)
+        } catch (e) {
+            throw e;
+        }
     }
 }
 

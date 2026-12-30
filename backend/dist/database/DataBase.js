@@ -103,7 +103,12 @@ class zanthusSQL {
 class redshift {
     DataGet(query_string) {
         return __awaiter(this, void 0, void 0, function* () {
-            return yield redshift_1.default.DataGet(query_string);
+            try {
+                return yield redshift_1.default.DataGet(query_string);
+            }
+            catch (e) {
+                throw e;
+            }
         });
     }
 }

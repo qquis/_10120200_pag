@@ -31,7 +31,7 @@ UNION ALL
 SELECT
     ROW_NUMBER() OVER(ORDER BY P.pr_cdproduto) + 1 as seqlinha,
     RPAD('V', 1, ' ')
-    || RPAD('62000278000701', 18, ' ')
+    || RPAD('33122466000119', 18, ' ')
     || RPAD('C.JOHSON', 30, ' ')
     || RPAD(COALESCE(P.pr_cdproduto::TEXT, ''), 14, ' ')
     || RPAD('0', 1, ' ')

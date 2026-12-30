@@ -27,7 +27,7 @@ import batch_module_m0005 from '../../m0005_forcavenda_meta/batch'
 
 import batch_module_m0070 from '../../m0070_faturamento/batch'
 import batch_module_m1000 from '../../m1000_informe/batch'
-import { Console } from "console";
+import batch_module_m0006 from '../../m0006_forcavenda_roteiro/batch'
 
 
 
@@ -111,6 +111,15 @@ export default class ServiceSistemaBatchInicializacaoDiaria {
             await clsTools.pagConsole(`${FLG_MODULO} | FORÇA DE VENDA - Finalizada | Status    ${statusExecucao}`,FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
             messageWhats.push(`✅ FORÇA DE VENDA - Finalizada | Status    ${statusExecucao}`)
             await clsTools._wait(1000);
+
+
+            /*FORÇA DE VENDA ROTEIRO*/
+            await clsTools.pagConsole(`${FLG_MODULO} | FORÇA DE VENDA ROTEIRO - Inicializada`,FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+            statusExecucao = await batch_module_m0006.AtualizacaoDiaria();
+            await clsTools.pagConsole(`${FLG_MODULO} | FORÇA DE VENDA ROTEIRO - Finalizada | Status    ${statusExecucao}`,FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG)
+            messageWhats.push(`✅ FORÇA DE VENDA ROTEIRO - Finalizada | Status    ${statusExecucao}`)
+            await clsTools._wait(1000);
+            /*
 
 
 

@@ -128,7 +128,7 @@ export default function TabelaProdutoPadrao() {
                 return /[;"\r\n]/.test(texto) ? `"${texto.replace(/"/g, '""')}"` : texto;
             };
             const linhas = [
-                ['Cód. (Blue)', 'Descrição', , 'Cd Barra Unit Principal', 'Preço Embalagem',
+                ['Cód. (Blue)', 'Descrição', 'Cd Barra Unit Principal', 'Preço Embalagem',
                     'Preço Unitário', '7 Dias', '14 Dias', '21 Dias', '28 Dias', 'Pis/Cst',
                     'Pis/Aliq', 'Cofins/Cst', 'Cofins/Aliq', 'ICMS Descrição'],
                 ...produtos.map(produto => [

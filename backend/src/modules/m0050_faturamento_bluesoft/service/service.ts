@@ -9,7 +9,6 @@ import serviceFaturamentoBluesoft_NotificacoesPendenciaWhats from "./service.Fat
 import serviceSistemaLog from "../../m9020_sistema_log/service/service.SistemaLog";
 
 
-
 const SIS_NUCLEO_PRC_CD = 10050001
 
 
@@ -39,6 +38,7 @@ export default class serviceFaturamentoBluesoft {
                 }
                 if(!await serviceSistemaLog.Registrar.LogNucleoProcedimentoToday(10050011)) {
                     await this.ImportFromRedShift.fromRedShift(parametroImportacaoRedShift)
+
                 }
                 /*______________________________________________________________________________________________*/
 
