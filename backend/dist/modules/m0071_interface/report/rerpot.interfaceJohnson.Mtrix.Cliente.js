@@ -51,15 +51,17 @@ SELECT
     || LPAD(COALESCE(a.cpf_cnpj, '57895328000130'), 18)
     || LPAD(LEFT(COALESCE(c.endereco_bairro, ''), 10), 10)
     || LPAD('', 10)
-    || LPAD('1000', 10)
+    || LPAD(case when coalesce(g.johnson_cliente_top,0) = 0 then  '1000' else '2000' end, 10)
     || LPAD('', 6) as linha 
 
 
 				FROM			tbparticipante				a
+                    LEFT JOIN   tbparticipante_bluesoft     b   on b.cdparticipante = a.cdparticipante
+                    LEFT JOIN   tbgrupoeconomico            g   on g.cdgrupoeconomico = b.cdgrupoeconomico
 					LEFT JOIN   tbpessoabluesoft			pa  on pa.cdpessoabluesoft = a.cdpessoabluesoft
 					LEFT JOIN	tbpessoabluesoft			pe  on pe.cdpessoabluesoft = pa.cdpessoabluesoft_vendedor
 					LEFT JOIN 	tbparticipante				e	ON e.cdpessoabluesoft = pe.cdpessoabluesoft
-					left join   tbparticipante_endereco		c	on c.cdparticipante = a.cdparticipante 
+					left join   tbparticipante_endereco		c	on c.cdparticipante = a.cdparticipante and c.endereco_tipo_cd = 1
 					
 
 					WHERE			1 = 1 

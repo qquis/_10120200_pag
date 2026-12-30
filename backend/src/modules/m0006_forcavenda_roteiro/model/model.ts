@@ -1,16 +1,22 @@
 
+import modelForcaVendaRoteiro_BaseRedShift from "./model.forcavendaRoteiro.BaseRedShift"
+export default class modelForcaVendaRoteiro{
 
-import tbforca_venda_roteiro from "../tbs/tbforca_venda_roteiro"
-import forcavendaRoteiroScripts from "../scripts/script"
+    baseRedShift: modelForcaVendaRoteiro_BaseRedShift
+    constructor(parametros: any) { 
+ 
 
-export default class modelForcaVendaRoteiro {
+        
+        this.baseRedShift = new modelForcaVendaRoteiro_BaseRedShift(parametros)
+    }
 
+    Clear() { 
+        this.baseRedShift.Clear();
+    }
 
 
     
 
+
+
 }
-
-
-
-

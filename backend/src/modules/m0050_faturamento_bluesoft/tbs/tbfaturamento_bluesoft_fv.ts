@@ -9,6 +9,7 @@ export default class tbforca_venda_pedido extends clsBase {
         fv_prazopgto_cd: number
         pedido_tipo_cd: number
         descontoFinanceiro: number
+        numeropedidoexterno: string
 
         constructor() {
             super()
@@ -22,6 +23,7 @@ export default class tbforca_venda_pedido extends clsBase {
             this.fv_prazopgto_cd = 0
             this.pedido_tipo_cd = 0
             this.descontoFinanceiro = 0
+            this.numeropedidoexterno = ''
         }
         async binding(item: any): Promise<void> {
                 if (item) {
@@ -34,6 +36,7 @@ export default class tbforca_venda_pedido extends clsBase {
                 this.fv_prazopgto_cd = item?.fv_prazopgto_cd
                 this.pedido_tipo_cd = item?.pedido_tipo_cd
                 this.descontoFinanceiro = item?.descontoFinanceiro
+
             }
         }
         async bindingFromRedShift(item: any): Promise<void> {
@@ -54,6 +57,7 @@ export default class tbforca_venda_pedido extends clsBase {
                 this.fv_prazopgto_cd = item?.prazoPagamentoFvKey
                 this.pedido_tipo_cd = item?.tipoPedidoVendaKey
                 this.descontoFinanceiro = item?.descontoFinanceiro
+                this.numeropedidoexterno = item?.numeroPedidoExterno || ''                
             }
         }
         async scriptSqlInsert() : Promise<string> {
@@ -70,6 +74,7 @@ export default class tbforca_venda_pedido extends clsBase {
                     ,   fv_prazopgto_cd
                     ,   pedido_tipo_cd
                     ,   descontoFinanceiro
+                    ,   numeropedidoexterno
                 
                     ) SELECT 
                         ${this.numeropedido_fv}
@@ -81,6 +86,7 @@ export default class tbforca_venda_pedido extends clsBase {
                     ,   ${this.fv_prazopgto_cd}
                     ,   ${this.pedido_tipo_cd}
                     ,   ${this.descontoFinanceiro}
+                    ,   '${this.numeropedidoexterno}'
                         WHERE NOT EXISTS (SELECT 1 
                                     FROM tbfaturamento_bluesoft_fv 
                                     WHERE numeropedido_fv = ${this.numeropedido_fv}
@@ -96,6 +102,7 @@ export default class tbforca_venda_pedido extends clsBase {
                     ,   fv_prazopgto_cd = case when ${this.fv_prazopgto_cd} > 0 then ${this.fv_prazopgto_cd} else fv_prazopgto_cd end
                     ,   pedido_tipo_cd = ${this.pedido_tipo_cd}
                     ,   descontoFinanceiro = ${this.descontoFinanceiro}
+                    ,   numeropedidoexterno = '${this.numeropedidoexterno}'
                     ,   dtlog_update  = current_timestamp
                     WHERE numeropedido_fv = ${this.numeropedido_fv};
                     

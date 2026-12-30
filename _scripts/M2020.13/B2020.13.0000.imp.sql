@@ -3,6 +3,15 @@
 do $$
 begin 
 
+if ( SELECT count(*)
+     FROM information_schema.columns
+     WHERE table_schema = 'public'
+       AND table_name = 'tbfaturamento_bluesoft_fv'
+       AND column_name = 'numeropedidoexterno'
+     ) = 0 then
+    alter table tbfaturamento_bluesoft_fv add column numeropedidoexterno varchar(20);
+end if;
+
 
 
 end$$

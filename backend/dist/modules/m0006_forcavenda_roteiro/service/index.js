@@ -16,7 +16,7 @@ const express_1 = require("express");
 const modelbase_1 = require("../../../model/modelbase");
 const service_1 = __importDefault(require("./service"));
 const serviceForcaVendaRoteiroRouter = (0, express_1.Router)();
-serviceForcaVendaRoteiroRouter.post("/roteiroRedShiftImport", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+serviceForcaVendaRoteiroRouter.post("/integrar-baseredshift", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     let result = modelbase_1.clsTools.responseDefault.get(200, "Dados atualizados com sucesso", {});
     try {
         let ProcessamentoRealizado = yield service_1.default.roteiroRedShiftImport.start(req.query);

@@ -33,6 +33,7 @@ const batch_8 = __importDefault(require("../../m0050_faturamento_bluesoft/batch"
 const batch_9 = __importDefault(require("../../m0005_forcavenda_meta/batch"));
 const batch_10 = __importDefault(require("../../m0070_faturamento/batch"));
 const batch_11 = __importDefault(require("../../m1000_informe/batch"));
+const batch_12 = __importDefault(require("../../m0006_forcavenda_roteiro/batch"));
 class ServiceSistemaBatchInicializacaoDiaria {
     static start() {
         return __awaiter(this, arguments, void 0, function* (parametros = {}) {
@@ -91,6 +92,17 @@ class ServiceSistemaBatchInicializacaoDiaria {
                 yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | FORÇA DE VENDA - Finalizada | Status    ${statusExecucao}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
                 messageWhats.push(`✅ FORÇA DE VENDA - Finalizada | Status    ${statusExecucao}`);
                 yield modelbase_1.clsTools._wait(1000);
+                /*FORÇA DE VENDA ROTEIRO*/
+                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | FORÇA DE VENDA ROTEIRO - Inicializada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+                statusExecucao = yield batch_12.default.AtualizacaoDiaria();
+                yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | FORÇA DE VENDA ROTEIRO - Finalizada | Status    ${statusExecucao}`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
+                messageWhats.push(`✅ FORÇA DE VENDA ROTEIRO - Finalizada | Status    ${statusExecucao}`);
+                yield modelbase_1.clsTools._wait(1000);
+                /*
+    
+    
+    
+    
                 /*FORÇA DE VENDA META*/
                 yield modelbase_1.clsTools.pagConsole(`${FLG_MODULO} | FORÇA DE VENDA META - Inicializada`, FLG_DEBUG_CONSOLE_LOG, false, FLG_DEBUG_FILE_CONSOLE_LOG);
                 statusExecucao = yield batch_9.default.AtualizacaoDiaria();

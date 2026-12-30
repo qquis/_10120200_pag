@@ -1,13 +1,10 @@
-
-
-
-export default class forcavendaRoteiro_Script_RedShift_Roteiros { 
-
-    static VERSION () : string { 
-        return ""
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+class forcavendaRoteiro_RedShift_sqlScript_Select_Roteiros {
+    static VERSION() {
+        return "";
     }
-    
-    static redshift_SELECT(parametros : any) : string {
+    static get(parametros) {
         let sql = `          select     cast(0 as int)                                as roteiro_seq 
                                     ,   roteiro_entrega_key                           as roteiro_cd 
                                     ,   coalesce(veiculo_entrega_key,0)               as veiculo_bluesoft_cd 
@@ -28,8 +25,8 @@ export default class forcavendaRoteiro_Script_RedShift_Roteiros {
                               and       data_criacao >= '${parametros.data_criacao_ini}' 
                               and       data_criacao <= '${parametros.data_criacao_fim}'
 
-                    `
+                    `;
         return sql;
     }
-
 }
+exports.default = forcavendaRoteiro_RedShift_sqlScript_Select_Roteiros;

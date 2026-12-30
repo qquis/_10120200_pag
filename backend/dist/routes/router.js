@@ -136,6 +136,6 @@ router.use('/external/zanthus', index_1.default);
 router.use('/estoquecusto', m0030_EstoqueCusto_1.default);
 router.use('/informativo', m1000_informe_1.default);
 router.use('/forca-venda-meta', m0005_forcavenda_meta_1.default);
-router.use('/forcavenda-roteiro', m0006_forcavenda_roteiro_1.default);
+router.use('/forca-venda-roteiro', m0006_forcavenda_roteiro_1.default);
 router.use('/interface', m0071_interface_1.default);
 exports.default = router;

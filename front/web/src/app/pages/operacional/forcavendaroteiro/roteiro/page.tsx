@@ -5,6 +5,7 @@ import { useAuth } from '@/app/context/context';
 import HeaderMain from '@/app/components/divs/headerMain';
 import ButtonPag from '@/app/components/Buttons/button';
 import { moduleforcavendaRoteiro } from '@/api/m0006_forcaVendaRoteiro/moduleforcavendaRoteiro';
+import { Printer } from 'lucide-react';
 
 
 export default function RoteiroList() {
@@ -12,7 +13,7 @@ export default function RoteiroList() {
     const { user } = useAuth();
 
     const [actionStatus, setActionStatus] = useState(0);
-    const [numeroRoteiro, setNumeroRoteiro] = useState('');
+    
     const [lista, setLista] = useState<any[] | null>(null);
     const [erro, setErro] = useState('');
 
@@ -22,6 +23,12 @@ export default function RoteiroList() {
     const [erroItens, setErroItens] = useState('');
     const [gerandoEtiquetas, setGerandoEtiquetas] = useState(false);
     const [erroEtiquetas, setErroEtiquetas] = useState('');
+
+    /*filtros*/
+    const [numeroRoteiro, setNumeroRoteiro] = useState('0');
+    const [data_criacao_ini, setDataCriacaoIni] = useState(user.formatDateToStringYYYMMDD(new Date()));
+    const [data_criacao_fim, setDataCriacaoFim] = useState(user.formatDateToStringYYYMMDD(new Date()));
+    
 
     const requisicaoItens = useRef(0);
 
@@ -41,16 +48,14 @@ export default function RoteiroList() {
         event.preventDefault();
         limparItens();
 
-        const numero = Number(numeroRoteiro);
 
-        if (
-            !/^\d+$/.test(numeroRoteiro) ||
-            !Number.isSafeInteger(numero) ||
-            numero <= 0
-        ) {
-            setLista(null);
-            setErro('Informe um número de roteiro inteiro e maior que zero.');
-            return;
+        // Validação do número do roteiro (opcional)
+        let numero: number | null = null;
+        if (numeroRoteiro.trim() !== '') {
+            numero = Number(numeroRoteiro);
+        }
+        else { 
+            numero = 0;
         }
 
         setErro('');
@@ -59,9 +64,19 @@ export default function RoteiroList() {
 
         try {
             const modulo = new moduleforcavendaRoteiro(user, __SIS_AC_CD);
-            const response = await modulo.getRoteiro({
-                roteiro_cd: numero,
-            });
+            
+            // Monta o objeto de parâmetros dinamicamente
+            const params: any = {
+                data_criacao_ini: data_criacao_ini,
+                data_criacao_fim: data_criacao_fim,
+            };
+            
+            // Adiciona roteiro_cd apenas se foi informado
+            if (numero !== null) {
+                params.roteiro_cd = numero;
+            }
+
+            const response = await modulo.getRoteiro(params);
 
             if (!Array.isArray(response)) {
                 throw new Error('A API retornou uma lista de roteiros inválida.');
@@ -184,7 +199,7 @@ export default function RoteiroList() {
                     adicionarLinha('Cliente', item.nome_razao);
                     adicionarLinha('UF', item.endereco_uf);
                     adicionarLinha('NF', item.df_nf_numero);
-                    adicionarLinha('Pedido', item.numeropedido);
+                    adicionarLinha('Pedido', item.numeropedidoexterno);
                     adicionarLinha('Volume', `${volume}/${total}`);
                     documento.body.appendChild(etiqueta);
                 }
@@ -199,6 +214,165 @@ export default function RoteiroList() {
             }
             setErroEtiquetas(
                 error instanceof Error ? error.message : 'Não foi possível gerar as etiquetas.'
+            );
+        } finally {
+            setGerandoEtiquetas(false);
+        }
+    };
+
+    const imprimirEtiquetasPallete = async (roteiroCd: number) => {
+        setErroEtiquetas('');
+
+        const janela = window.open('', '_blank');
+        if (!janela) {
+            setErroEtiquetas('Não foi possível abrir a impressão. Verifique o bloqueio de pop-ups.');
+            return;
+        }
+
+        janela.document.title = `Etiquetas Pallete do roteiro ${roteiroCd}`;
+        janela.document.body.textContent = 'Carregando etiquetas...';
+        setGerandoEtiquetas(true);
+
+        try {
+            const modulo = new moduleforcavendaRoteiro(user, __SIS_AC_CD);
+            const response = await modulo.getRoteiroItem({ roteiro_cd: roteiroCd });
+
+            if (!Array.isArray(response)) {
+                throw new Error('A API retornou uma lista de itens inválida.');
+            }
+            if (response.length === 0) {
+                throw new Error('O roteiro não possui itens para impressão.');
+            }
+            if (janela.closed) {
+                throw new Error('A janela de impressão foi fechada.');
+            }
+
+            const documento = janela.document;
+            const estilo = documento.createElement('style');
+            estilo.textContent = `
+                @page { size: A4 landscape; margin: 0; }
+                * { box-sizing: border-box; }
+
+                body {
+                    margin: 0;
+                    font-family: Arial, sans-serif;
+                    color: #000;
+                }
+
+                .etiqueta-pallete {
+                    width: 297mm;
+                    height: 210mm;
+                    padding: 10mm;
+                    display: grid;
+                    grid-template-rows: 10mm minmax(0, 1fr);
+                    gap: 6mm;
+                    break-after: page;
+                    page-break-after: always;
+                    break-inside: avoid;
+                    page-break-inside: avoid;
+                    overflow: hidden;
+                }
+
+                .etiqueta-pallete:last-child {
+                    break-after: auto;
+                    page-break-after: auto;
+                }
+
+                .pallete-header {
+                    font-size: 25pt;
+                    font-weight: bold;
+                    text-decoration: underline;
+                    text-align: center;
+                    line-height: 10mm;
+                }
+
+                .pallete-box {
+                    width: 100%;
+                    min-height: 0;
+                    border: 2px solid #000;
+                    padding: 8mm;
+                    display: grid;
+                    grid-template-rows: 1.5fr 1fr 1fr 1fr;
+                }
+
+                .pallete-row {
+                    min-height: 0;
+                    display: grid;
+                    grid-template-columns: 35% minmax(0, 1fr);
+                    align-items: center;
+                    gap: 8mm;
+                    padding: 3mm 0;
+                    border-bottom: 1px solid #000;
+                    font-size: 25pt;
+                    line-height: 1.15;
+                }
+
+                .pallete-row:last-child {
+                    border-bottom: none;
+                }
+
+                .pallete-label {
+                    font-weight: bold;
+                }
+
+                .pallete-value {
+                    min-width: 0;
+                    overflow-wrap: anywhere;
+                }
+            `;
+            documento.head.appendChild(estilo);
+            documento.body.replaceChildren();
+
+            response.forEach((item, index) => {
+                const etiqueta = documento.createElement('div');
+                etiqueta.className = 'etiqueta-pallete';
+
+                const header = documento.createElement('div');
+                header.className = 'pallete-header';
+                header.textContent = 'ETIQUETA PALLETE';
+                etiqueta.appendChild(header);
+
+                const box = documento.createElement('div');
+                box.className = 'pallete-box';
+
+                const adicionarLinha = (titulo: string, valor: any) => {
+                    const linha = documento.createElement('div');
+                    linha.className = 'pallete-row';
+                    
+                    const label = documento.createElement('div');
+                    label.className = 'pallete-label';
+                    label.textContent = titulo;
+                    linha.appendChild(label);
+                    
+                    const value = documento.createElement('div');
+                    value.className = 'pallete-value';
+                    value.textContent = String(valor ?? '').trim() || '-';
+                    linha.appendChild(value);
+                    
+                    box.appendChild(linha);
+                };
+
+                const loja = `${item.nome_razao?.trim() ?? ''} - CNPJ ${item.cpf_cnpj ?? ''} - UF ${item.endereco_uf ?? ''}`;
+                const lojaNum = loja.includes('INTERLAGOS') ? '01' : '00';
+                
+                adicionarLinha('LOJA:', lojaNum + ' - ' + loja);
+                adicionarLinha('NF:', item.df_nf_numero ?? '-');
+                adicionarLinha('PEDIDO:', item.numeropedidoexterno ?? '-');
+                adicionarLinha('PALETES:', `1/1`);
+
+                etiqueta.appendChild(box);
+                documento.body.appendChild(etiqueta);
+            });
+
+            janela.focus();
+            janela.print();
+        } catch (error) {
+            console.error('Erro ao gerar etiquetas pallete:', error);
+            if (!janela.closed) {
+                janela.close();
+            }
+            setErroEtiquetas(
+                error instanceof Error ? error.message : 'Não foi possível gerar as etiquetas pallete.'
             );
         } finally {
             setGerandoEtiquetas(false);
@@ -254,6 +428,48 @@ export default function RoteiroList() {
                                 className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black text-right"
                             />
                         </div>
+                        <div>
+                            <label
+                                htmlFor="data-criacao-ini"
+                                className="block text-sm font-medium text-gray-700 mb-1"
+                            >
+                                Data de criação (Início)
+                            </label>
+                            <input
+                                id="data-criacao-ini"
+                                type="date"
+                                disabled={actionStatus === 1}
+                                value={data_criacao_ini}
+                                onChange={(event) => {
+                                    setDataCriacaoIni(event.target.value);
+                                    setLista(null);
+                                    setErro('');
+                                    limparItens();
+                                }}
+                                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
+                            />
+                        </div>
+                        <div>
+                            <label
+                                htmlFor="data-criacao-fim"
+                                className="block text-sm font-medium text-gray-700 mb-1"
+                            >
+                                Data de criação (Fim)
+                            </label>
+                            <input
+                                id="data-criacao-fim"
+                                type="date"
+                                disabled={actionStatus === 1}
+                                value={data_criacao_fim}
+                                onChange={(event) => {
+                                    setDataCriacaoFim(event.target.value);
+                                    setLista(null);
+                                    setErro('');
+                                    limparItens();
+                                }}
+                                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-500 focus:border-transparent text-black"
+                            />
+                        </div>
                     </div>
                 </form>
 
@@ -284,6 +500,9 @@ export default function RoteiroList() {
                                         <tr>
                                             <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
                                                 Número do roteiro
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
+                                                Motorista
                                             </th>
                                             <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
                                                 Lançamento
@@ -319,11 +538,29 @@ export default function RoteiroList() {
                                                             type="button"
                                                             onClick={() => imprimirEtiquetas(item.roteiro_cd)}
                                                             disabled={gerandoEtiquetas}
-                                                            className="ml-3 rounded bg-purple-700 px-3 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
+                                                            className="ml-3 inline-flex items-center gap-1 rounded bg-purple-700 px-3 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
                                                             aria-label={`Imprimir etiquetas do roteiro ${item.roteiro_cd}`}
+                                                            title="Imprimir etiquetas"
                                                         >
-                                                            {gerandoEtiquetas ? 'Gerando...' : 'Imprimir etiquetas'}
+                                                            <Printer size={16} aria-hidden="true" />
+                                                            {gerandoEtiquetas && <span>Gerando...</span>}
                                                         </button>
+
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => imprimirEtiquetasPallete(item.roteiro_cd)}
+                                                            disabled={gerandoEtiquetas}
+                                                            className="ml-3 inline-flex items-center gap-1 rounded bg-purple-700 px-3 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
+                                                            aria-label={`Imprimir etiquetas do pallete do roteiro ${item.roteiro_cd}`}
+                                                            title="Imprimir etiquetas Pallete"
+                                                        >
+                                                            <Printer size={16} aria-hidden="true" />
+                                                            <span aria-hidden="true">P</span>
+                                                            {gerandoEtiquetas && <span>Gerando...</span>}
+                                                        </button>                                                        
+                                                    </td>
+                                                    <td className="px-6 py-2 text-xs text-gray-700 whitespace-nowrap">
+                                                        {item.motorista_nome}
                                                     </td>
                                                     <td className="px-6 py-2 text-xs text-gray-700 whitespace-nowrap">
                                                         {formatarData(item.roteiro_data_lanc)}
@@ -377,10 +614,12 @@ export default function RoteiroList() {
                                                 type="button"
                                                 onClick={() => imprimirEtiquetas(item.roteiro_cd)}
                                                 disabled={gerandoEtiquetas}
-                                                className="ml-3 rounded bg-purple-700 px-3 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
+                                                className="ml-3 inline-flex items-center gap-1 rounded bg-purple-700 px-3 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
                                                 aria-label={`Imprimir etiquetas do roteiro ${item.roteiro_cd}`}
+                                                title="Imprimir etiquetas"
                                             >
-                                                {gerandoEtiquetas ? 'Gerando...' : 'Imprimir etiquetas'}
+                                                <Printer size={16} aria-hidden="true" />
+                                                {gerandoEtiquetas && <span>Gerando...</span>}
                                             </button>
                                         </div>
                                         <div className="mb-2">
@@ -452,6 +691,7 @@ export default function RoteiroList() {
                                                 <th className="px-4 py-3 text-left text-xs font-medium text-purple-700 whitespace-nowrap">UF</th>
                                                 <th className="px-4 py-3 text-left text-xs font-medium text-purple-700 whitespace-nowrap">Pedido</th>
                                                 <th className="px-4 py-3 text-left text-xs font-medium text-purple-700 whitespace-nowrap">Nota fiscal</th>
+                                                <th className="px-4 py-3 text-left text-xs font-medium text-purple-700 whitespace-nowrap">Pedido cliente</th>
                                                 <th className="px-4 py-3 text-left text-xs font-medium text-purple-700 whitespace-nowrap">Status entrega</th>
                                                 <th className="px-4 py-3 text-left text-xs font-medium text-purple-700 whitespace-nowrap">Lançamento</th>
                                                 <th className="px-4 py-3 text-left text-xs font-medium text-purple-700 whitespace-nowrap">Previsão entrega</th>
@@ -495,6 +735,9 @@ export default function RoteiroList() {
                                                         </td>
                                                         <td className="px-4 py-2 text-xs text-gray-700 whitespace-nowrap">
                                                             {item.df_nf_numero ?? '-'}
+                                                        </td>
+                                                        <td className="px-4 py-2 text-xs text-gray-700 whitespace-nowrap">
+                                                            {item.numeropedidoexterno ?? '-'}
                                                         </td>
                                                         <td className="px-4 py-2 text-xs text-gray-700 whitespace-nowrap">
                                                             {item.roteiro_status_entrega?.trim() || '-'}

@@ -8,9 +8,12 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 const modelbase_1 = require("../../model/modelbase");
-//import serviceForcaVendaRoteiro from './service/service'
+const service_1 = __importDefault(require("./service/service"));
 class batch_module_m0006 {
     static Procedimento(sistema_nucleo_procedimento) {
         return __awaiter(this, void 0, void 0, function* () {
@@ -30,6 +33,13 @@ class batch_module_m0006 {
     static AtualizacaoDiaria() {
         return __awaiter(this, void 0, void 0, function* () {
             try {
+                let dataInicial = modelbase_1.clsTools._datemomentSubtractDays(new Date(), 30);
+                let dataFinal = new Date();
+                let parametroRoteiro = {
+                    data_criacao_ini: modelbase_1.clsTools._datemomentDateToStr(dataInicial, "YYYY-MM-DD"),
+                    data_criacao_fim: modelbase_1.clsTools._datemomentDateToStr(dataFinal, "YYYY-MM-DD")
+                };
+                yield service_1.default.roteiroRedShiftImport.start(parametroRoteiro);
                 return true;
             }
             catch (e) {

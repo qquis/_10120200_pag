@@ -42,7 +42,7 @@ FROM			tbparticipante			a
 LEFT JOIN       tbpessoabluesoft			pa  on pa.cdpessoabluesoft = a.cdpessoabluesoft
 LEFT JOIN		tbpessoabluesoft			pe  on pe.cdpessoabluesoft = pa.cdpessoabluesoft_vendedor
 LEFT JOIN 		tbparticipante			e	ON e.cdpessoabluesoft = pe.cdpessoabluesoft
-left join       tbparticipante_endereco	c	on c.cdparticipante = a.cdparticipante 
+left join       tbparticipante_endereco	c	on c.cdparticipante = a.cdparticipante and c.endereco_tipo_cd = 1
 
 					WHERE			1 = 1 
 					AND	(		(coalesce(pa.cdgrupoeconomico,0) <> 0 and pa.bluesoftclientestatus = 1)

@@ -19,9 +19,9 @@ const pool = new pg_1.Pool({
     password: process.env.BLUESOFT_REDSHIFT_PASSWORD,
     port: Number(process.env.BLUESOFT_REDSHIFT_PORT)
 });
-let MyQueryResultRow;
 const redshift_pool = {
     DataGet: (query_string) => __awaiter(void 0, void 0, void 0, function* () {
+        let MyQueryResultRow = { rows: [] };
         try {
             const result = yield pool.query(query_string);
             MyQueryResultRow = result.rows;
@@ -29,7 +29,7 @@ const redshift_pool = {
         }
         catch (e) {
             yield modelbase_1.clsTools.PagErrorException(`redshift_pool | DataGet `, "DataGet", e, false, `\n QUERY STRING: ${query_string}`);
-            return MyQueryResultRow;
+            throw e;
         }
     }),
     Execute: (query_string) => __awaiter(void 0, void 0, void 0, function* () {

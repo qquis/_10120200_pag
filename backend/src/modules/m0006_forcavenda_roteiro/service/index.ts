@@ -5,7 +5,7 @@ import serviceForcaVendaRoteiro from './service';
 
 const serviceForcaVendaRoteiroRouter = Router();
 
-serviceForcaVendaRoteiroRouter.post("/roteiroRedShiftImport", async (req, res) => {
+serviceForcaVendaRoteiroRouter.post("/integrar-baseredshift", async (req, res) => {
     let result : any = clsTools.responseDefault.get(200, "Dados atualizados com sucesso", {})
     try {
         let ProcessamentoRealizado = await serviceForcaVendaRoteiro.roteiroRedShiftImport.start(req.query);

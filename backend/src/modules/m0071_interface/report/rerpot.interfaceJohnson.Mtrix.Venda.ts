@@ -71,7 +71,7 @@ export default class reportInterfaceJohnson_Mtrix_Venda {
                 LEFT JOIN tbprodutobluesoft cb ON cb.prb_cdprodutobluesoft_pk = pr.prb_cdprodutobluesoft
                 LEFT JOIN tbparticipante v ON v.cdparticipante = x.cdparticipantevendedor
                 LEFT JOIN tbparticipante c ON c.cdparticipante = x.cdparticipantecliente
-                LEFT JOIN tbparticipante_endereco e ON e.cdparticipante = c.cdparticipante
+                LEFT JOIN tbparticipante_endereco e ON e.cdparticipante = c.cdparticipante and e.endereco_tipo_cd = 1
                 WHERE x.seqinterface = 1
                 AND TO_CHAR(x.datafaturamento, 'YYYYMMDD') >= '${clsTools._datemomentDateToStr(parametro.data_processamento_ini, "YYYYMMDD")}'
                 AND TO_CHAR(x.datafaturamento, 'YYYYMMDD') <= '${clsTools._datemomentDateToStr(parametro.data_processamento_fim, "YYYYMMDD")}'
@@ -87,7 +87,7 @@ export default class reportInterfaceJohnson_Mtrix_Venda {
                     x.valortotalfaturamento
 
 
-
+                order by 1
 
 		;
                     

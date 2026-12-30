@@ -11,18 +11,19 @@ const pool = new Pool({
 })
 
 
-let MyQueryResultRow : QueryResultRow
+
 
 
 const redshift_pool = {
     DataGet: async (query_string: string): Promise<QueryResultRow> => {
+        let MyQueryResultRow : QueryResultRow = { rows: [] } as QueryResultRow;
         try {
                 const result =  await pool.query(query_string)
                 MyQueryResultRow = result.rows
                 return MyQueryResultRow 
         }  catch(e) {
             await clsTools.PagErrorException(`redshift_pool | DataGet `, "DataGet", e, false, `\n QUERY STRING: ${query_string}`)
-            return MyQueryResultRow
+            throw e;
         }
     }
     ,

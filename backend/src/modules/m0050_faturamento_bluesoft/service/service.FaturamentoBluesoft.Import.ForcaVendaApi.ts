@@ -6,8 +6,6 @@ import tbfaturamento_bluesoft_fv from "../tbs/tbfaturamento_bluesoft_fv";
 import tbfaturamento_bluesoft_fv_cliente from "../tbs/tbfaturamento_bluesoft_fv_cliente";
 import tbfaturamento_bluesoft_fv_nf from "../tbs/tbfaturamento_bluesoft_fv_nf";
 import tbfaturamento_bluesoft_fv_item from "../tbs/tbfaturamento_bluesoft_fv_item";
-import { url } from "inspector/promises";
-import { listenerCount } from "process";
 
 
 
