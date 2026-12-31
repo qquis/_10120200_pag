@@ -24,8 +24,22 @@ class modelForcaVendaRoteiro_Report {
                     ,       r.roteiro_data_saida
                     ,       r.roteiro_data_retorno 
                     ,       p.nome_razao as motorista_nome
+                    ,       coalesce(tc.total_item, 0) as total_item
+                    ,       coalesce(cl.total_complemento, 0) as total_complemento
                 from 		tbforca_venda_roteiro r
                 left join   tbparticipante_bluesoft p on p.cdpessoabluesoft = r.cdpessoabluesoft_motorista
+                left join   (select roteiro_cd
+                                ,   count(distinct(roteiro_item_cd)) as total_item 
+                             from   tbforca_venda_roteiro_item
+                             group by roteiro_cd
+                            ) tc on tc.roteiro_cd = r.roteiro_cd
+                left join   (select roteiro_cd 
+                                ,   count(distinct(roteiro_compl_cd)) as total_complemento 
+                             from   tbforca_venda_roteiro_compl
+                             group by roteiro_cd
+                            ) cl on cl.roteiro_cd = r.roteiro_cd
+
+                
                 where		1 = 1 `;
                 sql += this.filterPadrao(filter);
                 result = yield this.parametro.__BasePag(sql);

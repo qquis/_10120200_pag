@@ -77,8 +77,8 @@ class reportInterfaceJohnson_Mtrix_Venda {
                 LEFT JOIN tbparticipante c ON c.cdparticipante = x.cdparticipantecliente
                 LEFT JOIN tbparticipante_endereco e ON e.cdparticipante = c.cdparticipante and e.endereco_tipo_cd = 1
                 WHERE x.seqinterface = 1
-                AND TO_CHAR(x.datafaturamento, 'YYYYMMDD') >= '${modelbase_1.clsTools._datemomentDateToStr(parametro.data_processamento_ini, "YYYYMMDD")}'
-                AND TO_CHAR(x.datafaturamento, 'YYYYMMDD') <= '${modelbase_1.clsTools._datemomentDateToStr(parametro.data_processamento_fim, "YYYYMMDD")}'
+                AND x.datafaturamento >= '${modelbase_1.clsTools._datemomentDateToStr(parametro.data_processamento_ini, "YYYY-MM-DD")}'
+                AND x.datafaturamento <= '${modelbase_1.clsTools._datemomentDateToStr(parametro.data_processamento_fim, "YYYY-MM-DD")}'
                 GROUP BY
                     COALESCE(c.cpf_cnpj::text, '57895328000130'),
                     cb.prb_cdbarra_principal,

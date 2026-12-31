@@ -1,10 +1,13 @@
 'use client';
 
+import { moduleforcavendaRoteiro } from '@/api/m0006_forcaVendaRoteiro/moduleforcavendaRoteiro';
+
+
 import { FormEvent, useRef, useState } from 'react';
 import { useAuth } from '@/app/context/context';
 import HeaderMain from '@/app/components/divs/headerMain';
 import ButtonPag from '@/app/components/Buttons/button';
-import { moduleforcavendaRoteiro } from '@/api/m0006_forcaVendaRoteiro/moduleforcavendaRoteiro';
+
 import { Printer } from 'lucide-react';
 
 
@@ -495,13 +498,13 @@ export default function RoteiroList() {
                     <>
                         <div className="bg-white rounded-lg shadow-md overflow-hidden border border-purple-100 md:block hidden">
                             <div className="max-h-[500px] overflow-auto">
-                                <table className="min-w-full divide-y divide-gray-200">
+                                <table className="w-max divide-y divide-gray-200">
                                     <thead className="bg-gray-100 sticky top-0 z-10">
                                         <tr>
-                                            <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
+                                            <th className="pl-3 pr-1 py-3 text-left text-sm font-medium text-purple-700 tracking-wider whitespace-nowrap">
                                                 Número do roteiro
                                             </th>
-                                            <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
+                                            <th className="pl-1 pr-3 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
                                                 Motorista
                                             </th>
                                             <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
@@ -516,6 +519,12 @@ export default function RoteiroList() {
                                             <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
                                                 Retorno
                                             </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
+                                                Total de itens
+                                            </th>
+                                            <th className="px-6 py-3 text-left text-xs font-medium text-purple-700 tracking-wider">
+                                                Total de complementos
+                                            </th>
                                         </tr>
                                     </thead>
                                     <tbody className="bg-white divide-y divide-gray-200">
@@ -525,7 +534,7 @@ export default function RoteiroList() {
                                                     key={`${item.roteiro_cd}-${index}`}
                                                     className="hover:bg-gray-50"
                                                 >
-                                                    <td className="px-6 py-2 text-xs text-gray-700 whitespace-nowrap">
+                                                    <td className="pl-3 pr-1 py-2 text-sm text-gray-700 whitespace-nowrap">
                                                         <button
                                                             type="button"
                                                             onClick={() => carregarItens(item.roteiro_cd)}
@@ -538,7 +547,7 @@ export default function RoteiroList() {
                                                             type="button"
                                                             onClick={() => imprimirEtiquetas(item.roteiro_cd)}
                                                             disabled={gerandoEtiquetas}
-                                                            className="ml-3 inline-flex items-center gap-1 rounded bg-purple-700 px-3 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
+                                                            className="ml-1 inline-flex items-center gap-1 rounded bg-purple-700 px-2 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
                                                             aria-label={`Imprimir etiquetas do roteiro ${item.roteiro_cd}`}
                                                             title="Imprimir etiquetas"
                                                         >
@@ -550,7 +559,7 @@ export default function RoteiroList() {
                                                             type="button"
                                                             onClick={() => imprimirEtiquetasPallete(item.roteiro_cd)}
                                                             disabled={gerandoEtiquetas}
-                                                            className="ml-3 inline-flex items-center gap-1 rounded bg-purple-700 px-3 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
+                                                            className="ml-1 inline-flex items-center gap-1 rounded bg-purple-700 px-2 py-1 text-white hover:bg-purple-800 disabled:opacity-50"
                                                             aria-label={`Imprimir etiquetas do pallete do roteiro ${item.roteiro_cd}`}
                                                             title="Imprimir etiquetas Pallete"
                                                         >
@@ -559,7 +568,7 @@ export default function RoteiroList() {
                                                             {gerandoEtiquetas && <span>Gerando...</span>}
                                                         </button>                                                        
                                                     </td>
-                                                    <td className="px-6 py-2 text-xs text-gray-700 whitespace-nowrap">
+                                                    <td className="pl-1 pr-3 py-2 text-xs text-gray-700 whitespace-nowrap">
                                                         {item.motorista_nome}
                                                     </td>
                                                     <td className="px-6 py-2 text-xs text-gray-700 whitespace-nowrap">
@@ -573,6 +582,12 @@ export default function RoteiroList() {
                                                     </td>
                                                     <td className="px-6 py-2 text-xs text-gray-700 whitespace-nowrap">
                                                         {formatarData(item.roteiro_data_retorno)}
+                                                    </td>
+                                                    <td className="px-6 py-2 text-xs text-gray-700 whitespace-nowrap">
+                                                        {item.total_item}
+                                                    </td>
+                                                    <td className="px-6 py-2 text-xs text-gray-700 whitespace-nowrap">
+                                                        {item.total_complemento}
                                                     </td>
                                                 </tr>
                                             ))

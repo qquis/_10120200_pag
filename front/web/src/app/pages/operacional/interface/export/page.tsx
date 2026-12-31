@@ -39,6 +39,7 @@ const ARQUIVOS_DIAL: tipoArquivo[] = [
 ];
 
 const ARQUIVOS_MTRIX: tipoArquivo[] = [
+    { tipo: "TODOS", descricao: "TODOS", arquivo: "" },
     { tipo: "mtrix_cliente", descricao: "Mtrix Cliente", arquivo: "MTRIX_CLIENTE" },
     { tipo: "mtrix_venda", descricao: "Mtrix Venda", arquivo: "MTRIX_VENDA" },
     { tipo: "mtrix_forca_venda", descricao: "Mtrix Força de Venda", arquivo: "MTRIX_FORCA_VENDA" },
@@ -70,6 +71,7 @@ export default function InterfaceExport() {
     const [mensagem, setMensagem] = useState<string>("");
     const [resumo, setResumo] = useState<resumoData[]>([]);
     const [pesquisou, setPesquisou] = useState<boolean>(false);
+    const [dataMtrixEmProcessamento, setDataMtrixEmProcessamento] = useState("");
 
     useEffect(() => {
         
@@ -95,8 +97,8 @@ export default function InterfaceExport() {
             setActionStatus(1);
             const result = await myModule.interfacefaturamentoItem.getInterfaceFaturamentoItem({
                 tipo_relatorio: 'RESUMO_DATA',
-                data_processamento_ini: toYYYYMMDD(dataIni),
-                data_processamento_fim: toYYYYMMDD(dataFim),
+                data_processamento_ini: user.formatDateToStringYYYMMDD(dataIni),
+                data_processamento_fim: user.formatDateToStringYYYMMDD(dataFim),
             });
             const lista = Array.isArray(result) ? result : (result?.data ?? []);
             setResumo(lista);
@@ -118,8 +120,8 @@ export default function InterfaceExport() {
             setActionStatus(1);
             await myModule.dial.downloadfiles({
                 tipo: SelectedArquivoDIAL,
-                data_processamento_ini: toYYYYMMDD(dataIni),
-                data_processamento_fim: toYYYYMMDD(dataFim),
+                data_processamento_ini: user.formatDateToStringYYYMMDD(dataIni),
+                data_processamento_fim: user.formatDateToStringYYYMMDD(dataFim),
             });
         } catch (error) {
             console.error('Erro ao gerar arquivo DIAL:', error);
@@ -129,25 +131,41 @@ export default function InterfaceExport() {
         }
     };
 
-    const GerarArquivoMTRIX = async () => {
-        setMensagem("");
-        if (!validarDatas()) return;
+const GerarArquivoMTRIX = async () => {
+    setMensagem("");
+    if (!validarDatas()) return;
 
-        try {
-            setActionStatus(1);
+    try {
+        setActionStatus(1);
+
+        const dataAtual = new Date(`${dataIni}T00:00:00Z`);
+        const dataFinal = new Date(`${dataFim}T00:00:00Z`);
+
+        while (dataAtual <= dataFinal) {
+            const dataProcessamento = user.formatDateToStringYYYMMDD(
+                dataAtual.toISOString().slice(0, 10)
+            );
+
+            setDataMtrixEmProcessamento(dataProcessamento);
+            setMensagem(`Processando arquivo MTRIX para a data: ${dataProcessamento}`);
 
             await myModule.mtrix.downloadfiles({
                 tipo: SelectedArquivoMTRIX,
-                data_processamento_ini: toYYYYMMDD(dataIni),
-                data_processamento_fim: toYYYYMMDD(dataFim),
+                data_processamento_ini: user.formatDateToStringYYYMMDD(dataProcessamento),
+                data_processamento_fim: user.formatDateToStringYYYMMDD(dataProcessamento),
             });
-        } catch (error) {
-            console.error('Erro ao gerar arquivo MTRIX:', error);
-            setMensagem("Erro ao gerar o arquivo MTRIX.");
-        } finally {
-            setActionStatus(0);
+
+            dataAtual.setUTCDate(dataAtual.getUTCDate() + 1);
         }
-    };
+    } catch (error) {
+        console.error("Erro ao gerar arquivo MTRIX:", error);
+        setMensagem("Erro ao gerar o arquivo MTRIX.");
+    } finally {
+        setDataMtrixEmProcessamento("");
+        setMensagem("");
+        setActionStatus(0);
+    }
+};
 
     return (
         <div className="min-h-screen bg-gray-50 p-6">
@@ -343,6 +361,10 @@ export default function InterfaceExport() {
                                         </option>
                                     ))}
                                 </select>
+                                <p className="mt-2 text-sm text-gray-600" aria-live="polite">
+                                    {dataMtrixEmProcessamento &&
+                                        `Processando data: ${fmtData(dataMtrixEmProcessamento)}`}
+                                </p>
                             </div>
 
                             <button

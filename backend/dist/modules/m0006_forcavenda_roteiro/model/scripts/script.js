@@ -7,14 +7,19 @@ const modelbase_1 = require("../../../../model/modelbase");
 /*BASE REDSHIFT*/
 const redshift_sqlScript_Select_Roteiro_1 = __importDefault(require("./redshift.sqlScript.Select.Roteiro"));
 const redshift_sqlScript_Select_RoteiroItem_1 = __importDefault(require("./redshift.sqlScript.Select.RoteiroItem"));
+const redshift_sqlScript_Select_Roteiro_compl_1 = __importDefault(require("./redshift.sqlScript.Select.Roteiro_compl"));
 const pg_f0004_30_fv_roteiro_crud_1 = __importDefault(require("./pg.f0004_30_fv_roteiro_crud"));
-const pg_f0004_30_fv_roteiro_item_crud_1 = __importDefault(require("./pg.f0004_30_fv_roteiro_item_crud"));
+const pg_f0004_31_fv_roteiro_item_crud_1 = __importDefault(require("./pg.f0004_31_fv_roteiro_item_crud"));
+const pg_f0004_32_fv_roteiro_compl_crud_1 = __importDefault(require("./pg.f0004_32_fv_roteiro_compl_crud"));
 class forcavendaRoteiroScript_RedShift {
     static Select_Roteiro(parametro) {
         return redshift_sqlScript_Select_Roteiro_1.default.get(this.getParametro(parametro));
     }
     static Select_RoteiroItem(parametro) {
         return redshift_sqlScript_Select_RoteiroItem_1.default.get(this.getParametro(parametro));
+    }
+    static Select_Roteiro_compl(parametro) {
+        return redshift_sqlScript_Select_Roteiro_compl_1.default.get(this.getParametro(parametro));
     }
     static getParametro(parametro) {
         let data_criacao_ini = new Date();
@@ -38,7 +43,10 @@ class forcavendaRoteiroScript_PG {
         return pg_f0004_30_fv_roteiro_crud_1.default.get(item);
     }
     static inserir_roteiro_item(item) {
-        return pg_f0004_30_fv_roteiro_item_crud_1.default.get(item);
+        return pg_f0004_31_fv_roteiro_item_crud_1.default.get(item);
+    }
+    static inserir_roteiro_compl(item) {
+        return pg_f0004_32_fv_roteiro_compl_crud_1.default.get(item);
     }
 }
 class forcavendaRoteiroScripts {

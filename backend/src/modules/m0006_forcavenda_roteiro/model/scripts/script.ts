@@ -4,8 +4,11 @@ import { clsTools } from "../../../../model/modelbase";
 /*BASE REDSHIFT*/
 import forcavendaRoteiro_RedShift_sqlScript_Select_Roteiros from "./redshift.sqlScript.Select.Roteiro";
 import forcavendaRoteiro_RedShift_sqlScript_Select_RoteiroItem from "./redshift.sqlScript.Select.RoteiroItem";
+import forcavendaRoteiro_RedShift_sqlScript_Select_Roteiro_compl from "./redshift.sqlScript.Select.Roteiro_compl";
 import f0004_30_fv_roteiro_crud from './pg.f0004_30_fv_roteiro_crud'
-import f0004_30_fv_roteiro_item_crud from './pg.f0004_30_fv_roteiro_item_crud'
+import f0004_31_fv_roteiro_item_crud from './pg.f0004_31_fv_roteiro_item_crud'
+import f0004_32_fv_roteiro_compl_crud from './pg.f0004_32_fv_roteiro_compl_crud'
+
 
 
 
@@ -17,6 +20,10 @@ class forcavendaRoteiroScript_RedShift {
 
     static Select_RoteiroItem (parametro: any) : string {
         return forcavendaRoteiro_RedShift_sqlScript_Select_RoteiroItem.get(this.getParametro(parametro))
+    }
+
+    static Select_Roteiro_compl (parametro: any) : string {
+        return forcavendaRoteiro_RedShift_sqlScript_Select_Roteiro_compl.get(this.getParametro(parametro))
     }
 
     static getParametro(parametro: any) : any {
@@ -48,7 +55,10 @@ class forcavendaRoteiroScript_PG {
         return f0004_30_fv_roteiro_crud.get(item)
     }
     static inserir_roteiro_item(item: any) : string {
-        return f0004_30_fv_roteiro_item_crud.get(item)
+        return f0004_31_fv_roteiro_item_crud.get(item)
+    }
+    static inserir_roteiro_compl(item: any) : string {
+        return f0004_32_fv_roteiro_compl_crud.get(item)
     }
 }
 
@@ -56,6 +66,7 @@ class forcavendaRoteiroScript_PG {
 export default class forcavendaRoteiroScripts { 
     static RedShift = forcavendaRoteiroScript_RedShift;
     static PG = forcavendaRoteiroScript_PG;
+
     
 
 }

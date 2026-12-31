@@ -16,11 +16,13 @@ const script_1 = __importDefault(require("./scripts/script"));
 /*TBS*/
 const tbforca_venda_roteiro_1 = __importDefault(require("./tbs/tbforca_venda_roteiro"));
 const tbforca_venda_roteiro_item_1 = __importDefault(require("./tbs/tbforca_venda_roteiro_item"));
+const tbforca_venda_roteiro_compl_1 = __importDefault(require("./tbs/tbforca_venda_roteiro_compl"));
 class modelForcaVendaRoteiro_BaseRedShift {
     constructor(parametros) {
         this.parametros = parametros;
         this.listAny_Roteiro = [];
         this.listAny_RoteiroItem = [];
+        this.listAny_RoteiroCompl = [];
         this.redShiftDataGet = new modelBaseRedShift_DataGet(parametros);
         this.redShiftIntegrar = new modelBaseRedShift_Integrar(parametros);
     }
@@ -28,6 +30,7 @@ class modelForcaVendaRoteiro_BaseRedShift {
         return __awaiter(this, void 0, void 0, function* () {
             yield this.obter_Roteiro(funcaoDataGet);
             yield this.obter_RoteiroItem(funcaoDataGet);
+            yield this.obter_RoteiroCompl(funcaoDataGet);
         });
     }
     obter_Roteiro(funcaoDataGet) {
@@ -40,13 +43,18 @@ class modelForcaVendaRoteiro_BaseRedShift {
             this.listAny_RoteiroItem = yield this.redShiftDataGet.obter_RoteiroItem(funcaoDataGet);
         });
     }
+    obter_RoteiroCompl(funcaoDataGet) {
+        return __awaiter(this, void 0, void 0, function* () {
+            this.listAny_RoteiroCompl = yield this.redShiftDataGet.obter_Roteiro_compl(funcaoDataGet);
+        });
+    }
     ExportarParaBasePrime(NumRegByBloq, sqlExecute) {
         return __awaiter(this, void 0, void 0, function* () {
             try {
                 if (!this.listAny_Roteiro || !this.listAny_Roteiro.length || this.listAny_Roteiro.length === 0) {
                     throw new Error("Nenhum dado encontrado para exportação.");
                 }
-                yield this.redShiftIntegrar.Exportar(this.listAny_Roteiro, this.listAny_RoteiroItem, NumRegByBloq, sqlExecute);
+                yield this.redShiftIntegrar.Exportar(this.listAny_Roteiro, this.listAny_RoteiroItem, this.listAny_RoteiroCompl, NumRegByBloq, sqlExecute);
                 return 1;
             }
             catch (e) {
@@ -57,6 +65,7 @@ class modelForcaVendaRoteiro_BaseRedShift {
     Clear() {
         this.listAny_Roteiro = [];
         this.listAny_RoteiroItem = [];
+        this.listAny_RoteiroCompl = [];
     }
 }
 exports.default = modelForcaVendaRoteiro_BaseRedShift;
@@ -90,6 +99,19 @@ class modelBaseRedShift_DataGet {
             }
         });
     }
+    obter_Roteiro_compl(funcaoDataGet) {
+        return __awaiter(this, void 0, void 0, function* () {
+            let result;
+            try {
+                yield this.obter_dadosLogInfo("Iniciando obtenção de dados do Roteiro Compl");
+                result = (yield funcaoDataGet(script_1.default.RedShift.Select_Roteiro_compl(this.parametros)));
+                return result;
+            }
+            catch (e) {
+                throw e;
+            }
+        });
+    }
     obter_dadosLogInfo(message) {
         return __awaiter(this, void 0, void 0, function* () {
             try {
@@ -107,20 +129,24 @@ class modelBaseRedShift_Integrar {
     constructor(parametros) {
         this.parametros = parametros;
     }
-    Exportar(listAny_Roteiro, listAny_RoteiroItem, NumRegByBloq, sqlExecute) {
+    Exportar(listAny_Roteiro, listAny_RoteiroItem, listAny_RoteiroCompl, NumRegByBloq, sqlExecute) {
         return __awaiter(this, void 0, void 0, function* () {
             try {
                 yield this.parametros.__log(`Sub Classe modelBaseRedShift_Integrar - Iniciando exportação`);
                 if (listAny_Roteiro && listAny_Roteiro.length) {
                     yield this.parametros.__log(`Sub Classe modelBaseRedShift_Integrar - (ROTEIRO) Iniciando exportação`);
-                    //await this.ExportarRoteiro(listAny_Roteiro, NumRegByBloq, sqlExecute);
+                    yield this.ExportarRoteiro(listAny_Roteiro, NumRegByBloq, sqlExecute);
                     yield this.parametros.__log(`Sub Classe modelBaseRedShift_Integrar - (ROTEIRO) Finalizando exportação`);
                 }
                 if (listAny_RoteiroItem && listAny_RoteiroItem.length) {
                     yield this.parametros.__log(`Sub Classe modelBaseRedShift_Integrar - (ROTEIRO ITEM) Iniciando exportação`);
-                    //console.log(listAny_RoteiroItem)
                     yield this.ExportarRoteiroItem(listAny_RoteiroItem, NumRegByBloq, sqlExecute);
                     yield this.parametros.__log(`Sub Classe modelBaseRedShift_Integrar - (ROTEIRO ITEM) Finalizando exportação`);
+                }
+                if (listAny_RoteiroCompl && listAny_RoteiroCompl.length) {
+                    yield this.parametros.__log(`Sub Classe modelBaseRedShift_Integrar - (ROTEIRO COMPL) Iniciando exportação`);
+                    yield this.ExportarRoteiroCompl(listAny_RoteiroCompl, NumRegByBloq, sqlExecute);
+                    yield this.parametros.__log(`Sub Classe modelBaseRedShift_Integrar - (ROTEIRO COMPL) Finalizando exportação`);
                 }
                 return 0;
             }
@@ -195,6 +221,39 @@ class modelBaseRedShift_Integrar {
             }
         });
     }
+    ExportarRoteiroCompl(listAny_RoteiroCompl, NumeroDeRegistrosPorBlocoDeProcessamento, sqlExecute) {
+        return __awaiter(this, void 0, void 0, function* () {
+            try {
+                if (!listAny_RoteiroCompl || !listAny_RoteiroCompl.length || listAny_RoteiroCompl.length === 0) {
+                    throw new Error("Nenhum dado encontrado para exportação.");
+                }
+                let iNumeroRegistrosPorBloco = NumeroDeRegistrosPorBlocoDeProcessamento > 0 ? NumeroDeRegistrosPorBlocoDeProcessamento : 100;
+                let TotalRegistros = listAny_RoteiroCompl.length;
+                let NumeroBlocos = Math.trunc(TotalRegistros / iNumeroRegistrosPorBloco);
+                let sql = "";
+                let i = 0;
+                let iBloco = 0;
+                for (const row of listAny_RoteiroCompl) {
+                    sql += this.getSqlRoteiroItemComplInsert(row);
+                    if (i >= iNumeroRegistrosPorBloco) {
+                        yield this.parametros.__log(`Sub Classe modelBaseRedShift_Integrar - (ROTEIRO ITEM COMPL) Iniciando exportação do bloco ${iBloco + 1} de ${NumeroBlocos}`);
+                        yield sqlExecute(sql);
+                        sql = "";
+                        i = 0;
+                        iBloco++;
+                    }
+                    i++;
+                }
+                if (sql.length > 0) {
+                    yield sqlExecute(sql);
+                }
+                return 1;
+            }
+            catch (e) {
+                throw e;
+            }
+        });
+    }
     getSqlRoteiroItemInsert(RoteiroItem) {
         let tbItem = new tbforca_venda_roteiro_item_1.default();
         tbItem.bidingBaseRedShift(RoteiroItem);
@@ -204,5 +263,10 @@ class modelBaseRedShift_Integrar {
         let tbItem = new tbforca_venda_roteiro_1.default();
         tbItem.bidingBaseRedShift(Roteiro);
         return script_1.default.PG.inserir_roteiro(tbItem);
+    }
+    getSqlRoteiroItemComplInsert(RoteiroItemCompl) {
+        let tbItem = new tbforca_venda_roteiro_compl_1.default();
+        tbItem.bidingBaseRedShift(RoteiroItemCompl);
+        return script_1.default.PG.inserir_roteiro_compl(tbItem);
     }
 }

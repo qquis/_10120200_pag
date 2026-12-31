@@ -1,9 +1,9 @@
-import { clsTools } from '../../../../model/modelbase'
-
-export default class f0004_30_fv_roteiro_item_crud {
-        public static sqlScript_VERSION(): string {return `f0004_31_1012020_fv_roteiro_item_crud`}
-        public static get(itemRoteiro : any): string {
-                let sql =  ` SELECT ${f0004_30_fv_roteiro_item_crud.sqlScript_VERSION()} 
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+class f0004_31_fv_roteiro_item_crud {
+    static sqlScript_VERSION() { return `f0004_31_1012020_fv_roteiro_item_crud`; }
+    static get(itemRoteiro) {
+        let sql = ` SELECT ${f0004_31_fv_roteiro_item_crud.sqlScript_VERSION()} 
                             (    sqlcommand:= 'DBINSERT'
                              ,   vroteiro_item_seq:=  ${itemRoteiro.roteiro_item_seq} 
                              ,   vcdpessoabluesoft_cliente:=  '${itemRoteiro.cdpessoabluesoft_cliente}' 
@@ -22,9 +22,8 @@ export default class f0004_30_fv_roteiro_item_crud {
                              ,	 vroteiro_obs_key:=  '${itemRoteiro.roteiro_obs_key}'  
                              ,	 vroteiro_obs_nao_entregue:= ' ${itemRoteiro.roteiro_obs_nao_entregue} ' 
                             );  ;
-                `
-
-
-                return sql 
-        }
+                `;
+        return sql;
+    }
 }
+exports.default = f0004_31_fv_roteiro_item_crud;

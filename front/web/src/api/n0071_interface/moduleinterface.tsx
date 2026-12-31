@@ -5,18 +5,28 @@ import moduleDefault from '../module.default'
 
 class moduleInterfaceMTRIX extends moduleDefault { 
     message: string[] 
+    user: moduleUserConnect
 
     constructor(user: moduleUserConnect, sis_ac_cd: number) { 
         super(user, '/interface', sis_ac_cd)
         this.message = []
-    }
+        this.user = user
+    }   
 
 
 
 
     async downloadfiles(parametros: any) : Promise<string[]> {
             try {
-                console.log('Download files with parametros:', parametros)
+                
+                if (parametros.tipo == "TODOS") {
+                    await this.downloadMtrixVenda(parametros);
+                    await this.downloadMtrixCliente(parametros);
+                    await this.downloadMtrixForcaVenda(parametros);
+                    await this.downloadMtrixProduto(parametros);
+                    await this.downloadMtrixEstoque(parametros);
+                }
+
                 if (parametros.tipo == 'mtrix_venda' || parametros.tipo === 'all')
                     await this.downloadMtrixVenda(parametros)
                 if (parametros.tipo == 'mtrix_cliente' || parametros.tipo === 'all')
@@ -39,7 +49,7 @@ class moduleInterfaceMTRIX extends moduleDefault {
             try {
 
                 let result_sales = await this._getAPI<any>(`/report/interface-mtrix-venda`, parametros)
-                await this.processarArquivo(`VENDASCER${parametros.data_processamento_ini}-${parametros.data_processamento_fim}`, result_sales as any[])
+                await this.processarArquivo(`VENDASCER`, result_sales as any[])
 
             } catch(e) {
                 this.__addMessageinfo(`Erro ao processar arquivo de vendas: ${e}`);
@@ -49,7 +59,7 @@ class moduleInterfaceMTRIX extends moduleDefault {
         try {
 
             let result_sales = await this._getAPI<any>(`/report/interface-mtrix-cliente`, parametros)
-            await this.processarArquivo(`CLIENTESCER${parametros.data_processamento_ini}-${parametros.data_processamento_fim}`, result_sales as any[])
+            await this.processarArquivo(`CLIENTESCER`, result_sales as any[])
 
         } catch(e) {
             this.__addMessageinfo(`Erro ao processar arquivo de clientes: ${e}`);
@@ -59,7 +69,7 @@ class moduleInterfaceMTRIX extends moduleDefault {
         try {
 
             let result_sales = await this._getAPI<any>(`/report/interface-mtrix-forca-venda`, parametros)
-            await this.processarArquivo(`FORCAVENDASCER${parametros.data_processamento_ini}-${parametros.data_processamento_fim}`, result_sales as any[])
+            await this.processarArquivo(`FORCAVENDASCER`, result_sales as any[])
 
         } catch(e) {
             this.__addMessageinfo(`Erro ao processar arquivo de força de vendas: ${e}`);
@@ -70,7 +80,7 @@ class moduleInterfaceMTRIX extends moduleDefault {
         try {
 
             let result_sales = await this._getAPI<any>(`/report/interface-mtrix-produto`, parametros)
-            await this.processarArquivo(`PRODUTOSCER${parametros.data_processamento_ini}-${parametros.data_processamento_fim}`, result_sales as any[])
+            await this.processarArquivo(`PRODUTOSCER`, result_sales as any[])
 
         } catch(e) {
             this.__addMessageinfo(`Erro ao processar arquivo de produto: ${e}`);
@@ -80,7 +90,7 @@ class moduleInterfaceMTRIX extends moduleDefault {
         try {
 
             let result_sales = await this._getAPI<any>(`/report/interface-mtrix-estoque`, parametros)
-            await this.processarArquivo(`ESTOQUECER${parametros.data_processamento_ini}-${parametros.data_processamento_fim}`, result_sales as any[])
+            await this.processarArquivo(`ESTOQUECER`, result_sales as any[])
 
         } catch(e) {
             this.__addMessageinfo(`Erro ao processar arquivo de estoque: ${e}`);
@@ -99,6 +109,21 @@ class moduleInterfaceMTRIX extends moduleDefault {
                         if (rows.length === 0) {
                 this.__addMessageinfo("Nenhum registro encontrado para o período.");
             } else {
+
+
+            const agora = new Date();
+            const doisDigitos = (valor: number) => String(valor).padStart(2, "0");
+
+            const timestamp =
+                doisDigitos(agora.getDate()) +
+                doisDigitos(agora.getMonth() + 1) +
+                agora.getFullYear() +
+                doisDigitos(agora.getHours()) +
+                doisDigitos(agora.getMinutes()) +
+                doisDigitos(agora.getSeconds()) +
+                String(agora.getMilliseconds()).padStart(3, "0");
+
+
                 const conteudo = rows
                             .map(r =>
                                 String(r.linha ?? "")
@@ -112,7 +137,7 @@ class moduleInterfaceMTRIX extends moduleDefault {
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `${nomeArquivo}.txt`;
+                a.download = `${nomeArquivo}${timestamp}.txt`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
