@@ -13,7 +13,9 @@ import { moduleFaturamento } from '@/api/m0070_faturamento/moduleFaturamento';
 import {moduleforcavendameta} from '@/api/m0005_forcaVendaMeta/moduleforcavendameta';
 const listCompeencia = [
     {competencia_cd: 202610, descricao : 'Outubro/2026'},
-    {competencia_cd: 202611, descricao : 'Novembro/2026'}
+    {competencia_cd: 202611, descricao : 'Novembro/2026'},
+    {competencia_cd: 202612, descricao : 'Dezembro/2026'},
+    {competencia_cd: 202701, descricao : 'Janeiro/2026'}
 ]
 
 
